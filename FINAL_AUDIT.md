@@ -1,6 +1,6 @@
 # Final Audit and Report — Atlas v0.1.0 (release candidate)
 
-*Date: 2026-11-23. Everything stated as done below was executed in this environment, and "not run" means not run. Environment: Windows 11, GCC 14.2.0 (MSYS2 UCRT64), CMake 4.4.5, Ninja 1.13.2, Python 3.14, Intel i7-11800H (8C/16T).*
+*Updated 2026-11-23 after the release-readiness phase. Everything stated as done below was executed (locally or in GitHub Actions on the private repository), and "not run" means not run. Environment: Windows 11, GCC 14.2.0 (MSYS2 UCRT64), CMake 4.4.5, Ninja 1.13.2, Python 3.14, Intel i7-11800H (8C/16T).*
 
 ## Definition of done (18 items)
 
@@ -14,18 +14,18 @@
 | 6 | Numerical module works | ✅ | validated against LU and analytic solutions; bitwise seq/par equality |
 | 7 | Graph module works | ✅ | BFS/CC/PageRank validated against sequential and closed-form results |
 | 8 | Profiling works | ✅ | profiler tests; Chrome trace and JSON outputs |
-| 9 | Benchmarks produce reproducible results | ✅ | 22 verified workloads; stored runs with raw samples and metadata; reports generated from files |
-| 10 | Automated tests pass on supported configurations | 🟡 | 285/285 on Windows/GCC. Linux/macOS/MSVC configured in CI, **not run** |
+| 9 | Benchmarks produce reproducible results | ✅ | 22 verified workloads plus a verified comparison suite (OpenMP, oneTBB, Eigen, OpenBLAS); stored runs with raw samples and metadata; reports generated from files. Results are from one laptop |
+| 10 | Automated tests pass on supported configurations | ✅ (as of 781e1a2) | 360 tests: Linux GCC 13 and Clang 18, Windows MSVC, macOS (macos-15), local Windows/GCC; ASan+UBSan and TSan jobs; all 11 CI jobs green. Commits after 781e1a2 are **not yet** through CI |
 | 11 | API documentation generated | 🟡 | Headers documented, Doxyfile ready; **Doxygen not available locally**, so not generated |
 | 12 | User tutorials complete | ✅ | runtime, memory, numerical, graph, profiling, benchmarking |
 | 13 | Website builds locally | ✅ | `python website/build.py`; 0 broken internal links; checked in browser (light/dark, 375 px) |
 | 14 | GitHub contribution infrastructure ready | ✅ | templates, workflows, CONTRIBUTING, GOVERNANCE, CoC, SECURITY (contacts pending owner) |
 | 15 | Research templates ready | ✅ | RQ1–RQ4, hypothesis/report/paper templates, E1 pilot executed |
 | 16 | Installation independently verified | 🟡 | Install + external consumer project verified (after fixing Q-9). "Independently" in the strict sense (another person or machine) is **not done** |
-| 17 | Security and license documentation present | ✅ | SECURITY.md, LICENSE, dependency inventory (section K) |
+| 17 | Security and license documentation present | ✅ | SECURITY.md, SECURITY_REVIEW.md, LICENSE, dependency inventory (section K). The license **text** present is Apache-2.0; the owner has not confirmed that choice |
 | 18 | Final engineering audit complete | ✅ | this document plus four audit reports |
 
-**15 fully verified, 3 partially (items 10, 11, 16), all blocked on external infrastructure or people.**
+**16 verified, 2 partial (items 11 and 16): Doxygen output has not been generated here, and no independent person or machine has done the install. Item 10 is verified at commit 781e1a2 and must be re-confirmed on the final commit.**
 
 ---
 
@@ -59,20 +59,15 @@ Requirements: C++20 compiler, CMake ≥ 3.25 (presets), Ninja, Python ≥ 3.9, n
 
 ## F. Testing report
 
-- 285 CTest entries (275 GoogleTest cases, 8 examples, 2 benchmark checks): **285 passed, 0 failed** on the original tree and on a clean copy.
-- Concurrency, integration and regression tests repeated 50× after the final runtime change: **10,050 / 10,050 passed**. R-009, added afterwards, was repeated 30× (all passed) and was shown to fail with the defect reintroduced.
-- Nine defects found and fixed during development (QUALITY_AUDIT Q-1 … Q-9). None was hidden by weakening a test.
-- **Not run:** ASan/UBSan/TSan (unsupported with MinGW on Windows), MSVC (no Windows SDK installed), Clang builds, Linux, macOS, code coverage, fuzzing.
+- 360 CTest entries (unit 81, concurrency 189, numerical 48, integration 4, regression 28, examples 8, benchmark 2): 360 passed locally; the CI matrix passed at 781e1a2 (details in QUALITY_AUDIT.md).
+- Validation phase added independent numerical references, property-based tests, parser fuzz-lite, strict JSON validation, mutation sanity checks and an opt-in long stress suite; it found and fixed about 19 further defects (R-010 … R-028, each regression test shown to fail on the unfixed code).
+- **Not run:** code coverage, coverage-guided fuzzing, ARM/32-bit/other compilers, days-long soak tests.
 
 ## G. Benchmark report
 
-Measured runs (all instances verified):
-
-- `benchmarks/results/20261123T013646Z_default-suite/` — 210 instances
-- `benchmarks/results/20261123T013548Z_fork-join/` — 20 instances
-- `research/results/20261123T013259Z_scheduling-study-E1/` — 240 instances
-
-Selected measured values (medium sizes, medians): GEMM n=384 at 21.1 GFLOP/s on 16 threads (6.9× over 1 thread); SpMV saturates at about 4 threads (bandwidth-bound; triad 21.2 GB/s); parallel BFS on R-MAT scale 18 at 1.09 G edges/s (3.5× over sequential CSR BFS); fork/join latency of 0.40 µs at 1 thread and 34.7 µs at 16 (work stealing), 130.8 µs at 16 (central queue). Full data: PERFORMANCE_AUDIT.md and docs/performance/results.md (generated). Superseded runs are kept with explanations. **No external library comparisons were made.**
+- Atlas-only suite and E1: stored under `benchmarks/results/` and `research/results/` (see PERFORMANCE_AUDIT.md); regenerate on the release commit.
+- **Library comparison (new, measured):** `benchmarks/results/20261123T204221Z_comparison/`, summarised in `PERFORMANCE_REPORT.md`. Atlas is 3–6× slower than OpenBLAS/Eigen on GEMM at ≤ 8 threads, and about 2–6× slower than oneTBB on fork–join and task spawning on this machine; against hand-written OpenMP loops it is faster or indistinguishable on loop-shaped workloads (MinGW libgomp). No general "faster than" claim is supported.
+- Prospective experiment E2 (research/reports/E2_report.md): two of four registered hypotheses supported, two refuted; run flagged noisy; single machine.
 
 ## H. Documentation
 
@@ -91,7 +86,7 @@ Pages: Home, Platform, Docs, Research, Benchmarks (generated from result files, 
 
 ## J. Known limitations
 
-CPU only; no GPU or distributed backends; `double` only; no NUMA awareness; lock-based queues with per-task heap allocation (about 0.6–1.3 µs/task); fork/join latency grows with thread count (P-4, open); GEMM is not BLAS-class; 32-bit vertex ids; verified on one OS/compiler only; sanitizers, clang-tidy (fully), Doxygen, coverage and fuzzing not run locally; benchmark data from one noisy laptop; E1 is an exploratory pilot.
+CPU only; no GPU or distributed backends; `double` only; no NUMA awareness; lock-based queues with per-task heap allocation; **fork–join and task-spawn time grows with thread count and is well behind oneTBB (measured, cause undiagnosed)**; GEMM is not BLAS-class (3–6× behind OpenBLAS/Eigen); 32-bit vertex ids; benchmark and research data from one noisy laptop; coverage not measured; no coverage-guided fuzzing; Doxygen reference not generated locally; E1 is an exploratory pilot and E2 a single-machine prospective study.
 
 ## K. Security and dependency audit
 
@@ -105,24 +100,19 @@ CPU only; no GPU or distributed backends; `double` only; no NUMA awareness; lock
 | Contributor Covenant | 2.1 | CC-BY-4.0 | CODE_OF_CONDUCT text | official text, attribution retained |
 | Apache License | 2.0 | — | LICENSE | official text from apache.org |
 
-The library has no runtime third-party dependencies. No credentials or secrets are in the tree. No telemetry. Result files contain hardware metadata but no host or user names; one generated file contained a local path and was sanitized, and the script was fixed so this cannot recur. Hardening flags are on by default. Parser robustness was improved (R-006). Outstanding: fuzzing; sanitizer runs; private security and conduct contacts (owner decision).
+The library has no runtime third-party dependencies. No credentials or secrets are in the tree. No telemetry. Result files contain hardware metadata but no host or user names; one generated file contained a local path and was sanitized, and the script was fixed so this cannot recur. Hardening flags are on by default. Parser robustness was improved (R-006). Sanitizers ran clean in CI; see SECURITY_REVIEW.md. Outstanding: coverage-guided fuzzing; pinning GitHub Actions by SHA; private security and conduct contacts (owner decision).
 
 ## L. Release readiness
 
-**Ready to tag v0.1.0 as a source release once the owner completes the one-time setup** (repository URL, contacts, authors) and **CI passes on at least Linux**. It is not ready to be advertised as cross-platform until the CI matrix and sanitizer jobs have run green. All versioning, release-notes, packaging and checklist infrastructure is in place (`docs/contributing/release.md`).
+**Is Atlas genuinely ready for v0.1.0? As a source release for early adopters: close to ready, with conditions. As a polished or performance-competitive library: no.**
+
+What is established: correctness evidence is strong for a 0.1 library (360 tests, five CI platforms, sanitizers, independent numerical references, about 19 audit defects fixed with regression tests). What is not: the commits after 781e1a2 have not been through CI; no external person has installed it; coverage and coverage-guided fuzzing are absent; performance is behind the established libraries in several measured areas (see PERFORMANCE_REPORT.md) and release notes must say so.
+
+Conditions before tagging: (1) push the later commits to the private repo and get CI green; (2) regenerate the Atlas-only benchmark results on the release commit; (3) owner decisions: license confirmation, authors, contacts, repository URL and visibility, tag and release; (4) skim result files for privacy. Release checklist: `docs/contributing/release.md`.
 
 ## M. Remaining work (prioritized)
 
-1. Owner setup: repository, contacts, authors, license confirmation.
-2. Run CI (Linux GCC/Clang, macOS, MSVC); fix findings.
-3. ASan/UBSan/TSan and full clang-tidy in CI; resolve reports.
-4. Generate the Doxygen reference (CI).
-5. Fork/join latency (P-4); small-buffer `Task`; reduction scratch reuse.
-6. External developer trials (at least 3 people, Linux and macOS).
-7. Coverage measurement and parser fuzzing.
-8. 32-bit sparse indices; external baselines (OpenMP, oneTBB, Eigen, OpenBLAS).
-9. vcpkg/Conan recipes.
-10. Research: E1b on fixed-frequency machines; E3 grain sweep.
+See `TASKS.md` ("Prioritized remaining work").
 
 ## N. Expansion roadmap
 
@@ -130,4 +120,4 @@ v0.2.0: hardening and validation (items 2–8). Later 0.x: adaptive grain, NUMA-
 
 ## O. Adoption readiness
 
-See EXTERNAL_DEVELOPER_READINESS.md. An experienced C++ developer can understand, build, test, install and use Atlas from the documentation alone (shown on Windows/GCC, including an external consumer project). Contributing requires the public repository. **Verdict: ready for an invited group of external testers; not yet for broad promotion** — the international-adoption campaign should start only after CI has run on all platforms and at least three independent installs succeed.
+See EXTERNAL_DEVELOPER_READINESS.md. An experienced C++ developer can understand, build, test, install and use Atlas from the documentation alone (shown on Windows/GCC, and the install-and-consume CI job builds `examples/consumer` against a fresh install on Linux). **Verdict: ready for an invited group of external testers; not yet for broad promotion** — first have at least three independent installs succeed and address the measured runtime-overhead gap.

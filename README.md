@@ -75,7 +75,7 @@ cmake/           CMake modules and package configuration
 
 ## Performance claims
 
-Atlas publishes only numbers it has measured, with the raw samples and machine metadata alongside ([benchmarks/results/](benchmarks/results/)). No comparison against Eigen, oneTBB, Kokkos, OpenMP or vendor BLAS has been performed yet; Atlas makes no claim to outperform them.
+Atlas publishes only numbers it has measured, with the raw samples and machine metadata alongside ([benchmarks/results/](benchmarks/results/)). A first comparison against OpenMP, oneTBB, Eigen and OpenBLAS (one laptop, medium sizes) is in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md): Atlas is behind the specialised libraries on dense GEMM and on fork–join/task overhead, and comparable to hand-written OpenMP loops on loop-shaped workloads. Kokkos was not compared. Atlas makes no claim to outperform any of them in general.
 
 ## Contributing
 

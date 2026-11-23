@@ -1,0 +1,39 @@
+name: Documentation and website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r docs/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y doxygen graphviz
+      - name: API reference (Doxygen)
+        run: doxygen docs/api/Doxyfile
+      - name: Documentation site (MkDocs, strict)
+        run: mkdocs build --strict
+      - name: Project website
+        run: python website/build.py
+      - name: Internal link check
+        run: python scripts/documentation/check_links.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: |
+            site/
+            website/_site/
+            docs/api/generated/html/
+# Deployment is intentionally not automated. Publishing the website or docs
+# requires an explicit decision by the maintainers (see docs/contributing/release.md).

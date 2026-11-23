@@ -1,0 +1,35 @@
+name: Module proposal
+description: Propose a new Atlas module (requires maintainer consensus; see GOVERNANCE.md).
+labels: ["module-proposal"]
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Purpose and users
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Public API sketch
+      render: cpp
+    validations:
+      required: true
+  - type: textarea
+    id: deps
+    attributes:
+      label: Dependencies (Atlas modules and any third-party libraries, with licenses)
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing and benchmarking strategy
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Who will maintain it?
+    validations:
+      required: true

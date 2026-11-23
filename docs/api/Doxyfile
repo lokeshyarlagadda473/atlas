@@ -1,0 +1,33 @@
+# Doxygen configuration for the Atlas API reference.
+# Run from the repository root: doxygen docs/api/Doxyfile
+
+PROJECT_NAME           = "Atlas"
+PROJECT_NUMBER         = 0.1.0
+PROJECT_BRIEF          = "Open High-Performance Computing Infrastructure"
+OUTPUT_DIRECTORY       = docs/api/generated
+INPUT                  = include/atlas README.md
+FILE_PATTERNS          = *.hpp
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */detail/*
+EXCLUDE_SYMBOLS        = detail
+USE_MDFILE_AS_MAINPAGE = README.md
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+HIDE_UNDOC_MEMBERS     = NO
+JAVADOC_AUTOBRIEF      = YES
+QT_AUTOBRIEF           = YES
+MARKDOWN_SUPPORT       = YES
+BUILTIN_STL_SUPPORT    = YES
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+PREDEFINED             = __cplusplus=202002L
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HTML_COLORSTYLE        = TOGGLE
+GENERATE_TREEVIEW      = YES
+SEARCHENGINE           = YES
+HAVE_DOT               = NO
+WARN_IF_UNDOCUMENTED   = NO
+WARN_NO_PARAMDOC       = NO
+QUIET                  = YES

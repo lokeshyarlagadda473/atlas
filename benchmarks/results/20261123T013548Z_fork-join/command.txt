@@ -1,0 +1,1 @@
+build/gcc/benchmarks/atlas-bench.exe --config benchmarks/configs/fork_join.cfg --out benchmarks/results/20261123T013548Z_fork-join

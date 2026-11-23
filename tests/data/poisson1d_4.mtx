@@ -1,0 +1,10 @@
+%%MatrixMarket matrix coordinate real symmetric
+% 1-D Poisson matrix tridiag(-1, 2, -1), order 4. Generated for Atlas tests.
+4 4 7
+1 1 2
+2 1 -1
+2 2 2
+3 2 -1
+3 3 2
+4 3 -1
+4 4 2

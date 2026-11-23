@@ -1,0 +1,78 @@
+# Installation
+
+## Requirements
+
+| Requirement | Version | Notes |
+|---|---|---|
+| C++ compiler | GCC ≥ 11, Clang ≥ 15, MSVC 19.30+ (VS 2022) | C++20 with designated initializers, `<span>`, `<bit>`, `<memory_resource>` |
+| CMake | ≥ 3.21 (≥ 3.25 to use presets) | `pip install cmake` provides a recent version on any platform |
+| Build tool | Ninja recommended | `pip install ninja` |
+| Python | ≥ 3.9 | only for helper scripts (standard library only) |
+| Network | only when building tests | GoogleTest 1.15.2 is downloaded and verified by SHA-256 |
+
+!!! warning "Verification status"
+    v0.1.0 has been built and tested locally with **GCC 14.2 (MSYS2 UCRT64) on Windows 11**. Linux (GCC, Clang), macOS (Apple Clang) and MSVC configurations are defined in CI but had not been executed at the time of the v0.1.0 audit. See `FINAL_AUDIT.md`.
+
+## Build from source
+
+```sh
+git clone <repository-url> atlas
+cd atlas
+cmake --preset release            # configure into build/release
+cmake --build --preset release    # build libraries, tests, examples, benchmarks
+ctest --preset release            # run the test suite
+```
+
+Without presets (CMake < 3.25):
+
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+### Build options
+
+| Option | Default | Meaning |
+|---|---|---|
+| `ATLAS_BUILD_TESTS` | ON (top level) | Build the GoogleTest suite |
+| `ATLAS_BUILD_EXAMPLES` | ON (top level) | Build examples (also run as tests) |
+| `ATLAS_BUILD_BENCHMARKS` | ON (top level) | Build AtlasBench (`atlas-bench`) |
+| `ATLAS_WARNINGS_AS_ERRORS` | OFF | `-Werror` / `/WX` |
+| `ATLAS_ENABLE_HARDENING` | ON | Stack protector, `_FORTIFY_SOURCE`, `/guard:cf` |
+| `ATLAS_SANITIZER` | empty | `address`, `undefined`, `address,undefined`, `thread` |
+| `ATLAS_USE_SYSTEM_GTEST` | OFF | Use an installed GoogleTest instead of downloading |
+| `BUILD_SHARED_LIBS` | OFF | Build shared libraries |
+
+## Install
+
+```sh
+cmake --install build/release --prefix /opt/atlas
+```
+
+This installs headers to `include/atlas/`, static libraries (`libatlas_core.a`, …) to `lib/`, and the CMake package to `lib/cmake/Atlas/`.
+
+## Use from CMake
+
+```cmake
+cmake_minimum_required(VERSION 3.21)
+project(my_app CXX)
+find_package(Atlas 0.1 REQUIRED)              # optionally: COMPONENTS runtime compute
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE Atlas::atlas)
+```
+
+Configure with `-DCMAKE_PREFIX_PATH=/opt/atlas`. Individual components are available as `Atlas::core`, `Atlas::memory`, `Atlas::runtime`, `Atlas::profiling`, `Atlas::compute`, `Atlas::graph` and `Atlas::backend`; their dependencies are linked transitively.
+
+The repository's `scripts/test/install_test.py --prefix /opt/atlas` performs exactly this check with a throw-away project.
+
+## Use as a subproject
+
+```cmake
+add_subdirectory(third_party/atlas)   # tests/examples/benchmarks default OFF when not top level
+target_link_libraries(my_app PRIVATE Atlas::atlas)
+```
+
+## Package managers
+
+Atlas is **not** yet available from vcpkg, Conan or system package managers. Recipes are planned for v0.2.0.

@@ -1,0 +1,823 @@
+{
+  "schema": "atlasbench/1",
+  "metadata": {
+    "timestamp_utc": "2026-11-23T01:21:09Z",
+    "label": "fork-join",
+    "atlas": {
+      "version": "0.1.0",
+      "git_commit": "unknown",
+      "build_type": "Release",
+      "compiler": "gcc 14.2.0",
+      "sanitizer": "",
+      "cxx_standard": 202002
+    },
+    "platform": {
+      "os": "windows",
+      "arch": "x86_64",
+      "cpu_model": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+      "logical_cores": 16,
+      "cache_line_bytes": 64,
+      "total_memory_bytes": 16866865152,
+      "cpu_features": [
+        "sse2",
+        "sse3",
+        "sse4.1",
+        "sse4.2",
+        "popcnt",
+        "avx",
+        "fma",
+        "avx2",
+        "bmi1",
+        "bmi2",
+        "avx512f"
+      ]
+    },
+    "settings": {
+      "filter": "runtime.fork_join",
+      "warmup": 2,
+      "repetitions": 10
+    }
+  },
+  "results": [
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 1,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0042503,
+        0.004241,
+        0.0042444,
+        0.0042766,
+        0.0042135,
+        0.0042513,
+        0.0046557,
+        0.0046921,
+        0.0043971,
+        0.0045086
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.004263950000000001,
+        "mean": 0.00437306,
+        "stddev": 0.0001823530105165374,
+        "min": 0.0042135,
+        "max": 0.0046921,
+        "p10": 0.00423825,
+        "p90": 0.00465934,
+        "p95": 0.0046757199999999995,
+        "cv": 0.04169917872531761
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 1,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0045724,
+        0.0045794,
+        0.0071674,
+        0.005494,
+        0.0049288,
+        0.0046963,
+        0.0046742,
+        0.0053294,
+        0.0046421,
+        0.0046741
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.00468525,
+        "mean": 0.005075809999999999,
+        "stddev": 0.0008020937648845469,
+        "min": 0.0045724,
+        "max": 0.0071674,
+        "p10": 0.0045787,
+        "p90": 0.005661339999999999,
+        "p95": 0.006414369999999998,
+        "cv": 0.158022811114787
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 2,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0236865,
+        0.0279174,
+        0.0268361,
+        0.025146,
+        0.0291778,
+        0.0292909,
+        0.0246111,
+        0.0264323,
+        0.0271628,
+        0.0315157
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.02699945,
+        "mean": 0.02717766,
+        "stddev": 0.002389971314193262,
+        "min": 0.0236865,
+        "max": 0.0315157,
+        "p10": 0.02451864,
+        "p90": 0.029513380000000002,
+        "p95": 0.03051454,
+        "cv": 0.08793881865448541
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 2,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0320787,
+        0.0306854,
+        0.0252877,
+        0.0268176,
+        0.0309941,
+        0.0287754,
+        0.0257903,
+        0.0292205,
+        0.0212742,
+        0.0246148
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.027796500000000002,
+        "mean": 0.02755387,
+        "stddev": 0.0033869968198817213,
+        "min": 0.0212742,
+        "max": 0.0320787,
+        "p10": 0.02428074,
+        "p90": 0.03110256,
+        "p95": 0.03159063,
+        "cv": 0.12292272627698836
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 4,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0591454,
+        0.0572325,
+        0.0656319,
+        0.0824623,
+        0.0836404,
+        0.0710899,
+        0.0631705,
+        0.0648162,
+        0.0671332,
+        0.0600603
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.06522405,
+        "mean": 0.06743826,
+        "stddev": 0.0091734757936128,
+        "min": 0.0572325,
+        "max": 0.0836404,
+        "p10": 0.058954110000000004,
+        "p90": 0.08258011,
+        "p95": 0.08311025500000001,
+        "cv": 0.1360277651530867
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 4,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0837072,
+        0.0865672,
+        0.0704686,
+        0.0851293,
+        0.0611537,
+        0.071996,
+        0.0593542,
+        0.0812001,
+        0.0670864,
+        0.0678835
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.0712323,
+        "mean": 0.07345462,
+        "stddev": 0.010033918771602203,
+        "min": 0.0593542,
+        "max": 0.0865672,
+        "p10": 0.06097375,
+        "p90": 0.08527309000000001,
+        "p95": 0.085920145,
+        "cv": 0.1366002406874095
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.1704177,
+        0.1461993,
+        0.1782205,
+        0.1636815,
+        0.1329056,
+        0.1466339,
+        0.128157,
+        0.1463504,
+        0.1490628,
+        0.159399
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.14784835000000002,
+        "mean": 0.15210277000000003,
+        "stddev": 0.015825072771891657,
+        "min": 0.128157,
+        "max": 0.1782205,
+        "p10": 0.13243074000000002,
+        "p90": 0.17119798,
+        "p95": 0.17470924,
+        "cv": 0.10404197617105629
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.1565917,
+        0.1555526,
+        0.1389499,
+        0.1766478,
+        0.1627068,
+        0.146037,
+        0.1368903,
+        0.1384473,
+        0.1392609,
+        0.1481194
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.1470782,
+        "mean": 0.14992036999999997,
+        "stddev": 0.012943426443656002,
+        "min": 0.1368903,
+        "max": 0.1766478,
+        "p10": 0.1382916,
+        "p90": 0.1641009,
+        "p95": 0.17037434999999998,
+        "cv": 0.08633534217969183
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 16,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.3298584,
+        0.3835543,
+        0.3849779,
+        0.3484306,
+        0.3617447,
+        0.3657979,
+        0.3272141,
+        0.3251653,
+        0.3902806,
+        0.3445812
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.35508765,
+        "mean": 0.3561605,
+        "stddev": 0.02484023464847124,
+        "min": 0.3251653,
+        "max": 0.3902806,
+        "p10": 0.32700922,
+        "p90": 0.38550817,
+        "p95": 0.38789438499999995,
+        "cv": 0.06974449622704158
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 16,
+      "scheduler": "work_stealing",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.3838231,
+        0.3523477,
+        0.3680161,
+        0.4085199,
+        0.3653926,
+        0.3599065,
+        0.4619365,
+        0.3889836,
+        0.3698799,
+        0.3610866
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.368948,
+        "mean": 0.38198925,
+        "stddev": 0.03260580434061294,
+        "min": 0.3523477,
+        "max": 0.4619365,
+        "p10": 0.35915062000000003,
+        "p90": 0.41386155999999996,
+        "p95": 0.43789902999999997,
+        "cv": 0.08535791083286491
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 1,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0102839,
+        0.0183067,
+        0.010383,
+        0.011063,
+        0.011727,
+        0.0089096,
+        0.0077523,
+        0.0088265,
+        0.0068285,
+        0.0061164
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.009596750000000001,
+        "mean": 0.010019690000000001,
+        "stddev": 0.003433433089958536,
+        "min": 0.0061164,
+        "max": 0.0183067,
+        "p10": 0.00675729,
+        "p90": 0.012384969999999997,
+        "p95": 0.015345834999999992,
+        "cv": 0.34266859453321763
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 1,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0097631,
+        0.009594,
+        0.0085665,
+        0.0084783,
+        0.0099398,
+        0.0073417,
+        0.0081505,
+        0.0074268,
+        0.0061139,
+        0.0063965
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.0083144,
+        "mean": 0.00817711,
+        "stddev": 0.0013565212087869797,
+        "min": 0.0061139,
+        "max": 0.0099398,
+        "p10": 0.006368240000000001,
+        "p90": 0.00978077,
+        "p95": 0.009860285,
+        "cv": 0.16589249854618315
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 2,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0277693,
+        0.02648,
+        0.0306311,
+        0.0272523,
+        0.0277445,
+        0.0259917,
+        0.0291157,
+        0.0277192,
+        0.0289783,
+        0.0272529
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.02773185,
+        "mean": 0.027893499999999998,
+        "stddev": 0.0013609374244737834,
+        "min": 0.0259917,
+        "max": 0.0306311,
+        "p10": 0.02643117,
+        "p90": 0.02926724,
+        "p95": 0.02994917,
+        "cv": 0.048790486115897376
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 2,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0195087,
+        0.0339056,
+        0.0281799,
+        0.0287926,
+        0.0285742,
+        0.0242631,
+        0.0265121,
+        0.0195367,
+        0.0237491,
+        0.0229243
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.0253876,
+        "mean": 0.02559463,
+        "stddev": 0.0044938120331184305,
+        "min": 0.0195087,
+        "max": 0.0339056,
+        "p10": 0.0195339,
+        "p90": 0.0293039,
+        "p95": 0.031604749999999994,
+        "cv": 0.17557636242908886
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 4,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0967384,
+        0.1018108,
+        0.0969359,
+        0.0944006,
+        0.10009,
+        0.0959085,
+        0.0949886,
+        0.1029775,
+        0.0942481,
+        0.0953782
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.09632345,
+        "mean": 0.09734765999999999,
+        "stddev": 0.003153189618360009,
+        "min": 0.0942481,
+        "max": 0.1029775,
+        "p10": 0.09438535,
+        "p90": 0.10192747,
+        "p95": 0.102452485,
+        "cv": 0.03239101605893772
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 4,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.091653,
+        0.0926727,
+        0.0927805,
+        0.1000807,
+        0.0965909,
+        0.0919842,
+        0.0976909,
+        0.0960315,
+        0.0953789,
+        0.0973956
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.0957052,
+        "mean": 0.09522589000000001,
+        "stddev": 0.0028413919943303207,
+        "min": 0.091653,
+        "max": 0.1000807,
+        "p10": 0.09195108,
+        "p90": 0.09792988,
+        "p95": 0.09900529,
+        "cv": 0.02983843988573192
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.3592886,
+        0.3510463,
+        0.363479,
+        0.3774886,
+        0.3892205,
+        0.3760295,
+        0.3458031,
+        0.3661053,
+        0.3779159,
+        0.3538206
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.36479215,
+        "mean": 0.36601974,
+        "stddev": 0.01392451999293973,
+        "min": 0.3458031,
+        "max": 0.3892205,
+        "p10": 0.35052197999999996,
+        "p90": 0.37904636,
+        "p95": 0.38413343,
+        "cv": 0.038043084760782934
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.3947824,
+        0.3440447,
+        0.3495044,
+        0.3812789,
+        0.3770217,
+        0.3594946,
+        0.3519167,
+        0.3896493,
+        0.3660467,
+        0.3639054
+      ],
+      "stats": {
+        "count": 10,
+        "median": 0.36497605,
+        "mean": 0.36776447999999995,
+        "stddev": 0.017354774607826064,
+        "min": 0.3440447,
+        "max": 0.3947824,
+        "p10": 0.34895843,
+        "p90": 0.39016260999999997,
+        "p95": 0.39247250499999997,
+        "cv": 0.04718991515392151
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 16,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "static"
+      },
+      "samples_s": [
+        1.2957522,
+        1.2481334,
+        1.2972889,
+        1.2616693,
+        1.1920889,
+        1.1596444,
+        1.1722753,
+        1.1747982,
+        1.177107,
+        1.2239659
+      ],
+      "stats": {
+        "count": 10,
+        "median": 1.2080274,
+        "mean": 1.22027235,
+        "stddev": 0.05253280706228045,
+        "min": 1.1596444,
+        "max": 1.2972889,
+        "p10": 1.17101221,
+        "p90": 1.29590587,
+        "p95": 1.296597385,
+        "cv": 0.043050067521631916
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "runtime.fork_join",
+      "group": "runtime",
+      "size": "medium",
+      "n": 10000,
+      "threads": 16,
+      "scheduler": "central_queue",
+      "params": {
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        1.2118321,
+        1.1857984,
+        1.1460498,
+        1.2388693,
+        1.3393034,
+        1.1745656,
+        1.2336415,
+        1.2273402,
+        1.2023678,
+        1.1714867
+      ],
+      "stats": {
+        "count": 10,
+        "median": 1.20709995,
+        "mean": 1.21312548,
+        "stddev": 0.05353145089066385,
+        "min": 1.1460498,
+        "max": 1.3393034,
+        "p10": 1.16894301,
+        "p90": 1.24891271,
+        "p95": 1.294108055,
+        "cv": 0.04412688693230963
+      },
+      "items_per_run": 10000,
+      "items_unit": "fork_join",
+      "verified": true,
+      "error": ""
+    }
+  ]
+}

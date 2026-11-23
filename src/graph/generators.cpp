@@ -2,6 +2,7 @@
 
 #include "atlas/core/error.hpp"
 #include "atlas/core/random.hpp"
+#include "atlas/core/types.hpp"
 
 namespace atlas::graph {
 
@@ -64,7 +65,9 @@ EdgeList make_rmat(unsigned scale, std::size_t edge_factor, std::uint64_t seed, 
   require(a >= 0 && b >= 0 && c >= 0 && a + b + c <= 1.0, ErrorCode::invalid_argument,
           "make_rmat: probabilities must be non-negative and sum to at most 1");
   const auto n = static_cast<vertex_t>(std::uint64_t{1} << scale);
-  const std::size_t m = edge_factor * n;
+  std::size_t m = 0;
+  require(checked_mul(edge_factor, n, m), ErrorCode::invalid_argument,
+          "make_rmat: edge_factor * 2^scale overflows");
   Rng rng(seed);
   EdgeList list{n, {}};
   list.edges.reserve(m);

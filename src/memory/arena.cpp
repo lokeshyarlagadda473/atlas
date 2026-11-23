@@ -71,8 +71,14 @@ void* Arena::allocate(std::size_t bytes, std::size_t alignment) {
     offset_ = 0;
   }
   // Need a new chunk large enough for the request including alignment slack.
-  const std::size_t needed = bytes + std::max(alignment, chunk_alignment);
-  std::size_t size = std::max(next_chunk_size_, needed);
+  std::size_t needed = 0;
+  if (!checked_add(bytes, std::max(alignment, chunk_alignment), needed)) {
+    throw std::bad_alloc();
+  }
+  const std::size_t size = std::max(next_chunk_size_, needed);
+  // Make room in the chunk list first: if push_back threw after the
+  // allocation, the new chunk would leak.
+  chunks_.reserve(chunks_.size() + 1);
   auto* data = static_cast<std::byte*>(aligned_allocate(size, chunk_alignment));
   if (!chunks_.empty()) {
     used_before_current_ += offset_;
@@ -80,7 +86,7 @@ void* Arena::allocate(std::size_t bytes, std::size_t alignment) {
   chunks_.push_back(Chunk{data, size});
   current_ = chunks_.size() - 1;
   offset_ = 0;
-  next_chunk_size_ = size * 2;
+  next_chunk_size_ = size > static_cast<std::size_t>(-1) / 2 ? size : size * 2;
   const auto base = reinterpret_cast<std::uintptr_t>(data);
   const std::size_t aligned_offset = static_cast<std::size_t>(align_up(base, alignment) - base);
   offset_ = aligned_offset + bytes;

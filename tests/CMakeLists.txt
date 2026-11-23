@@ -40,4 +40,5 @@ atlas_add_test(atlas_test_dense numerical numerical/test_dense.cpp)
 atlas_add_test(atlas_test_sparse numerical numerical/test_sparse.cpp)
 atlas_add_test(atlas_test_solvers numerical numerical/test_solvers.cpp)
 atlas_add_test(atlas_test_integration integration integration/test_integration.cpp)
-atlas_add_test(atlas_test_regression regression regression/test_regression.cpp)
+atlas_add_test(atlas_test_regression regression regression/test_regression.cpp
+                regression/test_audit_regressions.cpp)

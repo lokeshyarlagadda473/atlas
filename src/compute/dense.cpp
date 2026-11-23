@@ -8,11 +8,25 @@
 
 namespace atlas::compute {
 
-Matrix::Matrix(std::size_t rows, std::size_t cols, double value)
-    : rows_(rows), cols_(cols), data_(rows * cols, value) {
-  require(cols == 0 || rows <= std::numeric_limits<std::size_t>::max() / cols,
-          ErrorCode::invalid_argument, "Matrix: dimensions overflow");
+namespace {
+
+/// rows * cols, rejecting products that overflow or exceed what a vector of
+/// doubles can hold, so that every failure is an AtlasError(invalid_argument)
+/// raised before any allocation is attempted.
+std::size_t checked_element_count(std::size_t rows, std::size_t cols) {
+  std::size_t count = 0;
+  require(checked_mul(rows, cols, count), ErrorCode::invalid_argument,
+          "Matrix: dimensions overflow");
+  require(count <=
+              static_cast<std::size_t>(std::numeric_limits<std::ptrdiff_t>::max()) / sizeof(double),
+          ErrorCode::invalid_argument, "Matrix: dimensions too large");
+  return count;
 }
+
+}  // namespace
+
+Matrix::Matrix(std::size_t rows, std::size_t cols, double value)
+    : rows_(rows), cols_(cols), data_(checked_element_count(rows, cols), value) {}
 
 Matrix Matrix::from_rows(std::initializer_list<std::initializer_list<double>> rows) {
   const std::size_t r = rows.size();

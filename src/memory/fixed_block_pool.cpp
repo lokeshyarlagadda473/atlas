@@ -48,7 +48,13 @@ FixedBlockPool::FixedBlockPool(Options options)
   if (block_size_ < sizeof(FreeBlock)) {
     block_size_ = sizeof(FreeBlock);
   }
-  block_size_ = align_up(block_size_, alignment_);
+  std::size_t rounded = 0;
+  require(checked_align_up(block_size_, alignment_, rounded), ErrorCode::invalid_argument,
+          "FixedBlockPool: block_size is too large");
+  block_size_ = rounded;
+  std::size_t chunk_bytes = 0;
+  require(checked_mul(block_size_, blocks_per_chunk_, chunk_bytes), ErrorCode::invalid_argument,
+          "FixedBlockPool: block_size * blocks_per_chunk overflows");
 }
 
 FixedBlockPool::~FixedBlockPool() {

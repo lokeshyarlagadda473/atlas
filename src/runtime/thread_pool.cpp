@@ -504,7 +504,14 @@ class ThreadPool::Impl {
 };
 
 namespace {
+/// Upper bound on workers. Far above any real core count; it exists so that a
+/// bad configuration value fails with a clear error instead of exhausting
+/// the operating system's thread or memory limits.
+constexpr std::size_t max_pool_threads = 4096;
+
 ThreadPoolOptions normalize(ThreadPoolOptions options) {
+  require(options.num_threads <= max_pool_threads, ErrorCode::invalid_argument,
+          "ThreadPool: num_threads must be at most " + std::to_string(max_pool_threads));
   if (options.num_threads == 0) {
     options.num_threads = std::max(1U, std::thread::hardware_concurrency());
   }

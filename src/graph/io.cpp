@@ -49,6 +49,11 @@ Result<EdgeList> read_edge_list(std::istream& in) {
     list.edges.emplace_back(static_cast<vertex_t>(u), static_cast<vertex_t>(v));
   }
   const std::uint64_t inferred = any ? max_id + 1 : 0;
+  if (inferred >= invalid_vertex) {
+    return Error{ErrorCode::parse_error,
+                 "edge list: vertex ids imply 2^32-1 or more vertices, which exceeds the "
+                 "32-bit vertex id range"};
+  }
   if (has_declared) {
     if (declared < inferred || declared >= invalid_vertex) {
       return Error{ErrorCode::parse_error, "edge list: declared vertex count is inconsistent"};

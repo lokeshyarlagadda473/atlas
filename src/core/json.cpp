@@ -8,11 +8,67 @@
 
 namespace atlas {
 
+namespace {
+
+/// Length of the well-formed UTF-8 sequence starting at text[i], or 0 if the
+/// bytes there are not well formed (overlong forms, surrogates and code
+/// points above U+10FFFF are rejected, per RFC 3629).
+std::size_t utf8_sequence_length(std::string_view text, std::size_t i) {
+  const auto at = [&](std::size_t k) { return static_cast<unsigned char>(text[i + k]); };
+  const auto cont = [&](std::size_t k) { return (at(k) & 0xC0U) == 0x80U; };
+  const std::size_t remaining = text.size() - i;
+  const unsigned char c = at(0);
+  if (c >= 0xC2 && c <= 0xDF) {
+    return remaining >= 2 && cont(1) ? 2 : 0;
+  }
+  if (c >= 0xE0 && c <= 0xEF) {
+    if (remaining < 3 || !cont(1) || !cont(2)) {
+      return 0;
+    }
+    if (c == 0xE0 && at(1) < 0xA0) {
+      return 0;  // overlong
+    }
+    if (c == 0xED && at(1) >= 0xA0) {
+      return 0;  // UTF-16 surrogate
+    }
+    return 3;
+  }
+  if (c >= 0xF0 && c <= 0xF4) {
+    if (remaining < 4 || !cont(1) || !cont(2) || !cont(3)) {
+      return 0;
+    }
+    if (c == 0xF0 && at(1) < 0x90) {
+      return 0;  // overlong
+    }
+    if (c == 0xF4 && at(1) >= 0x90) {
+      return 0;  // above U+10FFFF
+    }
+    return 4;
+  }
+  return 0;
+}
+
+}  // namespace
+
 std::string JsonWriter::escape(std::string_view text) {
   std::string out;
   out.reserve(text.size() + 2);
-  for (const char ch : text) {
+  static constexpr char hex[] = "0123456789abcdef";
+  for (std::size_t i = 0; i < text.size();) {
+    const char ch = text[i];
     const auto c = static_cast<unsigned char>(ch);
+    if (c >= 0x80) {
+      const std::size_t len = utf8_sequence_length(text, i);
+      if (len == 0) {
+        out += "\\ufffd";  // invalid byte: replacement character
+        ++i;
+      } else {
+        out.append(text.substr(i, len));
+        i += len;
+      }
+      continue;
+    }
+    ++i;
     switch (c) {
       case '"':
         out += "\\\"";
@@ -36,8 +92,7 @@ std::string JsonWriter::escape(std::string_view text) {
         out += "\\t";
         break;
       default:
-        if (c < 0x20) {
-          static constexpr char hex[] = "0123456789abcdef";
+        if (c < 0x20 || c == 0x7F) {
           out += "\\u00";
           out += hex[(c >> 4U) & 0xFU];
           out += hex[c & 0xFU];

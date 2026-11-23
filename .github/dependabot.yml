@@ -1,0 +1,8 @@
+# Keeps the GitHub Actions used by the workflows up to date. Only takes effect
+# once the repository is on GitHub; opens pull requests, never merges them.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

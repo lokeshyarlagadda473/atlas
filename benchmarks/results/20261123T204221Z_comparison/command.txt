@@ -1,0 +1,1 @@
+atlas-compare.exe --config config.cfg --out . --blas-lib <path to libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll>

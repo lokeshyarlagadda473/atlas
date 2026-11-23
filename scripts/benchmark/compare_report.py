@@ -159,7 +159,12 @@ def render(data: dict, csv_path: Path | None = None) -> str:
             for variant, by_threads in sorted(impls[impl].items()):
                 # Choose the designated Atlas variant.
                 pairing = PAIRINGS.get(workload, {})
-                pattern = pairing.get((impl, variant.split(";distribution")[0]), pairing.get(("*", ""), DEFAULT_ATLAS_VARIANT))
+                kv = dict(x.split("=", 1) for x in variant.split(";") if "=" in x)
+                dist = kv.get("distribution")
+                sched_key = f"schedule={kv['schedule']}" if "schedule" in kv else ""
+                pattern = pairing.get((impl, sched_key), pairing.get(("*", ""), DEFAULT_ATLAS_VARIANT))
+                if dist:
+                    pattern = (pattern + ";" if pattern else "") + f"distribution={dist}"
                 atlas_variant = next((v for v in sorted(atlas_variants) if matches(v, pattern)), None)
                 if impl == "atlas":
                     continue

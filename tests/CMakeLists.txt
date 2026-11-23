@@ -19,6 +19,11 @@ include(GoogleTest)
 
 # atlas_add_test(<name> <label> <sources...>)
 function(atlas_add_test name label)
+  if(DEFINED ATLAS_TEST_TIMEOUT)
+    set(_atlas_timeout ${ATLAS_TEST_TIMEOUT})
+  else()
+    set(_atlas_timeout 120)
+  endif()
   add_executable(${name} ${ARGN})
   target_link_libraries(${name} PRIVATE Atlas::atlas GTest::gtest_main)
   target_include_directories(${name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/numerical
@@ -27,12 +32,13 @@ function(atlas_add_test name label)
     ATLAS_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
   atlas_configure_target(${name})
   gtest_discover_tests(${name}
-    PROPERTIES LABELS ${label} TIMEOUT 120
+    PROPERTIES LABELS ${label} TIMEOUT ${_atlas_timeout}
     DISCOVERY_TIMEOUT 60)
 endfunction()
 
 atlas_add_test(atlas_test_core unit unit/test_core.cpp)
 atlas_add_test(atlas_test_json unit unit/test_json_validity.cpp)
+atlas_add_test(atlas_test_robustness unit unit/test_robustness.cpp)
 atlas_add_test(atlas_test_properties_rtg unit unit/test_properties_runtime_graph.cpp)
 atlas_add_test(atlas_test_memory unit unit/test_memory.cpp)
 atlas_add_test(atlas_test_graph unit unit/test_graph.cpp)
@@ -48,3 +54,11 @@ atlas_add_test(atlas_test_properties_numeric numerical numerical/test_properties
 atlas_add_test(atlas_test_integration integration integration/test_integration.cpp)
 atlas_add_test(atlas_test_regression regression regression/test_regression.cpp
                 regression/test_audit_regressions.cpp)
+
+# Long-running stress tests are opt-in (they take minutes and are run by the
+# dedicated stress workflow, never by the normal CI jobs).
+if(ATLAS_BUILD_STRESS_TESTS)
+  set(ATLAS_TEST_TIMEOUT 1800)
+  atlas_add_test(atlas_test_stress stress stress/test_stress.cpp)
+  unset(ATLAS_TEST_TIMEOUT)
+endif()

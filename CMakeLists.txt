@@ -9,6 +9,7 @@ project(Atlas
 # Options
 # ---------------------------------------------------------------------------
 option(ATLAS_BUILD_TESTS "Build the Atlas test suite" ${PROJECT_IS_TOP_LEVEL})
+option(ATLAS_BUILD_STRESS_TESTS "Build the long-running stress tests (opt-in)" OFF)
 option(ATLAS_BUILD_EXAMPLES "Build the Atlas examples" ${PROJECT_IS_TOP_LEVEL})
 option(ATLAS_BUILD_BENCHMARKS "Build AtlasBench and the benchmark workloads" ${PROJECT_IS_TOP_LEVEL})
 option(ATLAS_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)

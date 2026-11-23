@@ -1,0 +1,48 @@
+name: Stress and extended property tests
+
+# Long-running concurrency stress tests and high-count property/fuzz tests.
+# Not part of the per-push CI: they take many minutes. Runs weekly and on demand.
+
+on:
+  schedule:
+    - cron: "41 4 * * 0"   # weekly, Sunday
+  workflow_dispatch:
+    inputs:
+      stress_scale:
+        description: "ATLAS_STRESS_SCALE multiplier (release run)"
+        default: "40"
+      property_cases:
+        description: "ATLAS_PROPERTY_CASES per property"
+        default: "5000"
+
+permissions:
+  contents: read
+
+jobs:
+  stress:
+    name: ${{ matrix.preset }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [stress, stress-tsan, stress-asan]
+    env:
+      CC: clang-18
+      CXX: clang++-18
+      ASAN_OPTIONS: detect_leaks=1:abort_on_error=1
+      UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      # Newer kernels use high-entropy ASLR that older TSan runtimes reject.
+      - run: sudo sysctl vm.mmap_rnd_bits=28
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }}
+      - name: Run (scale overrides apply to the release preset only)
+        run: |
+          if [ "${{ matrix.preset }}" = "stress" ] && [ -n "${{ inputs.stress_scale }}" ]; then
+            export ATLAS_STRESS_SCALE="${{ inputs.stress_scale }}"
+            export ATLAS_PROPERTY_CASES="${{ inputs.property_cases }}"
+          fi
+          ctest --preset ${{ matrix.preset }}

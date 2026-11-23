@@ -1,0 +1,12 @@
+{
+  "python": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "compile_seconds": null,
+  "compile_note": "build not repeated for this run; use --rebuild to record compile time",
+  "git_commit": "9c2197f52488",
+  "git_dirty": true,
+  "cmake": "unknown",
+  "ninja": "unknown",
+  "cxx_compiler": "g++ (Rev2, Built by MSYS2 project) 14.2.0",
+  "logical_cpus": 16
+}

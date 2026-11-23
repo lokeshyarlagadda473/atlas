@@ -4,6 +4,24 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added (release-readiness phase)
+
+- **Comparison suite `atlas-compare`** (`ATLAS_BUILD_COMPARE`, default OFF): verified benchmarks of Atlas against sequential C++, OpenMP, oneTBB, Eigen and a CBLAS library (OpenBLAS tested) for AXPY, reduction, SpMV, CG, GEMM, irregular loops, fork-join and task overhead. Missing libraries and unsupported comparisons are reported as *not performed*. `scripts/benchmark/run_comparison.py` / `compare_report.py` produce raw samples, ratios with bootstrap CIs and conservative verdicts.
+- **Tests**: regression tests R-010…R-028, independent known-answer numerical references (published RNG vectors; NumPy/LAPACK-generated data), property-based tests with reported seeds, parser fuzz-lite, strict RFC 8259 JSON validator, opt-in long stress tests (`ATLAS_BUILD_STRESS_TESTS`, `stress` workflow).
+- **CI** verified on Linux (GCC 13, Clang 18), Windows (MSVC), macOS (Apple Clang, macos-15), ASan+UBSan, TSan, clang-tidy, clang-format, docs, install-and-consume and benchmark smoke.
+- `examples/consumer`: stand-alone project that consumes an installed Atlas, used by the CI install test.
+- Prospective experiment E2 (registered before data collection), `SECURITY_REVIEW.md`, `.github/dependabot.yml`.
+- `ATLAS_MARCH_NATIVE` option; build configuration recorded in benchmark metadata.
+
+### Fixed (each with a regression test shown to fail before the fix)
+
+- Integer overflow in size computations (matrix element counts, arena and pool geometry, `allocate_array`, static-schedule block bounds, `ceil_div`).
+- Pool thread-count request had no upper bound.
+- `parallel_for` with cancellation: a token cancelled after the last chunk started no longer reports `cancelled` when no iteration was skipped; `parallel_reduce` no longer uses `std::vector<bool>` slots.
+- Matrix Market, edge-list and config parsers: strict token grammar, locale independence, hex-float rejection (Apple libc++), CRLF/blank-line handling, header-size checks before allocation, BOM handling.
+- `graph::is_symmetric` ignored edge multiplicity incorrectly; solvers now report breakdown on non-finite input; JSON writer rejects invalid UTF-8.
+- ASan stack-use-after-scope in a benchmark case (found by CI).
+
 ## [0.1.0] — release candidate (not yet published)
 
 First release.

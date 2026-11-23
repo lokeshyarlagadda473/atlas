@@ -1,6 +1,10 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
   "configurePresets": [
     {
       "name": "base",
@@ -15,19 +19,25 @@
       "name": "release",
       "displayName": "Release (tests, examples, benchmarks)",
       "inherits": "base",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     },
     {
       "name": "debug",
       "displayName": "Debug",
       "inherits": "base",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
     },
     {
       "name": "relwithdebinfo",
       "displayName": "RelWithDebInfo (for profiling)",
       "inherits": "base",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
     },
     {
       "name": "asan",
@@ -65,35 +75,177 @@
       "generator": "Visual Studio 17 2022",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "architecture": "x64",
-      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "stress",
+      "displayName": "Release + long-running stress tests",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ATLAS_BUILD_STRESS_TESTS": "ON",
+        "ATLAS_BUILD_BENCHMARKS": "OFF",
+        "ATLAS_BUILD_EXAMPLES": "OFF"
+      }
+    },
+    {
+      "name": "stress-tsan",
+      "displayName": "Stress tests under ThreadSanitizer",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "ATLAS_SANITIZER": "thread",
+        "ATLAS_BUILD_STRESS_TESTS": "ON",
+        "ATLAS_BUILD_BENCHMARKS": "OFF",
+        "ATLAS_BUILD_EXAMPLES": "OFF"
+      }
+    },
+    {
+      "name": "stress-asan",
+      "displayName": "Stress tests under ASan + UBSan",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "ATLAS_SANITIZER": "address,undefined",
+        "ATLAS_BUILD_STRESS_TESTS": "ON",
+        "ATLAS_BUILD_BENCHMARKS": "OFF",
+        "ATLAS_BUILD_EXAMPLES": "OFF"
+      }
     }
   ],
   "buildPresets": [
-    { "name": "release", "configurePreset": "release" },
-    { "name": "debug", "configurePreset": "debug" },
-    { "name": "relwithdebinfo", "configurePreset": "relwithdebinfo" },
-    { "name": "asan", "configurePreset": "asan" },
-    { "name": "tsan", "configurePreset": "tsan" },
-    { "name": "ci", "configurePreset": "ci" },
-    { "name": "msvc", "configurePreset": "msvc", "configuration": "Release" }
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "relwithdebinfo",
+      "configurePreset": "relwithdebinfo"
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan"
+    },
+    {
+      "name": "ci",
+      "configurePreset": "ci"
+    },
+    {
+      "name": "msvc",
+      "configurePreset": "msvc",
+      "configuration": "Release"
+    },
+    {
+      "name": "stress",
+      "configurePreset": "stress"
+    },
+    {
+      "name": "stress-tsan",
+      "configurePreset": "stress-tsan"
+    },
+    {
+      "name": "stress-asan",
+      "configurePreset": "stress-asan"
+    }
   ],
   "testPresets": [
     {
       "name": "base",
       "hidden": true,
-      "output": { "outputOnFailure": true },
-      "execution": { "jobs": 8, "timeout": 300, "noTestsAction": "error" }
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "jobs": 8,
+        "timeout": 300,
+        "noTestsAction": "error"
+      }
     },
-    { "name": "release", "inherits": "base", "configurePreset": "release" },
-    { "name": "debug", "inherits": "base", "configurePreset": "debug" },
-    { "name": "asan", "inherits": "base", "configurePreset": "asan" },
+    {
+      "name": "release",
+      "inherits": "base",
+      "configurePreset": "release"
+    },
+    {
+      "name": "debug",
+      "inherits": "base",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "asan",
+      "inherits": "base",
+      "configurePreset": "asan"
+    },
     {
       "name": "tsan",
       "inherits": "base",
       "configurePreset": "tsan",
-      "environment": { "TSAN_OPTIONS": "halt_on_error=1 second_deadlock_stack=1" }
+      "environment": {
+        "TSAN_OPTIONS": "halt_on_error=1 second_deadlock_stack=1"
+      }
     },
-    { "name": "ci", "inherits": "base", "configurePreset": "ci" },
-    { "name": "msvc", "inherits": "base", "configurePreset": "msvc", "configuration": "Release" }
+    {
+      "name": "ci",
+      "inherits": "base",
+      "configurePreset": "ci"
+    },
+    {
+      "name": "msvc",
+      "inherits": "base",
+      "configurePreset": "msvc",
+      "configuration": "Release"
+    },
+    {
+      "name": "stress",
+      "inherits": "base",
+      "configurePreset": "stress",
+      "environment": {
+        "ATLAS_STRESS_SCALE": "40",
+        "ATLAS_PROPERTY_CASES": "5000"
+      },
+      "execution": {
+        "jobs": 2,
+        "timeout": 3600
+      }
+    },
+    {
+      "name": "stress-tsan",
+      "inherits": "base",
+      "configurePreset": "stress-tsan",
+      "environment": {
+        "ATLAS_STRESS_SCALE": "4",
+        "ATLAS_PROPERTY_CASES": "1500",
+        "TSAN_OPTIONS": "halt_on_error=1 second_deadlock_stack=1"
+      },
+      "execution": {
+        "jobs": 2,
+        "timeout": 3600
+      }
+    },
+    {
+      "name": "stress-asan",
+      "inherits": "base",
+      "configurePreset": "stress-asan",
+      "environment": {
+        "ATLAS_STRESS_SCALE": "10",
+        "ATLAS_PROPERTY_CASES": "3000"
+      },
+      "execution": {
+        "jobs": 2,
+        "timeout": 3600
+      }
+    }
   ]
 }

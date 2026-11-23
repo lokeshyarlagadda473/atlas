@@ -214,10 +214,11 @@ TEST(PropertySolvers, CgAndGmresAreDeterministicAndReportTheTrueResidual) {
     for (std::size_t i = 0; i < n; ++i) {
       long double acc = 0.0L;
       for (std::size_t j = 0; j < n; ++j) {
-        acc += static_cast<long double>(dense(i, j)) * xs[j];
+        acc += static_cast<long double>(dense(i, j)) * static_cast<long double>(xs[j]);
       }
-      res2 += (b[i] - acc) * (b[i] - acc);
-      b2 += static_cast<long double>(b[i]) * b[i];
+      const long double bi = static_cast<long double>(b[i]);
+      res2 += (bi - acc) * (bi - acc);
+      b2 += bi * bi;
     }
     EXPECT_LE(std::sqrt(static_cast<double>(res2)),
               1.001e-10 * std::sqrt(static_cast<double>(b2)) + 1e-14);

@@ -1,0 +1,28 @@
+# Build trees
+/build/
+/out/
+/cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+
+# Generated documentation and website
+/site/
+/website/_site/
+/docs/api/generated/
+
+# Benchmark scratch output (curated results live in benchmarks/results/)
+/benchmark_results/
+atlas_trace.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.vs/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "local",
+      "displayName": "Local developer build (copy to CMakeUserPresets.json and edit)",
+      "inherits": "debug",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "ATLAS_WARNINGS_AS_ERRORS": "ON",
+        "ATLAS_USE_SYSTEM_GTEST": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [{ "name": "local", "configurePreset": "local" }],
+  "testPresets": [{ "name": "local", "configurePreset": "local", "output": { "outputOnFailure": true } }]
+}

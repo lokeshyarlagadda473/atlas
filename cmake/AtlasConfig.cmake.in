@@ -1,0 +1,24 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(Threads)
+
+include("${CMAKE_CURRENT_LIST_DIR}/AtlasTargets.cmake")
+
+# Components: find_package(Atlas COMPONENTS runtime compute ...).
+# check_required_components() requires Atlas_<component>_FOUND for each one.
+set(Atlas_COMPONENTS_AVAILABLE core memory runtime profiling compute graph backend)
+foreach(_atlas_comp IN LISTS Atlas_COMPONENTS_AVAILABLE)
+  if(TARGET Atlas::${_atlas_comp})
+    set(Atlas_${_atlas_comp}_FOUND TRUE)
+  endif()
+endforeach()
+foreach(_atlas_comp IN LISTS Atlas_FIND_COMPONENTS)
+  if(NOT Atlas_${_atlas_comp}_FOUND)
+    set(Atlas_${_atlas_comp}_FOUND FALSE)
+    set(Atlas_NOT_FOUND_MESSAGE "Unknown Atlas component: ${_atlas_comp}")
+  endif()
+endforeach()
+unset(_atlas_comp)
+
+check_required_components(Atlas)

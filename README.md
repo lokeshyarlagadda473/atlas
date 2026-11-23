@@ -1,0 +1,86 @@
+# Atlas
+
+**Atlas Open High-Performance Computing Infrastructure** is an open-source C++20 platform providing modular building blocks for parallel execution, memory management, numerical computing, graph processing, and reproducible performance measurement on multicore CPUs.
+
+> **Status: v0.1.0 (first release, pre-1.0).** The CPU runtime, memory, compute, graph, profiling and benchmarking modules are implemented and tested. APIs may change between 0.x minor versions. GPU and distributed execution are **not** implemented yet; see [ROADMAP.md](ROADMAP.md).
+
+## What is in v0.1.0
+
+| Module | Provides |
+|---|---|
+| **Core** (`Atlas::core`) | `Error`/`Result`/`Status`, configuration files, logging, platform and CPU-feature detection, portable RNG, JSON writer |
+| **Runtime** (`Atlas::runtime`) | Thread pool (work-stealing or central queue), futures, `TaskGroup`, cancellation, `parallel_for` / `parallel_reduce` / `parallel_transform` with static, dynamic, guided and recursive schedules, DAG `TaskGraph`, runtime statistics |
+| **Memory** (`Atlas::memory`) | Aligned allocation and allocator, `FixedBlockPool`, `Arena`, `BufferPool`, allocation-tracking `std::pmr` resource, cache-line padding |
+| **Compute** (`Atlas::compute`) | Vector ops, dense matrices, blocked GEMM, COO/CSR/CSC sparse matrices, SpMV, Matrix Market I/O, Conjugate Gradient, restarted GMRES, Jacobi preconditioner, LU solve |
+| **Graph** (`Atlas::graph`) | Edge lists, adjacency lists, CSR graphs, BFS (sequential and parallel), connected components, PageRank, R-MAT and other generators, edge-list I/O |
+| **Profiling** (`Atlas::profiling`) | Opt-in region profiler, Chrome/Perfetto trace export, process memory usage, JSON reports |
+| **Backend** (`Atlas::backend`) | Backend interface with a CPU implementation (GPU backends are future work) |
+| **AtlasBench** | Benchmark harness with warm-up, repetitions, percentiles, hardware metadata, CSV/JSON export, report generation and regression comparison |
+
+Every parallel reduction in Atlas is **deterministic**: results are bitwise identical for any number of threads.
+
+## Quick start
+
+Requirements: a C++20 compiler (GCC ≥ 11, Clang ≥ 15, or MSVC 19.3x), CMake ≥ 3.25, Ninja (recommended), Python 3.9+ for scripts. GoogleTest is fetched automatically (pinned by hash) when tests are enabled.
+
+```sh
+git clone <repository-url> atlas && cd atlas
+cmake --preset release
+cmake --build --preset release
+ctest --preset release
+```
+
+Install and use from another CMake project:
+
+```sh
+cmake --install build/release --prefix /path/to/install
+```
+
+```cmake
+find_package(Atlas 0.1 REQUIRED)
+target_link_libraries(my_app PRIVATE Atlas::atlas)   # or Atlas::runtime, Atlas::compute, ...
+```
+
+```cpp
+#include <atlas/atlas.hpp>
+
+int main() {
+  atlas::runtime::ThreadPool pool;
+  const atlas::runtime::ExecutionPolicy par(pool);
+
+  auto a = atlas::compute::poisson_2d(256, 256);            // SPD sparse matrix
+  atlas::compute::Vector b(a.rows(), 1.0), x(a.rows(), 0.0);
+  auto report = atlas::compute::conjugate_gradient(par, atlas::compute::CsrOperator(a), b, x);
+  return report.converged() ? 0 : 1;
+}
+```
+
+More: [Getting started](docs/getting_started/index.md) · [Tutorials](docs/tutorials/index.md) · [Architecture](docs/architecture/overview.md) · [Benchmarks](docs/performance/benchmarking.md) · [Examples](examples/)
+
+## Repository layout
+
+```
+include/atlas/   public headers, one directory per module
+src/             module implementations
+tests/           unit, integration, numerical, concurrency, regression tests
+examples/        runnable examples (built and executed by CTest)
+benchmarks/      AtlasBench framework, workloads, configs, results
+research/        research questions, experiment configs/scripts, reports
+docs/            MkDocs documentation site (+ Doxygen API config)
+website/         static project website (python website/build.py)
+scripts/         build, test, benchmark, documentation and release helpers
+cmake/           CMake modules and package configuration
+.github/         CI workflows, issue and PR templates
+```
+
+## Performance claims
+
+Atlas publishes only numbers it has measured, with the raw samples and machine metadata alongside ([benchmarks/results/](benchmarks/results/)). No comparison against Eigen, oneTBB, Kokkos, OpenMP or vendor BLAS has been performed yet; Atlas makes no claim to outperform them.
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and [GOVERNANCE.md](GOVERNANCE.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE). If you use Atlas in research, please cite it using [CITATION.cff](CITATION.cff).

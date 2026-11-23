@@ -1,0 +1,77 @@
+site_name: Atlas Documentation
+site_description: Atlas Open High-Performance Computing Infrastructure — user, developer and architecture documentation.
+docs_dir: docs
+site_dir: site
+strict: true
+use_directory_urls: false
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue grey
+      accent: teal
+      toggle: { icon: material/weather-night, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle: { icon: material/weather-sunny, name: Light mode }
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+exclude_docs: |
+  api/Doxyfile
+  api/generated/
+nav:
+  - Home: index.md
+  - Getting started:
+      - Overview: getting_started/index.md
+      - Installation: installation/index.md
+      - Your first program: getting_started/first_program.md
+      - Troubleshooting: troubleshooting.md
+  - Tutorials:
+      - Overview: tutorials/index.md
+      - Runtime: tutorials/runtime.md
+      - Memory: tutorials/memory.md
+      - Numerical computing: tutorials/numerical.md
+      - Graph computing: tutorials/graph.md
+      - Profiling: tutorials/profiling.md
+      - Benchmarking: tutorials/benchmarking.md
+  - Architecture:
+      - Overview: architecture/overview.md
+      - Runtime: architecture/runtime.md
+      - Scheduler: architecture/scheduler.md
+      - Task dependency model: architecture/task_graphs.md
+      - Memory: architecture/memory.md
+      - Numerical subsystem: architecture/numerical.md
+      - Graph subsystem: architecture/graph.md
+      - Backend: architecture/backend.md
+      - Profiling: architecture/profiling.md
+      - Decision records: architecture/decisions/index.md
+  - Performance:
+      - Benchmark methodology: performance/benchmarking.md
+      - Measured results: performance/results.md
+  - Research: research/index.md
+  - API reference: api/index.md
+  - Contributing:
+      - Developer guide: contributing/index.md
+      - Repository structure: contributing/repository.md
+      - Building: contributing/building.md
+      - Coding standards: contributing/coding_standards.md
+      - API conventions: contributing/api_conventions.md
+      - Testing: contributing/testing.md
+      - Debugging: contributing/debugging.md
+      - Release procedure: contributing/release.md
+  - Release notes: release_notes/v0.1.0.md

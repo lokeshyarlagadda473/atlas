@@ -1,0 +1,1 @@
+build/gcc/benchmarks/atlas-bench.exe --config research/experiment_configs/scheduling_study.cfg --out research/results/20261123T013259Z_scheduling-study-E1

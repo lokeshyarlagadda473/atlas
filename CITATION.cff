@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Atlas in your research, please cite it as below."
+title: "Atlas: Open High-Performance Computing Infrastructure"
+type: software
+version: 0.1.0
+license: Apache-2.0
+# TODO(maintainers): replace with the real author list and repository URL
+# before the first public release. Do not list people without consent.
+authors:
+  - name: "The Atlas contributors"
+abstract: >-
+  Atlas is an open-source C++20 platform providing a work-stealing CPU
+  runtime with deterministic parallel reductions and task graphs, memory
+  management utilities, sparse and dense numerical kernels with Krylov
+  solvers, graph algorithms, profiling, and a reproducible benchmarking
+  framework.
+keywords:
+  - high-performance computing
+  - parallel runtime
+  - work stealing
+  - sparse linear algebra
+  - graph algorithms
+  - benchmarking

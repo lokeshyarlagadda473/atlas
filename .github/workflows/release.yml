@@ -1,0 +1,40 @@
+name: Release
+
+# Runs when a maintainer pushes a version tag (vX.Y.Z). It builds, tests and
+# packages Atlas, then creates a DRAFT GitHub release. A maintainer must
+# review and publish the draft manually.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Check tag matches project version
+        run: python3 scripts/release/check_version.py "${GITHUB_REF_NAME}"
+
+      - name: Build and test
+        run: |
+          cmake --preset ci
+          cmake --build --preset ci
+          ctest --preset ci
+
+      - name: Package source and install tree
+        run: python3 scripts/release/package.py --version "${GITHUB_REF_NAME#v}" --build-dir build/ci --out dist
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --draft --title "Atlas ${GITHUB_REF_NAME}" \
+            --notes-file "docs/release_notes/${GITHUB_REF_NAME}.md"

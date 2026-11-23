@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Linux GCC 13",    os: ubuntu-24.04, cc: gcc-13,   cxx: g++-13 }
+          - { name: "Linux Clang 18",  os: ubuntu-24.04, cc: clang-18, cxx: clang++-18 }
+          - { name: "macOS Clang",     os: macos-14,     cc: clang,    cxx: clang++ }
+          - { name: "Windows MSVC",    os: windows-2022, msvc: true }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Ninja (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Install Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Configure (GCC/Clang)
+        if: ${{ !matrix.msvc }}
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: cmake --preset ci
+
+      - name: Build (GCC/Clang)
+        if: ${{ !matrix.msvc }}
+        run: cmake --build --preset ci
+
+      - name: Test (GCC/Clang)
+        if: ${{ !matrix.msvc }}
+        run: ctest --preset ci
+
+      - name: Configure, build and test (MSVC)
+        if: ${{ matrix.msvc }}
+        shell: pwsh
+        run: |
+          cmake --preset msvc -DATLAS_WARNINGS_AS_ERRORS=ON
+          cmake --build --preset msvc
+          ctest --preset msvc
+
+      - name: Upload test log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-log-${{ matrix.os }}-${{ matrix.cxx || 'msvc' }}
+          path: build/**/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+
+  install-consumer:
+    name: Install and consume (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Build and install
+        run: |
+          cmake -S . -B build/pkg -G Ninja -DCMAKE_BUILD_TYPE=Release \
+                -DATLAS_BUILD_TESTS=OFF -DATLAS_BUILD_EXAMPLES=OFF -DATLAS_BUILD_BENCHMARKS=OFF
+          cmake --build build/pkg
+          cmake --install build/pkg --prefix "$RUNNER_TEMP/atlas-install"
+      - name: Build external consumer project
+        run: python3 scripts/test/install_test.py --prefix "$RUNNER_TEMP/atlas-install"
+
+  benchmark-smoke:
+    name: Benchmark smoke (verifies every workload)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: cmake --preset release -DATLAS_BUILD_TESTS=OFF && cmake --build --preset release
+      - run: ./build/release/benchmarks/atlas-bench --config benchmarks/configs/smoke.cfg --out smoke
+
+  format:
+    name: clang-format
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang-format-18
+      - run: python3 scripts/build/format.py --check --clang-format clang-format-18

@@ -1,0 +1,43 @@
+# Atlas test suite (GoogleTest + CTest).
+
+if(ATLAS_USE_SYSTEM_GTEST)
+  find_package(GTest REQUIRED)
+else()
+  include(FetchContent)
+  # Pinned release with verified SHA-256 (BSD-3-Clause license).
+  FetchContent_Declare(googletest
+    URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.tar.gz
+    URL_HASH SHA256=7b42b4d6ed48810c5362c265a17faebe90dc2373c885e5216439d37927f02926
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+  set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+  set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
+  FetchContent_MakeAvailable(googletest)
+endif()
+
+include(GoogleTest)
+
+# atlas_add_test(<name> <label> <sources...>)
+function(atlas_add_test name label)
+  add_executable(${name} ${ARGN})
+  target_link_libraries(${name} PRIVATE Atlas::atlas GTest::gtest_main)
+  target_compile_definitions(${name} PRIVATE
+    ATLAS_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
+  atlas_configure_target(${name})
+  gtest_discover_tests(${name}
+    PROPERTIES LABELS ${label} TIMEOUT 120
+    DISCOVERY_TIMEOUT 60)
+endfunction()
+
+atlas_add_test(atlas_test_core unit unit/test_core.cpp)
+atlas_add_test(atlas_test_memory unit unit/test_memory.cpp)
+atlas_add_test(atlas_test_graph unit unit/test_graph.cpp)
+atlas_add_test(atlas_test_profiling_backend unit unit/test_profiling_backend.cpp)
+atlas_add_test(atlas_test_thread_pool concurrency concurrency/test_thread_pool.cpp)
+atlas_add_test(atlas_test_parallel concurrency concurrency/test_parallel.cpp)
+atlas_add_test(atlas_test_task_graph concurrency concurrency/test_task_graph.cpp)
+atlas_add_test(atlas_test_dense numerical numerical/test_dense.cpp)
+atlas_add_test(atlas_test_sparse numerical numerical/test_sparse.cpp)
+atlas_add_test(atlas_test_solvers numerical numerical/test_solvers.cpp)
+atlas_add_test(atlas_test_integration integration integration/test_integration.cpp)
+atlas_add_test(atlas_test_regression regression regression/test_regression.cpp)

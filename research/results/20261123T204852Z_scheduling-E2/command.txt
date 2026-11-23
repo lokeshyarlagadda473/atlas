@@ -1,0 +1,1 @@
+atlas-bench.exe --filter research.irregular_loop --sizes medium --threads <p> --schedulers work_stealing, central_queue --warmup 2 --repetitions 6 --out block<k>_p<p>  (order: order.json)

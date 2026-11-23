@@ -25,6 +25,7 @@ First release.
 - Steal counters were incremented after task execution, so statistics read right after a dependent task completed could miss them (now counted at acquisition).
 - Matrix Market reader reserved memory based on the untrusted header (could throw `std::length_error` on crafted input).
 - `TaskGroup::wait()` could sleep while stealable subtasks existed, serializing recursive work (regression test R-009).
+- Stack-use-after-scope in `parallel_for` with dynamic/guided schedules (found by ASan in CI).
 - The installed CMake package failed `find_package(Atlas COMPONENTS ...)` (component `_FOUND` variables were not set).
 - Benchmark harness: measured work now runs inside a pool worker, so a thread count of p means exactly p executing threads.
 

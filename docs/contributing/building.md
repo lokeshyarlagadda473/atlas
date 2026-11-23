@@ -35,7 +35,7 @@ Copy `CMakeUserPresets.json.example` to `CMakeUserPresets.json` for personal pre
 ```sh
 cmake --preset debug                         # writes compile_commands.json
 python scripts/build/tidy.py --build-dir build/debug
-python scripts/build/format.py --check
+python scripts/build/format.py --check   # CI pins clang-format 19.1.5: pip install clang-format==19.1.5
 ```
 
 ## Documentation

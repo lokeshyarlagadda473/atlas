@@ -32,7 +32,7 @@ struct BuildInfo {
   std::string build_type;  ///< CMake configuration, e.g. "Release"
   std::string compiler;    ///< compiler identification and version
   std::string sanitizer;   ///< sanitizer instrumentation, empty if none
-  long cxx_standard;       ///< value of __cplusplus
+  long cxx_standard = 0;   ///< value of __cplusplus
 };
 
 [[nodiscard]] BuildInfo build_info();

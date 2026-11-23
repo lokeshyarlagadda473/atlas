@@ -1,6 +1,7 @@
 #include "atlas/memory/buffer_pool.hpp"
 
 #include <bit>
+#include <new>
 #include <utility>
 
 #include "atlas/core/error.hpp"
@@ -93,12 +94,16 @@ void BufferPool::release(std::byte* data, std::size_t capacity) noexcept {
     std::lock_guard<std::mutex> lock(mutex_);
     --stats_.outstanding;
     if (cache && stats_.cached_bytes + capacity <= options_.max_total_cached_bytes) {
+      bool cached = false;
       try {
         free_[static_cast<std::size_t>(std::countr_zero(capacity))].push_back(data);
+        cached = true;
+      } catch (const std::bad_alloc&) {
+        cached = false;  // could not grow the free list: release the buffer instead
+      }
+      if (cached) {
         stats_.cached_bytes += capacity;
         return;
-      } catch (...) {
-        // Out of memory growing the free list: fall through and free.
       }
     }
   }

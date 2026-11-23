@@ -59,6 +59,7 @@ std::vector<RegionSummary> Profiler::summary() const {
     }
   }
   std::vector<RegionSummary> out;
+  out.reserve(by_name.size());
   for (auto& [name, s] : by_name) {
     out.push_back(s);
   }

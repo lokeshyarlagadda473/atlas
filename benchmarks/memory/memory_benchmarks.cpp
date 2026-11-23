@@ -31,7 +31,9 @@ std::size_t churn(std::size_t n, std::vector<void*>& slots, Alloc&& alloc, Free&
     static_cast<unsigned char*>(slots[i])[0] = static_cast<unsigned char>(i);
   }
   for (std::size_t i = 0; i < n; ++i) {
-    touched += static_cast<unsigned char*>(slots[i])[0] == static_cast<unsigned char>(i) ? 1 : 0;
+    touched += static_cast<unsigned char*>(slots[i])[0] == static_cast<unsigned char>(i)
+                   ? std::size_t{1}
+                   : std::size_t{0};
     release(slots[i]);
   }
   return touched;

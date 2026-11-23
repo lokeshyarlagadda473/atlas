@@ -104,8 +104,8 @@ TEST(ParallelTransform, MapsAndChecksSizes) {
   std::iota(in.begin(), in.end(), 0);
   std::vector<long> out(1000);
   parallel_transform<int, long>(ExecutionPolicy(pool), in, out, [](int x) { return 2L * x; });
-  for (int i = 0; i < 1000; ++i)
-    ASSERT_EQ(out[i], 2L * i);
+  for (std::size_t i = 0; i < out.size(); ++i)
+    ASSERT_EQ(out[i], 2L * static_cast<long>(i));
   std::vector<long> wrong(3);
   EXPECT_THROW((parallel_transform<int, long>(ExecutionPolicy(pool), in, wrong,
                                               [](int x) { return long{x}; })),

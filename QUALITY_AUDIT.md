@@ -38,6 +38,9 @@
 | Q-7 | CG benchmark `verify()` used an invalid criterion (CG does not guarantee a decreasing residual 2-norm) | benchmark smoke failed | verify bitwise equality with a sequential run | smoke test |
 | Q-8 | `FixedBlockPool::deallocate` precondition unchecked | review | debug-build ownership check | — |
 | Q-9 | **Installed package rejected `find_package(Atlas COMPONENTS …)`**: the config file never set `Atlas_<comp>_FOUND`, so `check_required_components` failed for every requested component | clean-copy install plus external consumer project (`scripts/test/install_test.py`) | set per-component `_FOUND` variables; unknown components still fail with a message | install test (CI job `install-consumer`), re-run locally: passes; negative check with a bogus component: correctly NOT FOUND |
+| Q-10 | **Stack-use-after-scope in `parallel_for` (dynamic/guided schedules)**: the shared chunk counter was declared inside a `case` block while tasks using it ran until `group.wait()` after the `switch` — undefined behaviour, invisible on GCC/Windows and to TSan | first GitHub CI run, ASan+UBSan job (Clang 18): 80 test failures | counter moved to function scope | ASan job in CI |
+| Q-11 | Portability: Clang's `-Wconversion` implies `-Wsign-conversion` (3 sites in tests/benchmarks); MSVC C4324 on intentional `alignas` padding | first CI run (Clang 18, MSVC) | sites fixed; `-Wsign-conversion` added to the GCC/Clang warning set so local builds catch it; C4324 disabled with justification | CI |
+| Q-12 | Ten clang-tidy findings (uninitialized `BuildInfo::cxx_standard`, int multiplications widened to `size_t`, empty catch, missing `reserve`, `getenv` thread-safety) | first CI clang-tidy job | all fixed or annotated with a justified `NOLINT` (getenv; documented in the header) | CI |
 
 No test was disabled, skipped, or loosened to make it pass. The one assertion that changed (Q-2) moved from a non-guaranteed outcome to a guaranteed one with exact bounds.
 

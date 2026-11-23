@@ -68,7 +68,8 @@ Logger& default_logger() {
       std::free(raw);
     }
 #else
-    if (const char* raw = std::getenv("ATLAS_LOG_LEVEL")) {
+    // Runs once (function-local static init); see config.cpp on getenv safety.
+    if (const char* raw = std::getenv("ATLAS_LOG_LEVEL")) {  // NOLINT(concurrency-mt-unsafe)
       level = parse_log_level(raw, level);
     }
 #endif

@@ -55,7 +55,8 @@ class Config {
   /// Imports environment variables with the given prefix. ATLAS_RUNTIME_THREADS
   /// becomes key "runtime.threads" (prefix stripped, lower-cased, '_' -> '.').
   /// Only variables listed in `names` are consulted, so no environment
-  /// enumeration is required.
+  /// enumeration is required. Not safe to call while another thread
+  /// modifies the process environment (setenv/putenv).
   void merge_environment(const std::vector<std::string>& names, std::string_view prefix = "ATLAS_");
 
   /// Copies all entries of `other` into this config, overwriting duplicates.

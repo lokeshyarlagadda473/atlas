@@ -219,7 +219,9 @@ void Config::merge_environment(const std::vector<std::string>& names, std::strin
     std::string value(raw);
     std::free(raw);
 #else
-    const char* raw = std::getenv(name.c_str());
+    // getenv is only unsafe if another thread modifies the environment
+    // concurrently; Atlas never does, and merge_environment documents it.
+    const char* raw = std::getenv(name.c_str());  // NOLINT(concurrency-mt-unsafe)
     if (raw == nullptr) {
       continue;
     }

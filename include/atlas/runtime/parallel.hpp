@@ -134,6 +134,11 @@ void run_range(ThreadPool& pool, std::size_t begin, std::size_t end, RangeBody& 
   const std::size_t n = end - begin;
   const std::size_t workers = std::max<std::size_t>(1, pool.num_workers());
   const CancellationToken& token = opt.cancellation;
+  // Shared chunk counter for the dynamic/guided schedules. It must live at
+  // function scope: tasks capture it by reference and run until
+  // group.wait() below, after the switch statement has ended. (Declaring it
+  // inside the case block was a stack-use-after-scope bug found by ASan.)
+  std::atomic<std::size_t> next{begin};
   TaskGroup group(pool);
 
   switch (opt.schedule) {
@@ -172,7 +177,6 @@ void run_range(ThreadPool& pool, std::size_t begin, std::size_t end, RangeBody& 
       const std::size_t g =
           opt.grain != 0 ? opt.grain : std::max<std::size_t>(1, n / (8 * workers));
       const bool guided = opt.schedule == Schedule::guided;
-      std::atomic<std::size_t> next{begin};
       const std::size_t tasks = std::min(workers, ceil_div(n, g));
       for (std::size_t t = 0; t < tasks; ++t) {
         group.run([&body, &token, &group, &next, end, g, guided, workers] {

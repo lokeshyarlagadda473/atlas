@@ -5,7 +5,10 @@ include_guard(GLOBAL)
 
 function(atlas_configure_target target)
   if(MSVC)
-    target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8 /Zc:__cplusplus /EHsc)
+    target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8 /Zc:__cplusplus /EHsc
+      # C4324: "structure was padded due to alignment specifier" - the padding
+      # is the purpose of alignas(cache_line_size) (false-sharing avoidance).
+      /wd4324)
     if(ATLAS_WARNINGS_AS_ERRORS)
       target_compile_options(${target} PRIVATE /WX)
     endif()
@@ -19,7 +22,7 @@ function(atlas_configure_target target)
   else()
     target_compile_options(${target} PRIVATE
       -Wall -Wextra -Wpedantic -Wshadow -Wnon-virtual-dtor -Wold-style-cast
-      -Wcast-align -Woverloaded-virtual -Wconversion -Wdouble-promotion
+      -Wcast-align -Woverloaded-virtual -Wconversion -Wsign-conversion -Wdouble-promotion
       -Wformat=2 -Wimplicit-fallthrough
       # Designated initializers intentionally omit defaulted members.
       -Wno-missing-field-initializers)

@@ -4,6 +4,7 @@
 
 #include <atomic>
 #include <limits>
+#include <locale>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -11,6 +12,8 @@
 #include <gtest/gtest.h>
 
 #include "atlas/atlas.hpp"
+
+#include "json_validator.hpp"
 
 using namespace atlas;
 
@@ -201,4 +204,168 @@ TEST(AuditRegression, R020_GmresIsBitwiseDeterministicAcrossThreadCounts) {
     EXPECT_EQ(rp.iterations, rs.iterations) << t << " threads";
     EXPECT_EQ(x, ref) << t << " threads";
   }
+}
+
+// R-021: CsrGraph::is_symmetric is documented as "for every edge (u, v) the
+// edge (v, u) exists", but compared edge multiplicities: a duplicated edge
+// made a symmetric graph report false. Found by the graph property test.
+TEST(AuditRegression, R021_SymmetryIgnoresEdgeMultiplicity) {
+  const graph::EdgeList multi{3, {{0, 1}, {0, 1}, {1, 0}, {1, 2}, {2, 1}, {2, 1}, {2, 1}}};
+  EXPECT_TRUE(graph::CsrGraph::from_edge_list(multi).is_symmetric());
+  const graph::EdgeList missing{3, {{0, 1}, {0, 1}, {1, 0}, {1, 2}}};  // 2 -> 1 absent
+  EXPECT_FALSE(graph::CsrGraph::from_edge_list(missing).is_symmetric());
+  EXPECT_TRUE(graph::CsrGraph::from_edge_list(graph::EdgeList{2, {{0, 0}, {1, 1}}}).is_symmetric());
+  EXPECT_TRUE(graph::CsrGraph().is_symmetric());
+  // Raw (unsorted) adjacency arrays are accepted by the constructor too.
+  EXPECT_TRUE(graph::CsrGraph(3, {0, 2, 4, 6}, {2, 1, 2, 0, 1, 0}).is_symmetric());
+}
+
+// ---------------------------------------------------------------------------
+// Locale independence and parser strictness (R-022 ... R-027)
+// ---------------------------------------------------------------------------
+
+namespace {
+/// A hostile global locale: decimal comma and '.' thousands grouping. Any code
+/// that formats or parses numbers through a default-constructed stream
+/// misbehaves under it ("1.234.567", "1,5").
+struct HostileNumpunct : std::numpunct<char> {
+  char do_decimal_point() const override { return ','; }
+  char do_thousands_sep() const override { return '.'; }
+  std::string do_grouping() const override { return "\3"; }
+};
+
+class ScopedHostileLocale {
+ public:
+  ScopedHostileLocale()
+      : old_(std::locale::global(std::locale(std::locale::classic(), new HostileNumpunct))) {}
+  ~ScopedHostileLocale() { std::locale::global(old_); }
+  ScopedHostileLocale(const ScopedHostileLocale&) = delete;
+  ScopedHostileLocale& operator=(const ScopedHostileLocale&) = delete;
+
+ private:
+  std::locale old_;
+};
+}  // namespace
+
+// R-022: JsonWriter wrote integers through the stream's locale, so a global
+// locale with digit grouping produced invalid JSON such as 1.234.567.
+TEST(AuditRegression, R022_JsonIsValidUnderAGroupingLocale) {
+  ScopedHostileLocale locale;
+  std::ostringstream out;
+  JsonWriter w(out, false);
+  w.begin_object()
+      .field("big", std::int64_t{1234567})
+      .field("neg", std::int64_t{-9876543210})
+      .field("u", std::uint64_t{18446744073709551615ULL})
+      .field("d", 1234.5);
+  w.end_object();
+  std::string err;
+  EXPECT_TRUE(atlas_test::is_valid_json(out.str(), &err)) << err << "\n" << out.str();
+  EXPECT_NE(out.str().find("\"big\":1234567"), std::string::npos) << out.str();
+  EXPECT_NE(out.str().find("\"d\":1234.5"), std::string::npos) << out.str();
+}
+
+// R-023: Matrix Market and edge-list readers/writers followed the global
+// locale: under a decimal-comma locale "1.5" was silently read as 1.
+TEST(AuditRegression, R023_TextFormatsRoundTripUnderADecimalCommaLocale) {
+  ScopedHostileLocale locale;
+  compute::CooMatrix m(2000, 2000);
+  m.add(1234, 1999, 1.5);
+  m.add(0, 0, -0.25);
+  std::stringstream mm;
+  ASSERT_TRUE(compute::write_matrix_market(mm, m).ok());
+  EXPECT_NE(mm.str().find("1235 2000 1.5"), std::string::npos) << mm.str();
+  auto back = compute::read_matrix_market(mm);
+  ASSERT_TRUE(back) << back.error().describe();
+  const auto csr = compute::CsrMatrix::from_coo(back.value());
+  EXPECT_EQ(csr.to_dense()(1234, 1999), 1.5);
+  EXPECT_EQ(csr.to_dense()(0, 0), -0.25);
+
+  std::istringstream hand("%%MatrixMarket matrix coordinate real general\n2 2 1\n1 2 1.5\n");
+  auto hm = compute::read_matrix_market(hand);
+  ASSERT_TRUE(hm);
+  EXPECT_EQ(compute::CsrMatrix::from_coo(hm.value()).to_dense()(0, 1), 1.5);
+
+  graph::EdgeList e{5000, {{1234, 4999}, {0, 1}}};
+  std::stringstream el;
+  ASSERT_TRUE(graph::write_edge_list(el, e).ok());
+  auto eb = graph::read_edge_list(el);
+  ASSERT_TRUE(eb) << eb.error().describe();
+  EXPECT_EQ(eb.value().num_vertices, 5000u);
+  EXPECT_EQ(eb.value().edges, e.edges);
+}
+
+// R-024: Config::get_double used strtod, which follows the C library's
+// LC_NUMERIC; applications that call setlocale(LC_ALL, "") under a
+// decimal-comma locale could not read "1.5".
+TEST(AuditRegression, R024_ConfigDoublesAreLocaleIndependent) {
+  const char* const candidates[] = {"de_DE.UTF-8", "de_DE.utf8", "de_DE",
+                                    "fr_FR.UTF-8", "fr_FR.utf8", "German_Germany.1252"};
+  const std::string previous = std::setlocale(LC_NUMERIC, nullptr);
+  bool switched = false;
+  for (const char* name : candidates) {
+    if (std::setlocale(LC_NUMERIC, name) != nullptr && std::localeconv()->decimal_point[0] == ',') {
+      switched = true;
+      break;
+    }
+  }
+  if (!switched) {
+    std::setlocale(LC_NUMERIC, previous.c_str());
+    GTEST_SKIP() << "no decimal-comma C locale installed on this machine";
+  }
+  auto cfg = Config::parse("x = 1.5\ny = 2.5e3\n");
+  const auto x = cfg.value().get_double("x");
+  const auto y = cfg.value().get_double("y");
+  std::setlocale(LC_NUMERIC, previous.c_str());
+  ASSERT_TRUE(x) << x.error().describe();
+  EXPECT_EQ(x.value(), 1.5);
+  ASSERT_TRUE(y);
+  EXPECT_EQ(y.value(), 2500.0);
+}
+
+// R-025: Matrix Market headers and entries were parsed with stream
+// extraction: negative sizes wrapped to huge unsigned values and trailing
+// junk or non-finite numbers were accepted.
+TEST(AuditRegression, R025_MatrixMarketIsStrict) {
+  const std::string banner = "%%MatrixMarket matrix coordinate real general\n";
+  for (const char* body : {"-1 5 3\n", "5 -1 3\n", "2 2 -1\n", "99999999999999999999 1 1\n",
+                           "2 2 1\n1x 1 2.0\n", "2 2 1\n1 1 nan\n", "2 2 1\n1 1 inf\n",
+                           "2 2 1\n1 1 1e999\n", "2 2 1\n-1 1 2.0\n", "2 2 1\n1 1\n", "2 x 1\n"}) {
+    std::istringstream in(banner + body);
+    auto r = compute::read_matrix_market(in);
+    EXPECT_FALSE(r) << "accepted: " << body;
+    if (!r) {
+      EXPECT_EQ(r.error().code(), ErrorCode::parse_error) << body;
+    }
+  }
+  std::istringstream good(banner + "2 2 2\n1 1 2.0\n2 2 -3.5e-2\n");
+  EXPECT_TRUE(compute::read_matrix_market(good));
+}
+
+// R-026: a UTF-8 byte-order mark (added by common Windows editors) became part
+// of the first key, so that key was silently unreachable.
+TEST(AuditRegression, R026_ConfigIgnoresUtf8Bom) {
+  auto cfg = Config::parse("\xEF\xBB\xBFthreads = 4\nname = atlas\r\n[sec]\r\nk = v\r\n");
+  ASSERT_TRUE(cfg) << cfg.error().describe();
+  EXPECT_EQ(cfg.value().get_int("threads").value(), 4);
+  EXPECT_EQ(cfg.value().get_string("name").value(), "atlas");
+  EXPECT_EQ(cfg.value().get_string("sec.k").value(), "v");
+}
+
+// R-027: the edge-list reader accepted partially numeric ids ("1x") through
+// stream extraction; ids must be whole non-negative decimal integers.
+TEST(AuditRegression, R027_EdgeListIdsMustBeWholeNumbers) {
+  for (const char* line : {"1x 2\n", "1 2x\n", "-1 2\n", "1 -2\n", "1.5 2\n", "0x10 1\n", "1\n",
+                           "99999999999999999999 1\n"}) {
+    std::istringstream in(line);
+    auto r = graph::read_edge_list(in);
+    EXPECT_FALSE(r) << "accepted: " << line;
+    if (!r) {
+      EXPECT_EQ(r.error().code(), ErrorCode::parse_error) << line;
+    }
+  }
+  std::istringstream weighted("0 1 0.5\n1\t2\t7\n  2   3  \n");  // extra columns are ignored
+  auto ok = graph::read_edge_list(weighted);
+  ASSERT_TRUE(ok) << ok.error().describe();
+  EXPECT_EQ(ok.value().edges.size(), 3u);
 }

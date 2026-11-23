@@ -147,15 +147,20 @@ CsrGraph CsrGraph::transpose() const {
 }
 
 bool CsrGraph::is_symmetric() const {
+  // Symmetric means: for every edge (u, v) the edge (v, u) exists. Edge
+  // multiplicity is irrelevant, so compare the *sets* of out- and
+  // in-neighbours of every vertex (transpose() yields sorted in-lists; the
+  // out-lists are sorted here because raw arrays need not be).
   const CsrGraph t = transpose();
-  if (t.offsets_ != offsets_) {
-    return false;
-  }
+  std::vector<vertex_t> out;
+  std::vector<vertex_t> in;
   for (vertex_t v = 0; v < num_vertices_; ++v) {
-    auto a = std::vector<vertex_t>(neighbors(v).begin(), neighbors(v).end());
-    std::sort(a.begin(), a.end());
-    const auto b = t.neighbors(v);
-    if (!std::equal(a.begin(), a.end(), b.begin(), b.end())) {
+    out.assign(neighbors(v).begin(), neighbors(v).end());
+    std::sort(out.begin(), out.end());
+    out.erase(std::unique(out.begin(), out.end()), out.end());
+    in.assign(t.neighbors(v).begin(), t.neighbors(v).end());
+    in.erase(std::unique(in.begin(), in.end()), in.end());
+    if (out != in) {
       return false;
     }
   }

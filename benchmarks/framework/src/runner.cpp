@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <locale>
 #include <numeric>
 #include <sstream>
 #include <thread>
@@ -272,6 +273,7 @@ std::vector<InstanceResult> run(const Registry& registry, const Settings& settin
 void write_csv(const std::string& path, const std::vector<InstanceResult>& results) {
   std::ofstream out(path);
   atlas::require(static_cast<bool>(out), atlas::ErrorCode::io_error, "cannot write " + path);
+  out.imbue(std::locale::classic());  // numbers must not follow the global locale
   out << "name,group,size,n,threads,scheduler,params,repetitions,median_s,mean_s,stddev_s,min_s,"
          "max_s,"
          "p10_s,p90_s,p95_s,cv,items_per_run,items_unit,throughput_per_s,verified,error\n";

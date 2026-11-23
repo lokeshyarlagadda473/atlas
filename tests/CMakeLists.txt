@@ -21,6 +21,8 @@ include(GoogleTest)
 function(atlas_add_test name label)
   add_executable(${name} ${ARGN})
   target_link_libraries(${name} PRIVATE Atlas::atlas GTest::gtest_main)
+  target_include_directories(${name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/numerical
+                             ${CMAKE_CURRENT_SOURCE_DIR}/support)
   target_compile_definitions(${name} PRIVATE
     ATLAS_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
   atlas_configure_target(${name})
@@ -30,6 +32,8 @@ function(atlas_add_test name label)
 endfunction()
 
 atlas_add_test(atlas_test_core unit unit/test_core.cpp)
+atlas_add_test(atlas_test_json unit unit/test_json_validity.cpp)
+atlas_add_test(atlas_test_properties_rtg unit unit/test_properties_runtime_graph.cpp)
 atlas_add_test(atlas_test_memory unit unit/test_memory.cpp)
 atlas_add_test(atlas_test_graph unit unit/test_graph.cpp)
 atlas_add_test(atlas_test_profiling_backend unit unit/test_profiling_backend.cpp)
@@ -39,6 +43,8 @@ atlas_add_test(atlas_test_task_graph concurrency concurrency/test_task_graph.cpp
 atlas_add_test(atlas_test_dense numerical numerical/test_dense.cpp)
 atlas_add_test(atlas_test_sparse numerical numerical/test_sparse.cpp)
 atlas_add_test(atlas_test_solvers numerical numerical/test_solvers.cpp)
+atlas_add_test(atlas_test_reference numerical numerical/test_reference.cpp)
+atlas_add_test(atlas_test_properties_numeric numerical numerical/test_properties_numeric.cpp)
 atlas_add_test(atlas_test_integration integration integration/test_integration.cpp)
 atlas_add_test(atlas_test_regression regression regression/test_regression.cpp
                 regression/test_audit_regressions.cpp)

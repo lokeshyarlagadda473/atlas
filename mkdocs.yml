@@ -63,6 +63,7 @@ nav:
   - Performance:
       - Benchmark methodology: performance/benchmarking.md
       - Measured results: performance/results.md
+      - Library comparisons: performance/comparisons.md
   - Research: research/index.md
   - API reference: api/index.md
   - Contributing:

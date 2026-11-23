@@ -28,13 +28,12 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 
 ## Stage 4: Continuous validation
 
-- ✅ Build with zero warnings (GCC, strict warning set)
-- ✅ Full test suite passing; concurrency tests stress-repeated 50×
-- ✅ Defects found and fixed with regression tests (R-006 … R-009; see QUALITY_AUDIT.md)
-- 🟡 ASan/UBSan/TSan runs (configured; unsupported on this Windows/MinGW host)
-- 🟡 MSVC build (Windows SDK missing locally)
-- ✅ clang-format clean (94/94 files)
-- 🟡 clang-tidy: partial local run (all findings triaged as false positives caused by missing resource headers); full run in CI not yet executed
+- ✅ Build with zero warnings (GCC, strict warning set; `-Wsign-conversion` added)
+- ✅ Test suite: 360 tests; concurrency tests stress-repeated; opt-in long stress (40× scale run locally, no failures)
+- ✅ Defects found and fixed with regression tests (R-006 … R-028; see QUALITY_AUDIT.md)
+- ✅ CI on every platform passed on commit 781e1a2 (private repo): Linux GCC 13 and Clang 18, Windows MSVC, macOS (macos-15, Apple Clang), ASan+UBSan, TSan, clang-tidy, clang-format 19.1.5, docs, install-and-consume, benchmark smoke. Commits after 781e1a2 have **not** been through CI yet (see the final report)
+- ✅ Independent numerical references, property-based tests, parser fuzz-lite, JSON validity, mutation sanity checks
+- ⬜ Coverage measurement; coverage-guided fuzzing
 
 ## Stage 5: Public-facing infrastructure
 
@@ -62,12 +61,12 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 
 ## Prioritized remaining work
 
-1. Create the public repository and run CI on all platforms; fix portability findings.
-2. Sanitizer runs (ASan/UBSan/TSan) in CI; resolve all reports.
-3. Reduce fork/join latency at high thread counts (PERFORMANCE_AUDIT P-4).
-4. Remove the per-task heap allocation (small-buffer `Task`) and the per-reduction allocation.
-5. External developer trials (at least three people, at least two operating systems).
-6. Measure code coverage; fuzz the parsers.
-7. External baselines (OpenMP, oneTBB, Eigen, OpenBLAS) with published methodology.
-8. vcpkg/Conan recipes.
-9. E1b on fixed-frequency machines; E3 grain sweep.
+1. Push the post-781e1a2 commits to the private repo and confirm CI (consumer example, compare suite default-off build, docs).
+2. Investigate why Atlas fork-join and task-spawn times grow with thread count (measured in PERFORMANCE_REPORT.md; oneTBB is 2-6x faster on this machine). Cause not yet diagnosed.
+3. Faster GEMM micro-kernel (currently 3-6x slower than OpenBLAS/Eigen); remove the per-task heap allocation (small-buffer `Task`).
+4. Repeat the comparison on Linux and macOS and with pinned/fixed-frequency CPUs; add compare workloads for graph and task graphs where a fair equivalent exists.
+5. E2 follow-ups: E2b on a different machine (independent confirmation), E3 grain sweep.
+6. Coverage measurement; libFuzzer targets for the three parsers.
+7. Pin GitHub Actions by commit SHA (owner to verify SHAs) before the repository becomes public.
+8. External developer trials (at least three people, at least two operating systems); vcpkg/Conan recipes.
+9. Owner decisions: license confirmation, authors, contacts, repository URL, visibility, tagging and release, site deployment.

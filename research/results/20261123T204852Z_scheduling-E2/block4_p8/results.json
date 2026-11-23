@@ -1,0 +1,1825 @@
+{
+  "schema": "atlasbench/1",
+  "metadata": {
+    "timestamp_utc": "2026-11-23T20:54:19Z",
+    "label": "scheduling-E2-block4-p8",
+    "atlas": {
+      "version": "0.1.0",
+      "git_commit": "5a434917b4c6",
+      "build_type": "Release",
+      "compiler": "gcc 14.2.0",
+      "sanitizer": "",
+      "cxx_standard": 202002
+    },
+    "platform": {
+      "os": "windows",
+      "arch": "x86_64",
+      "cpu_model": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+      "logical_cores": 16,
+      "cache_line_bytes": 64,
+      "total_memory_bytes": 16866865152,
+      "cpu_features": [
+        "sse2",
+        "sse3",
+        "sse4.1",
+        "sse4.2",
+        "popcnt",
+        "avx",
+        "fma",
+        "avx2",
+        "bmi1",
+        "bmi2",
+        "avx512f"
+      ]
+    },
+    "settings": {
+      "filter": "research.irregular_loop",
+      "warmup": 2,
+      "repetitions": 6
+    },
+    "build": {
+      "cxx_flags": "-O3 -DNDEBUG",
+      "configure_notes": "build_type=Release, march_native=OFF, hardening=ON, sanitizer="
+    },
+    "libraries": {},
+    "unavailable": []
+  },
+  "results": [
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "uniform",
+        "grain": "auto",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0128528,
+        0.0127794,
+        0.0128504,
+        0.0130526,
+        0.0133258,
+        0.0132923
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0129527,
+        "mean": 0.013025549999999999,
+        "stddev": 0.00023796942450659525,
+        "min": 0.0127794,
+        "max": 0.0133258,
+        "p10": 0.0128149,
+        "p90": 0.01330905,
+        "p95": 0.013317425,
+        "cv": 0.018269433882376965
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "uniform",
+        "grain": "64",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0138581,
+        0.0135115,
+        0.0137143,
+        0.0138834,
+        0.0135996,
+        0.0140755
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0137862,
+        "mean": 0.013773733333333335,
+        "stddev": 0.0002063146593595974,
+        "min": 0.0135115,
+        "max": 0.0140755,
+        "p10": 0.01355555,
+        "p90": 0.013979450000000001,
+        "p95": 0.014027475,
+        "cv": 0.014978848099251525
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "uniform",
+        "grain": "auto",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0140058,
+        0.0139834,
+        0.0142034,
+        0.0144247,
+        0.0143859,
+        0.0143083
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01425585,
+        "mean": 0.014218583333333333,
+        "stddev": 0.00018939192608626864,
+        "min": 0.0139834,
+        "max": 0.0144247,
+        "p10": 0.0139946,
+        "p90": 0.0144053,
+        "p95": 0.014415,
+        "cv": 0.013320027856943225
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "uniform",
+        "grain": "64",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0139335,
+        0.0139361,
+        0.013873,
+        0.0138443,
+        0.0139705,
+        0.0141111
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0139348,
+        "mean": 0.01394475,
+        "stddev": 9.356819438249287e-05,
+        "min": 0.0138443,
+        "max": 0.0141111,
+        "p10": 0.01385865,
+        "p90": 0.014040799999999999,
+        "p95": 0.01407595,
+        "cv": 0.006709922686494406
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "uniform",
+        "grain": "auto",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0144509,
+        0.0146625,
+        0.014748,
+        0.0147642,
+        0.0147606,
+        0.014842
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.014754300000000001,
+        "mean": 0.0147047,
+        "stddev": 0.00013681119837206333,
+        "min": 0.0144509,
+        "max": 0.014842,
+        "p10": 0.014556699999999999,
+        "p90": 0.0148031,
+        "p95": 0.01482255,
+        "cv": 0.009303909523626006
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "uniform",
+        "grain": "64",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0142411,
+        0.0139365,
+        0.0141587,
+        0.0139555,
+        0.0139973,
+        0.0141069
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.014052100000000001,
+        "mean": 0.014066,
+        "stddev": 0.0001221689813332338,
+        "min": 0.0139365,
+        "max": 0.0142411,
+        "p10": 0.013946,
+        "p90": 0.0141999,
+        "p95": 0.0142205,
+        "cv": 0.008685410303798791
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "uniform",
+        "grain": "auto",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0148621,
+        0.0147432,
+        0.0149201,
+        0.0148154,
+        0.0149031,
+        0.0148581
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.014860100000000001,
+        "mean": 0.014850333333333333,
+        "stddev": 6.410674431498385e-05,
+        "min": 0.0147432,
+        "max": 0.0149201,
+        "p10": 0.014779299999999999,
+        "p90": 0.0149116,
+        "p95": 0.014915850000000001,
+        "cv": 0.00431685558000834
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "uniform",
+        "grain": "64",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0143041,
+        0.0143955,
+        0.0144854,
+        0.0144229,
+        0.0145208,
+        0.0151679
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01445415,
+        "mean": 0.014549433333333334,
+        "stddev": 0.00031219088818648525,
+        "min": 0.0143041,
+        "max": 0.0151679,
+        "p10": 0.0143498,
+        "p90": 0.01484435,
+        "p95": 0.015006125,
+        "cv": 0.021457254109769584
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "linear",
+        "grain": "auto",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0276079,
+        0.0274408,
+        0.0278542,
+        0.0272336,
+        0.0269916,
+        0.0273446
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0273927,
+        "mean": 0.027412116666666667,
+        "stddev": 0.0002992833066956232,
+        "min": 0.0269916,
+        "max": 0.0278542,
+        "p10": 0.0271126,
+        "p90": 0.02773105,
+        "p95": 0.027792625,
+        "cv": 0.010917920361091774
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "linear",
+        "grain": "64",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.014594,
+        0.0152626,
+        0.015218,
+        0.0150082,
+        0.0151117,
+        0.0147489
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.015059949999999999,
+        "mean": 0.014990566666666665,
+        "stddev": 0.00026697571924552753,
+        "min": 0.014594,
+        "max": 0.0152626,
+        "p10": 0.014671449999999999,
+        "p90": 0.0152403,
+        "p95": 0.01525145,
+        "cv": 0.01780958153097576
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "linear",
+        "grain": "auto",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0161516,
+        0.016254,
+        0.0159656,
+        0.0157352,
+        0.0160242,
+        0.016145
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.016084599999999998,
+        "mean": 0.016045933333333335,
+        "stddev": 0.00018316788655948002,
+        "min": 0.0157352,
+        "max": 0.016254,
+        "p10": 0.0158504,
+        "p90": 0.0162028,
+        "p95": 0.0162284,
+        "cv": 0.011415221710972251
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "linear",
+        "grain": "64",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0144322,
+        0.0143517,
+        0.0142187,
+        0.014472,
+        0.0142791,
+        0.0143676
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01435965,
+        "mean": 0.01435355,
+        "stddev": 9.396209342069794e-05,
+        "min": 0.0142187,
+        "max": 0.014472,
+        "p10": 0.0142489,
+        "p90": 0.014452099999999999,
+        "p95": 0.01446205,
+        "cv": 0.006546261616164499
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "linear",
+        "grain": "auto",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0163431,
+        0.0167015,
+        0.016231,
+        0.0158753,
+        0.0163836,
+        0.0161742
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.016287049999999997,
+        "mean": 0.01628478333333333,
+        "stddev": 0.0002718883110151431,
+        "min": 0.0158753,
+        "max": 0.0167015,
+        "p10": 0.016024749999999997,
+        "p90": 0.016542550000000003,
+        "p95": 0.016622025000000002,
+        "cv": 0.01669585068771623
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "linear",
+        "grain": "64",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0149459,
+        0.0147763,
+        0.0149081,
+        0.0148605,
+        0.0148552,
+        0.0148545
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01485785,
+        "mean": 0.01486675,
+        "stddev": 5.740779563787509e-05,
+        "min": 0.0147763,
+        "max": 0.0149459,
+        "p10": 0.0148154,
+        "p90": 0.014927,
+        "p95": 0.01493645,
+        "cv": 0.0038614892722266194
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "linear",
+        "grain": "auto",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.015983,
+        0.0158899,
+        0.0161907,
+        0.0157008,
+        0.0157188,
+        0.0161459
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.015936449999999998,
+        "mean": 0.015938183333333335,
+        "stddev": 0.00020771643571625834,
+        "min": 0.0157008,
+        "max": 0.0161907,
+        "p10": 0.015709800000000003,
+        "p90": 0.0161683,
+        "p95": 0.0161795,
+        "cv": 0.013032629338742599
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "linear",
+        "grain": "64",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0143812,
+        0.0144925,
+        0.0147403,
+        0.0151318,
+        0.015129,
+        0.0148679
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0148041,
+        "mean": 0.014790450000000002,
+        "stddev": 0.00031493148937507037,
+        "min": 0.0143812,
+        "max": 0.0151318,
+        "p10": 0.014436850000000001,
+        "p90": 0.0151304,
+        "p95": 0.015131100000000001,
+        "cv": 0.02129289435920275
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "auto",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0160762,
+        0.0162543,
+        0.0166127,
+        0.0161117,
+        0.0158237,
+        0.0165047
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.016183,
+        "mean": 0.016230549999999996,
+        "stddev": 0.0002916288994595707,
+        "min": 0.0158237,
+        "max": 0.0166127,
+        "p10": 0.015949949999999997,
+        "p90": 0.016558700000000003,
+        "p95": 0.016585700000000002,
+        "cv": 0.017967900007058956
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "64",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0166393,
+        0.0161294,
+        0.0159677,
+        0.0169036,
+        0.0159024,
+        0.0165143
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01632185,
+        "mean": 0.016342783333333333,
+        "stddev": 0.000402992026802847,
+        "min": 0.0159024,
+        "max": 0.0169036,
+        "p10": 0.01593505,
+        "p90": 0.01677145,
+        "p95": 0.016837525,
+        "cv": 0.024658714405207213
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "auto",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0153997,
+        0.0159073,
+        0.0160765,
+        0.0158836,
+        0.0159358,
+        0.0160623
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01592155,
+        "mean": 0.015877533333333332,
+        "stddev": 0.0002475354573928081,
+        "min": 0.0153997,
+        "max": 0.0160765,
+        "p10": 0.01564165,
+        "p90": 0.0160694,
+        "p95": 0.016072950000000003,
+        "cv": 0.015590296817272715
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "64",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0147365,
+        0.0149063,
+        0.0142741,
+        0.014545,
+        0.0146926,
+        0.0142066
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.014618800000000001,
+        "mean": 0.014560183333333332,
+        "stddev": 0.0002740488527008767,
+        "min": 0.0142066,
+        "max": 0.0149063,
+        "p10": 0.014240349999999999,
+        "p90": 0.0148214,
+        "p95": 0.014863850000000001,
+        "cv": 0.018821799590495774
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "auto",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0149174,
+        0.0152653,
+        0.0152825,
+        0.0151729,
+        0.0148932,
+        0.0148606
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01504515,
+        "mean": 0.015065316666666667,
+        "stddev": 0.00019603495011519392,
+        "min": 0.0148606,
+        "max": 0.0152825,
+        "p10": 0.0148769,
+        "p90": 0.0152739,
+        "p95": 0.015278199999999999,
+        "cv": 0.013012335183696365
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "64",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0142465,
+        0.0143589,
+        0.014133,
+        0.0141161,
+        0.014267,
+        0.0141431
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0141948,
+        "mean": 0.014210766666666666,
+        "stddev": 9.5886133860255e-05,
+        "min": 0.0141161,
+        "max": 0.0143589,
+        "p10": 0.01412455,
+        "p90": 0.014312950000000001,
+        "p95": 0.014335925000000001,
+        "cv": 0.006747428629953463
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "auto",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0150941,
+        0.0156853,
+        0.0151617,
+        0.0152562,
+        0.0149466,
+        0.015395
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.015208949999999999,
+        "mean": 0.015256483333333334,
+        "stddev": 0.00025863123876799284,
+        "min": 0.0149466,
+        "max": 0.0156853,
+        "p10": 0.01502035,
+        "p90": 0.015540149999999999,
+        "p95": 0.015612725,
+        "cv": 0.01695221848425049
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "work_stealing",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "64",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0149091,
+        0.0146894,
+        0.0201797,
+        0.0237137,
+        0.0236524,
+        0.0235187
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0218492,
+        "mean": 0.0201105,
+        "stddev": 0.004326467586842643,
+        "min": 0.0146894,
+        "max": 0.0237137,
+        "p10": 0.01479925,
+        "p90": 0.02368305,
+        "p95": 0.023698375,
+        "cv": 0.2151347597942688
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "uniform",
+        "grain": "auto",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0238005,
+        0.0235389,
+        0.0226575,
+        0.0237057,
+        0.0220135,
+        0.0221103
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0230982,
+        "mean": 0.022971066666666665,
+        "stddev": 0.0008131737469118561,
+        "min": 0.0220135,
+        "max": 0.0238005,
+        "p10": 0.0220619,
+        "p90": 0.0237531,
+        "p95": 0.0237768,
+        "cv": 0.035399912364185215
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "uniform",
+        "grain": "64",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0212061,
+        0.0213107,
+        0.0209891,
+        0.0210765,
+        0.0205488,
+        0.0205462
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0210328,
+        "mean": 0.02094623333333333,
+        "stddev": 0.0003277662317363801,
+        "min": 0.0205462,
+        "max": 0.0213107,
+        "p10": 0.0205475,
+        "p90": 0.021258399999999997,
+        "p95": 0.02128455,
+        "cv": 0.01564797959233944
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "uniform",
+        "grain": "auto",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0189875,
+        0.0192349,
+        0.0200859,
+        0.0186409,
+        0.0197287,
+        0.0189392
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.019111200000000002,
+        "mean": 0.019269516666666667,
+        "stddev": 0.000540801406864541,
+        "min": 0.0186409,
+        "max": 0.0200859,
+        "p10": 0.01879005,
+        "p90": 0.0199073,
+        "p95": 0.0199966,
+        "cv": 0.028065125670746333
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "uniform",
+        "grain": "64",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.019429,
+        0.0179598,
+        0.0179945,
+        0.0195447,
+        0.0194806,
+        0.0197534
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0194548,
+        "mean": 0.019027,
+        "stddev": 0.0008207312958575419,
+        "min": 0.0179598,
+        "max": 0.0197534,
+        "p10": 0.01797715,
+        "p90": 0.01964905,
+        "p95": 0.019701225000000003,
+        "cv": 0.04313508676394292
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "uniform",
+        "grain": "auto",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0191886,
+        0.0198834,
+        0.0193524,
+        0.019351,
+        0.0181322,
+        0.0181741
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0192698,
+        "mean": 0.019013616666666663,
+        "stddev": 0.0007067428737997053,
+        "min": 0.0181322,
+        "max": 0.0198834,
+        "p10": 0.01815315,
+        "p90": 0.0196179,
+        "p95": 0.019750649999999998,
+        "cv": 0.03717035460374655
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "uniform",
+        "grain": "64",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0187757,
+        0.0180449,
+        0.0179274,
+        0.0182325,
+        0.0172729,
+        0.0184842
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0181387,
+        "mean": 0.018122933333333337,
+        "stddev": 0.0005168175564613359,
+        "min": 0.0172729,
+        "max": 0.0187757,
+        "p10": 0.017600150000000002,
+        "p90": 0.01862995,
+        "p95": 0.018702825,
+        "cv": 0.02851732371109915
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "uniform",
+        "grain": "auto",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0188707,
+        0.0191652,
+        0.0182603,
+        0.0188245,
+        0.0188343,
+        0.0190408
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0188525,
+        "mean": 0.018832633333333335,
+        "stddev": 0.000310811001521289,
+        "min": 0.0182603,
+        "max": 0.0191652,
+        "p10": 0.0185424,
+        "p90": 0.019103000000000002,
+        "p95": 0.0191341,
+        "cv": 0.016503852436353685
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "uniform",
+        "grain": "64",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.018841,
+        0.0185562,
+        0.0180309,
+        0.0188587,
+        0.0175894,
+        0.0187079
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.018632049999999997,
+        "mean": 0.018430683333333333,
+        "stddev": 0.0005122003335284603,
+        "min": 0.0175894,
+        "max": 0.0188587,
+        "p10": 0.01781015,
+        "p90": 0.01884985,
+        "p95": 0.018854275,
+        "cv": 0.027790631756018827
+      },
+      "items_per_run": 51200000,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "linear",
+        "grain": "auto",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0407616,
+        0.0363658,
+        0.0306246,
+        0.0272402,
+        0.033873,
+        0.0366214
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.035119399999999995,
+        "mean": 0.034247766666666665,
+        "stddev": 0.00479424660261304,
+        "min": 0.0272402,
+        "max": 0.0407616,
+        "p10": 0.028932399999999997,
+        "p90": 0.038691500000000004,
+        "p95": 0.03972655,
+        "cv": 0.13998713111063318
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "linear",
+        "grain": "64",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0191912,
+        0.0191613,
+        0.0199823,
+        0.0189288,
+        0.0190169,
+        0.0203658
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01917625,
+        "mean": 0.019441049999999998,
+        "stddev": 0.0005884050467152714,
+        "min": 0.0189288,
+        "max": 0.0203658,
+        "p10": 0.01897285,
+        "p90": 0.02017405,
+        "p95": 0.020269925,
+        "cv": 0.030266114572786523
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "linear",
+        "grain": "auto",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0210137,
+        0.0198024,
+        0.0205478,
+        0.019571,
+        0.0188246,
+        0.0179642
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0196867,
+        "mean": 0.019620616666666667,
+        "stddev": 0.0011147390554146145,
+        "min": 0.0179642,
+        "max": 0.0210137,
+        "p10": 0.018394399999999998,
+        "p90": 0.02078075,
+        "p95": 0.020897225,
+        "cv": 0.056814679902922584
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "linear",
+        "grain": "64",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0177356,
+        0.0178541,
+        0.0182903,
+        0.018553,
+        0.0180745,
+        0.0178304
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.017964300000000002,
+        "mean": 0.018056316666666666,
+        "stddev": 0.0003151387847705617,
+        "min": 0.0177356,
+        "max": 0.018553,
+        "p10": 0.017783,
+        "p90": 0.018421649999999998,
+        "p95": 0.018487325,
+        "cv": 0.01745310467180341
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "linear",
+        "grain": "auto",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0208573,
+        0.0205017,
+        0.0208306,
+        0.0195377,
+        0.01997,
+        0.0202986
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.02040015,
+        "mean": 0.02033265,
+        "stddev": 0.0005131100573950966,
+        "min": 0.0195377,
+        "max": 0.0208573,
+        "p10": 0.019753850000000003,
+        "p90": 0.02084395,
+        "p95": 0.020850624999999998,
+        "cv": 0.025235768942813482
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "linear",
+        "grain": "64",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0173384,
+        0.0174384,
+        0.0173061,
+        0.0173782,
+        0.0173076,
+        0.0163447
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.017322999999999998,
+        "mean": 0.017185566666666666,
+        "stddev": 0.0004149379455613413,
+        "min": 0.0163447,
+        "max": 0.0174384,
+        "p10": 0.0168254,
+        "p90": 0.0174083,
+        "p95": 0.01742335,
+        "cv": 0.024144560002560753
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "linear",
+        "grain": "auto",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0177338,
+        0.0189618,
+        0.0179046,
+        0.0171933,
+        0.0194782,
+        0.0180065
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01795555,
+        "mean": 0.018213033333333333,
+        "stddev": 0.0008448202191393543,
+        "min": 0.0171933,
+        "max": 0.0194782,
+        "p10": 0.01746355,
+        "p90": 0.01922,
+        "p95": 0.0193491,
+        "cv": 0.04638547592142006
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "linear",
+        "grain": "64",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.01833,
+        0.0176188,
+        0.0186205,
+        0.018759,
+        0.0187449,
+        0.0194474
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0186827,
+        "mean": 0.018586766666666667,
+        "stddev": 0.0005998977801814795,
+        "min": 0.0176188,
+        "max": 0.0194474,
+        "p10": 0.0179744,
+        "p90": 0.0191032,
+        "p95": 0.019275300000000002,
+        "cv": 0.032275531884592416
+      },
+      "items_per_run": 51299776,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "auto",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0204947,
+        0.0208588,
+        0.0199097,
+        0.0217118,
+        0.020687,
+        0.0203696
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.02059085,
+        "mean": 0.020671933333333333,
+        "stddev": 0.0006033714599371324,
+        "min": 0.0199097,
+        "max": 0.0217118,
+        "p10": 0.020139650000000002,
+        "p90": 0.0212853,
+        "p95": 0.021498549999999998,
+        "cv": 0.02918795500197365
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "64",
+        "schedule": "static"
+      },
+      "samples_s": [
+        0.0204513,
+        0.020387,
+        0.0184961,
+        0.019927,
+        0.0194125,
+        0.0187753
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01966975,
+        "mean": 0.019574866666666666,
+        "stddev": 0.0008223261072510496,
+        "min": 0.0184961,
+        "max": 0.0204513,
+        "p10": 0.0186357,
+        "p90": 0.020419149999999997,
+        "p95": 0.020435224999999998,
+        "cv": 0.04200928268141714
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "auto",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0190846,
+        0.0184156,
+        0.0189637,
+        0.018105,
+        0.0186335,
+        0.0191442
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0187986,
+        "mean": 0.018724433333333332,
+        "stddev": 0.0004124359764456378,
+        "min": 0.018105,
+        "max": 0.0191442,
+        "p10": 0.0182603,
+        "p90": 0.0191144,
+        "p95": 0.019129300000000002,
+        "cv": 0.02202661993041024
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "64",
+        "schedule": "dynamic"
+      },
+      "samples_s": [
+        0.0178375,
+        0.0175471,
+        0.017837,
+        0.017276,
+        0.0184013,
+        0.0180723
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01783725,
+        "mean": 0.01782853333333333,
+        "stddev": 0.00039297168685118583,
+        "min": 0.017276,
+        "max": 0.0184013,
+        "p10": 0.017411549999999998,
+        "p90": 0.018236799999999997,
+        "p95": 0.01831905,
+        "cv": 0.022041728251221967
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "auto",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0185627,
+        0.018229,
+        0.0185191,
+        0.0186433,
+        0.0187892,
+        0.0189397
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.018603,
+        "mean": 0.018613833333333333,
+        "stddev": 0.00024392480535334414,
+        "min": 0.018229,
+        "max": 0.0189397,
+        "p10": 0.01837405,
+        "p90": 0.018864449999999998,
+        "p95": 0.018902075,
+        "cv": 0.013104490675573408
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "64",
+        "schedule": "guided"
+      },
+      "samples_s": [
+        0.0170337,
+        0.0174788,
+        0.015161,
+        0.0170505,
+        0.0180295,
+        0.0174348
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.017242649999999998,
+        "mean": 0.017031383333333334,
+        "stddev": 0.00098568434991465,
+        "min": 0.015161,
+        "max": 0.0180295,
+        "p10": 0.01609735,
+        "p90": 0.01775415,
+        "p95": 0.017891825,
+        "cv": 0.05787459131317283
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "auto",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0197582,
+        0.0183639,
+        0.019682,
+        0.0205492,
+        0.020598,
+        0.020045
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.0199016,
+        "mean": 0.01983271666666667,
+        "stddev": 0.0008160590430028135,
+        "min": 0.0183639,
+        "max": 0.020598,
+        "p10": 0.01902295,
+        "p90": 0.0205736,
+        "p95": 0.0205858,
+        "cv": 0.04114711346501429
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    },
+    {
+      "name": "research.irregular_loop",
+      "group": "research",
+      "size": "medium",
+      "n": 200000,
+      "threads": 8,
+      "scheduler": "central_queue",
+      "params": {
+        "distribution": "heavy_tail",
+        "grain": "64",
+        "schedule": "recursive"
+      },
+      "samples_s": [
+        0.0177682,
+        0.0176216,
+        0.0199206,
+        0.0184155,
+        0.0190016,
+        0.0196066
+      ],
+      "stats": {
+        "count": 6,
+        "median": 0.01870855,
+        "mean": 0.018722350000000002,
+        "stddev": 0.000949935934155561,
+        "min": 0.0176216,
+        "max": 0.0199206,
+        "p10": 0.0176949,
+        "p90": 0.0197636,
+        "p95": 0.0198421,
+        "cv": 0.05073807156449703
+      },
+      "items_per_run": 51776921,
+      "items_unit": "op",
+      "verified": true,
+      "error": ""
+    }
+  ]
+}

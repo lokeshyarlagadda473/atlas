@@ -7,6 +7,7 @@
 #include "atlas/core/error.hpp"
 #include "atlas/core/json.hpp"
 #include "atlas/core/logging.hpp"
+#include "atlas/core/parse.hpp"
 #include "atlas/core/platform.hpp"
 #include "atlas/core/random.hpp"
 #include "atlas/core/result.hpp"

@@ -8,6 +8,8 @@
 #include <fstream>
 #include <sstream>
 
+#include "atlas/core/parse.hpp"
+
 namespace atlas {
 namespace {
 
@@ -37,6 +39,11 @@ Error missing_key(std::string_view key) {
 
 Result<Config> Config::parse(std::string_view text) {
   Config config;
+  // Editors such as Windows Notepad prepend a UTF-8 byte-order mark; it is
+  // not part of the first key.
+  if (text.substr(0, 3) == "\xEF\xBB\xBF") {
+    text.remove_prefix(3);
+  }
   std::string section;
   std::size_t line_number = 0;
   while (!text.empty()) {
@@ -111,19 +118,11 @@ Result<std::int64_t> Config::get_int(std::string_view key) const {
   if (it == entries_.end()) {
     return missing_key(key);
   }
-  const std::string& text = it->second;
-  std::int64_t value = 0;
-  const char* first = text.data();
-  const char* last = text.data() + text.size();
-  if (first != last && *first == '+') {
-    ++first;
+  if (const auto value = parse_i64(it->second)) {
+    return *value;
   }
-  const auto [ptr, ec] = std::from_chars(first, last, value);
-  if (ec != std::errc{} || ptr != last || first == last) {
-    return Error{ErrorCode::parse_error,
-                 "key '" + std::string(key) + "': '" + text + "' is not an integer"};
-  }
-  return value;
+  return Error{ErrorCode::parse_error,
+               "key '" + std::string(key) + "': '" + it->second + "' is not an integer"};
 }
 
 Result<double> Config::get_double(std::string_view key) const {
@@ -131,21 +130,13 @@ Result<double> Config::get_double(std::string_view key) const {
   if (it == entries_.end()) {
     return missing_key(key);
   }
-  const std::string& text = it->second;
-  if (text.empty()) {
-    return Error{ErrorCode::parse_error, "key '" + std::string(key) + "': empty value"};
+  // Locale-independent: '.' is always the decimal separator, whatever the
+  // application's C or C++ locale is.
+  if (const auto value = parse_double(it->second)) {
+    return *value;
   }
-  // strtod is used instead of std::from_chars<double> for portability to
-  // standard libraries that lack floating-point from_chars. Atlas never
-  // changes the C locale, so '.' is the decimal separator.
-  char* end = nullptr;
-  errno = 0;
-  const double value = std::strtod(text.c_str(), &end);
-  if (end != text.c_str() + text.size() || errno == ERANGE) {
-    return Error{ErrorCode::parse_error,
-                 "key '" + std::string(key) + "': '" + text + "' is not a number"};
-  }
-  return value;
+  return Error{ErrorCode::parse_error,
+               "key '" + std::string(key) + "': '" + it->second + "' is not a finite number"};
 }
 
 Result<bool> Config::get_bool(std::string_view key) const {

@@ -8,6 +8,8 @@
 #include <sstream>
 #include <string>
 
+#include "atlas/core/parse.hpp"
+
 namespace atlas::compute {
 namespace {
 
@@ -30,15 +32,15 @@ Result<CooMatrix> read_matrix_market(std::istream& in) {
     return Error{ErrorCode::parse_error, "Matrix Market: empty input"};
   }
   ++line_no;
-  std::istringstream header(line);
-  std::string banner, object, format, field, symmetry;
-  header >> banner >> object >> format >> field >> symmetry;
-  if (banner != "%%MatrixMarket" || lower(object) != "matrix") {
+  std::string_view tok[8];
+  std::size_t ntok = split_tokens(line, tok, 8);
+  const auto word = [&](std::size_t k) { return k < ntok ? std::string(tok[k]) : std::string(); };
+  if (word(0) != "%%MatrixMarket" || lower(word(1)) != "matrix") {
     return parse_error(line_no, "missing '%%MatrixMarket matrix' banner");
   }
-  format = lower(format);
-  field = lower(field);
-  symmetry = lower(symmetry);
+  const std::string format = lower(word(2));
+  const std::string field = lower(word(3));
+  const std::string symmetry = lower(word(4));
   if (format != "coordinate") {
     return Error{ErrorCode::unsupported, "Matrix Market: only 'coordinate' format is supported"};
   }
@@ -50,20 +52,27 @@ Result<CooMatrix> read_matrix_market(std::istream& in) {
   }
   const bool pattern = field == "pattern";
 
-  // Skip comments, read size line.
+  // Skip comments and blank lines, then read the size line: exactly three
+  // non-negative decimal integers (parsed without regard to the locale).
   std::size_t rows = 0, cols = 0, entries = 0;
   for (;;) {
     if (!std::getline(in, line)) {
       return parse_error(line_no, "missing size line");
     }
     ++line_no;
-    if (line.empty() || line[0] == '%') {
+    if (is_blank(line) || line[0] == '%') {
       continue;
     }
-    std::istringstream size_line(line);
-    if (!(size_line >> rows >> cols >> entries)) {
+    ntok = split_tokens(line, tok, 8);
+    const auto r = ntok == 3 ? parse_u64(tok[0]) : std::nullopt;
+    const auto c = ntok == 3 ? parse_u64(tok[1]) : std::nullopt;
+    const auto e = ntok == 3 ? parse_u64(tok[2]) : std::nullopt;
+    if (!r || !c || !e) {
       return parse_error(line_no, "malformed size line");
     }
+    rows = static_cast<std::size_t>(*r);
+    cols = static_cast<std::size_t>(*c);
+    entries = static_cast<std::size_t>(*e);
     break;
   }
   if (symmetry != "general" && rows != cols) {
@@ -76,24 +85,32 @@ Result<CooMatrix> read_matrix_market(std::istream& in) {
   // length_error. Storage grows normally as real entries are read.
   constexpr std::size_t max_reserve = std::size_t{1} << 22;
   coo.reserve(std::min(entries, max_reserve));
+  const std::size_t expected_tokens = pattern ? 2 : 3;
   std::size_t read = 0;
   while (read < entries && std::getline(in, line)) {
     ++line_no;
-    if (line.empty() || line[0] == '%') {
+    if (is_blank(line) || line[0] == '%') {
       continue;
     }
-    std::istringstream entry(line);
-    std::size_t i = 0, j = 0;
-    double v = 1.0;
-    if (!(entry >> i >> j) || (!pattern && !(entry >> v))) {
+    ntok = split_tokens(line, tok, 8);
+    if (ntok != expected_tokens) {
       return parse_error(line_no, "malformed entry");
     }
+    const auto pi = parse_u64(tok[0]);
+    const auto pj = parse_u64(tok[1]);
+    const auto pv = pattern ? std::optional<double>(1.0) : parse_double(tok[2]);
+    if (!pi || !pj || !pv) {
+      return parse_error(line_no, "malformed entry (non-numeric, non-finite or out of range)");
+    }
+    const std::uint64_t i = *pi, j = *pj;
+    const double v = *pv;
     if (i == 0 || j == 0 || i > rows || j > cols) {
       return parse_error(line_no, "index out of range (indices are 1-based)");
     }
-    coo.add(i - 1, j - 1, v);
+    coo.add(static_cast<std::size_t>(i - 1), static_cast<std::size_t>(j - 1), v);
     if (symmetry != "general" && i != j) {
-      coo.add(j - 1, i - 1, symmetry == "skew-symmetric" ? -v : v);
+      coo.add(static_cast<std::size_t>(j - 1), static_cast<std::size_t>(i - 1),
+              symmetry == "skew-symmetric" ? -v : v);
     }
     ++read;
   }
@@ -113,6 +130,9 @@ Result<CooMatrix> read_matrix_market(const std::filesystem::path& path) {
 }
 
 Status write_matrix_market(std::ostream& out, const CooMatrix& matrix) {
+  // The format is locale-independent; keep the caller's stream state intact.
+  const ClassicLocaleGuard locale_guard(out);
+  const auto old_precision = out.precision();
   out << "%%MatrixMarket matrix coordinate real general\n";
   out << "% written by Atlas\n";
   out << matrix.rows() << ' ' << matrix.cols() << ' ' << matrix.nnz() << '\n';
@@ -120,6 +140,7 @@ Status write_matrix_market(std::ostream& out, const CooMatrix& matrix) {
   for (const Triplet& t : matrix.entries()) {
     out << (t.row + 1) << ' ' << (t.col + 1) << ' ' << t.value << '\n';
   }
+  out.precision(old_precision);
   if (!out) {
     return Error{ErrorCode::io_error, "write_matrix_market: stream error"};
   }

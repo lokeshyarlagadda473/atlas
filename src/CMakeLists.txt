@@ -15,6 +15,7 @@ atlas_add_component(core
     core/platform.cpp
     core/version.cpp
     core/json.cpp
+    core/parse.cpp
   DEPENDS Threads::Threads)
 target_compile_definitions(atlas_core PRIVATE
   ATLAS_GIT_COMMIT="${ATLAS_GIT_COMMIT}"

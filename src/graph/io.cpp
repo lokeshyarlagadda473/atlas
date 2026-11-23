@@ -5,6 +5,8 @@
 #include <sstream>
 #include <string>
 
+#include "atlas/core/parse.hpp"
+
 namespace atlas::graph {
 
 Result<EdgeList> read_edge_list(std::istream& in) {
@@ -17,36 +19,40 @@ Result<EdgeList> read_edge_list(std::istream& in) {
   bool any = false;
   while (std::getline(in, line)) {
     ++line_no;
-    if (!line.empty() && line.back() == '\r') {
-      line.pop_back();
-    }
-    const auto first = line.find_first_not_of(" \t");
-    if (first == std::string::npos) {
+    const std::string_view view(line);
+    if (is_blank(view)) {
       continue;
     }
-    if (line[first] == '#' || line[first] == '%') {
-      const auto key = line.find("vertices:");
-      if (key != std::string::npos) {
-        std::istringstream rest(line.substr(key + 9));
-        if (rest >> declared) {
-          has_declared = true;
+    const std::size_t first = view.find_first_not_of(" \t\r");
+    if (view[first] == '#' || view[first] == '%') {
+      const std::size_t key = view.find("vertices:");
+      if (key != std::string_view::npos) {
+        std::string_view value[1];
+        if (split_tokens(view.substr(key + 9), value, 1) == 1) {
+          if (const auto d = parse_u64(value[0])) {
+            declared = *d;
+            has_declared = true;
+          }
         }
       }
       continue;
     }
-    std::istringstream entry(line);
-    std::uint64_t u = 0, v = 0;
-    if (!(entry >> u >> v)) {
-      return Error{ErrorCode::parse_error,
-                   "edge list line " + std::to_string(line_no) + ": expected two vertex ids"};
+    // "u v" with optional extra columns (e.g. weights), which are ignored.
+    std::string_view t[3];
+    const std::size_t nt = split_tokens(view, t, 3);
+    const auto u = nt >= 2 ? parse_u64(t[0]) : std::nullopt;
+    const auto v = nt >= 2 ? parse_u64(t[1]) : std::nullopt;
+    if (!u || !v) {
+      return Error{ErrorCode::parse_error, "edge list line " + std::to_string(line_no) +
+                                               ": expected two non-negative decimal vertex ids"};
     }
-    if (u >= invalid_vertex || v >= invalid_vertex) {
+    if (*u >= invalid_vertex || *v >= invalid_vertex) {
       return Error{ErrorCode::parse_error,
                    "edge list line " + std::to_string(line_no) + ": vertex id exceeds 32 bits"};
     }
-    max_id = std::max({max_id, u, v});
+    max_id = std::max({max_id, *u, *v});
     any = true;
-    list.edges.emplace_back(static_cast<vertex_t>(u), static_cast<vertex_t>(v));
+    list.edges.emplace_back(static_cast<vertex_t>(*u), static_cast<vertex_t>(*v));
   }
   const std::uint64_t inferred = any ? max_id + 1 : 0;
   if (inferred >= invalid_vertex) {
@@ -74,6 +80,7 @@ Result<EdgeList> read_edge_list(const std::filesystem::path& path) {
 }
 
 Status write_edge_list(std::ostream& out, const EdgeList& edges) {
+  const ClassicLocaleGuard locale_guard(out);
   out << "# vertices: " << edges.num_vertices << '\n';
   out << "# edges: " << edges.edges.size() << '\n';
   for (const auto& [u, v] : edges.edges) {

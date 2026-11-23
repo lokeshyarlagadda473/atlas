@@ -94,7 +94,8 @@ class CsrGraph {
 
   /// Graph with every edge reversed (in-neighbour lists). O(V + E).
   [[nodiscard]] CsrGraph transpose() const;
-  /// True if for every edge (u, v) the edge (v, u) exists.
+  /// True if for every edge (u, v) the edge (v, u) exists. Edge multiplicity is
+  /// ignored. O(V + E log d).
   [[nodiscard]] bool is_symmetric() const;
   [[nodiscard]] std::size_t memory_bytes() const noexcept {
     return offsets_.size() * sizeof(edge_t) + targets_.size() * sizeof(vertex_t);

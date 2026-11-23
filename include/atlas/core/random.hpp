@@ -8,6 +8,7 @@
 /// libc++ and MSVC. Atlas generators use this header so that a given seed
 /// produces identical workloads on every platform.
 
+#include <array>
 #include <cstdint>
 
 namespace atlas {
@@ -37,6 +38,17 @@ class Rng {
     for (auto& word : s_) {
       word = sm.next();
     }
+  }
+
+  /// Builds a generator directly from its 256-bit state (for known-answer
+  /// tests against published xoshiro256** vectors). The state must not be
+  /// all zero.
+  static constexpr Rng from_state(const std::array<std::uint64_t, 4>& state) noexcept {
+    Rng rng(0);
+    for (std::size_t i = 0; i < 4; ++i) {
+      rng.s_[i] = state[i];
+    }
+    return rng;
   }
 
   static constexpr result_type min() noexcept { return 0; }

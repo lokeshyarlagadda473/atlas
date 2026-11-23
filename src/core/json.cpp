@@ -199,13 +199,18 @@ JsonWriter& JsonWriter::value(bool flag) {
 
 JsonWriter& JsonWriter::write_signed(std::int64_t number) {
   before_value();
-  *out_ << number;
+  // to_chars, not operator<<: the stream's locale could insert digit grouping.
+  std::array<char, 32> buffer{};
+  const auto [ptr, ec] = std::to_chars(buffer.data(), buffer.data() + buffer.size(), number);
+  *out_ << std::string_view(buffer.data(), static_cast<std::size_t>(ptr - buffer.data()));
   return *this;
 }
 
 JsonWriter& JsonWriter::write_unsigned(std::uint64_t number) {
   before_value();
-  *out_ << number;
+  std::array<char, 32> buffer{};
+  const auto [ptr, ec] = std::to_chars(buffer.data(), buffer.data() + buffer.size(), number);
+  *out_ << std::string_view(buffer.data(), static_cast<std::size_t>(ptr - buffer.data()));
   return *this;
 }
 

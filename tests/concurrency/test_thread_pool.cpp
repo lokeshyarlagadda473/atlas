@@ -35,8 +35,9 @@ TEST_P(PoolTest, SubmitReturnsResults) {
   for (int i = 0; i < 100; ++i) {
     futures.push_back(pool.submit([](int x) { return x * x; }, i));
   }
-  for (int i = 0; i < 100; ++i) {
-    EXPECT_EQ(futures[i].get(), i * i);
+  for (std::size_t i = 0; i < futures.size(); ++i) {
+    const int expected = static_cast<int>(i * i);
+    EXPECT_EQ(futures[i].get(), expected);
   }
 }
 

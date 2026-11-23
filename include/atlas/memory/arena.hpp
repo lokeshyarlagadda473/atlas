@@ -19,7 +19,7 @@ class Arena {
  public:
   /// `initial_chunk_bytes` is the size of the first chunk; later chunks
   /// double in size (or fit the request if larger).
-  explicit Arena(std::size_t initial_chunk_bytes = 64 * 1024);
+  explicit Arena(std::size_t initial_chunk_bytes = std::size_t{64} * 1024);
   ~Arena();
 
   Arena(const Arena&) = delete;

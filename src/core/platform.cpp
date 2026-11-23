@@ -70,12 +70,13 @@ std::string x86_brand_string() {
     return "unknown";
   }
   char brand[49] = {};
-  for (unsigned i = 0; i < 3; ++i) {
-    const CpuidRegs r = cpuid(0x80000002U + i);
-    std::memcpy(brand + i * 16 + 0, &r.eax, 4);
-    std::memcpy(brand + i * 16 + 4, &r.ebx, 4);
-    std::memcpy(brand + i * 16 + 8, &r.ecx, 4);
-    std::memcpy(brand + i * 16 + 12, &r.edx, 4);
+  for (unsigned leaf = 0; leaf < 3; ++leaf) {
+    const CpuidRegs r = cpuid(0x80000002U + leaf);
+    char* out = brand + std::size_t{leaf} * 16;
+    std::memcpy(out + 0, &r.eax, 4);
+    std::memcpy(out + 4, &r.ebx, 4);
+    std::memcpy(out + 8, &r.ecx, 4);
+    std::memcpy(out + 12, &r.edx, 4);
   }
   std::string s(brand);
   const auto first = s.find_first_not_of(' ');

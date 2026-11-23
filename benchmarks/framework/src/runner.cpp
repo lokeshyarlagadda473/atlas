@@ -16,6 +16,7 @@
 #include "atlas/core/platform.hpp"
 #include "atlas/core/version.hpp"
 #include "atlasbench/benchmark.hpp"
+#include "atlasbench/build_config.hpp"
 
 namespace atlasbench {
 
@@ -44,6 +45,30 @@ atlas::runtime::ExecutionPolicy Instance::policy() const {
   const std::string grain = param("grain", "0");
   opt.grain = grain == "auto" ? 0 : static_cast<std::size_t>(std::stoull(grain));
   return atlas::runtime::ExecutionPolicy(*pool, opt);
+}
+
+namespace {
+std::map<std::string, std::string>& metadata_store() {
+  static std::map<std::string, std::string> store;
+  return store;
+}
+std::vector<Unavailable>& unavailable_store() {
+  static std::vector<Unavailable> store;
+  return store;
+}
+}  // namespace
+
+void set_metadata(const std::string& key, const std::string& value) {
+  metadata_store().insert_or_assign(key, value);
+}
+const std::map<std::string, std::string>& metadata() {
+  return metadata_store();
+}
+void report_unavailable(const std::string& what, const std::string& reason) {
+  unavailable_store().push_back({what, reason});
+}
+const std::vector<Unavailable>& unavailable() {
+  return unavailable_store();
 }
 
 void Registry::add(Spec spec) {
@@ -206,7 +231,7 @@ std::vector<InstanceResult> run(const Registry& registry, const Settings& settin
       for (const SchedulerKind scheduler : schedulers_for_spec) {
         for (const std::size_t threads : threads_for_spec) {
           std::unique_ptr<atlas::runtime::ThreadPool> pool;
-          if (threads > 0) {
+          if (threads > 0 && !spec.manages_threads) {
             pool = std::make_unique<atlas::runtime::ThreadPool>(
                 atlas::runtime::ThreadPoolOptions{.num_threads = threads, .scheduler = scheduler});
           }
@@ -324,6 +349,19 @@ void write_json(const std::string& path, const Settings& settings,
   w.field("filter", settings.filter).field("warmup", settings.warmup);
   w.field("repetitions", settings.repetitions);
   w.end_object();
+  w.key("build").begin_object();
+  w.field("cxx_flags", build_config::cxx_flags).field("configure_notes", build_config::notes);
+  w.end_object();
+  w.key("libraries").begin_object();
+  for (const auto& [k, v] : metadata()) {
+    w.field(k, v);
+  }
+  w.end_object();
+  w.key("unavailable").begin_array();
+  for (const auto& u : unavailable()) {
+    w.begin_object().field("what", u.what).field("reason", u.reason).end_object();
+  }
+  w.end_array();
   w.end_object();
   w.key("results").begin_array();
   for (const auto& r : results) {

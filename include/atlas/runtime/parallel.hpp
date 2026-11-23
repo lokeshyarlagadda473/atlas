@@ -114,6 +114,7 @@ struct RecursiveSplitter {
   RangeBody* body;
   std::size_t grain;
   const CancellationToken* token;
+  std::atomic<bool>* skipped;  ///< set when a chunk is dropped because of cancellation
 
   void operator()(std::size_t b, std::size_t e) const {
     while (e - b > grain) {
@@ -122,9 +123,14 @@ struct RecursiveSplitter {
       group->run([right, mid, e] { right(mid, e); });
       e = mid;
     }
-    if (!token->is_cancelled() && !group->is_cancelled()) {
-      (*body)(b, e);
+    if (group->is_cancelled()) {
+      return;  // a sibling threw; the exception is rethrown by wait()
     }
+    if (token->is_cancelled()) {
+      skipped->store(true, std::memory_order_relaxed);
+      return;
+    }
+    (*body)(b, e);
   }
 };
 
@@ -134,6 +140,13 @@ void run_range(ThreadPool& pool, std::size_t begin, std::size_t end, RangeBody& 
   const std::size_t n = end - begin;
   const std::size_t workers = std::max<std::size_t>(1, pool.num_workers());
   const CancellationToken& token = opt.cancellation;
+  // A grain larger than the range is equivalent to a grain of n. Clamping it
+  // keeps `b + grain` and the shared chunk counter from wrapping around.
+  const std::size_t grain = std::min(opt.grain, n);
+  // Set when a chunk is dropped because the token was cancelled. The call
+  // reports `cancelled` only if work was actually skipped: cancelling after
+  // the last chunk started is not an error.
+  std::atomic<bool> skipped{false};
   // Shared chunk counter for the dynamic/guided schedules. It must live at
   // function scope: tasks capture it by reference and run until
   // group.wait() below, after the switch statement has ended. (Declaring it
@@ -143,25 +156,31 @@ void run_range(ThreadPool& pool, std::size_t begin, std::size_t end, RangeBody& 
 
   switch (opt.schedule) {
     case Schedule::static_block: {
-      if (opt.grain == 0) {
+      if (grain == 0) {
         const std::size_t blocks = std::min(n, workers);
         for (std::size_t t = 0; t < blocks; ++t) {
-          const std::size_t b = begin + n * t / blocks;
-          const std::size_t e = begin + n * (t + 1) / blocks;
-          group.run([&body, &token, b, e] {
-            if (!token.is_cancelled()) {
-              body(b, e);
+          const std::size_t b = begin + scaled_floor(n, t, blocks);
+          const std::size_t e = begin + scaled_floor(n, t + 1, blocks);
+          group.run([&body, &token, &skipped, b, e] {
+            if (token.is_cancelled()) {
+              skipped.store(true, std::memory_order_relaxed);
+              return;
             }
+            body(b, e);
           });
         }
       } else {
-        const std::size_t g = opt.grain;
+        const std::size_t g = grain;
         const std::size_t chunks = ceil_div(n, g);
         const std::size_t tasks = std::min(chunks, workers);
         for (std::size_t t = 0; t < tasks; ++t) {
-          group.run([&body, &token, &group, begin, end, g, chunks, tasks, t] {
+          group.run([&body, &token, &group, &skipped, begin, end, g, chunks, tasks, t] {
             for (std::size_t c = t; c < chunks; c += tasks) {
-              if (token.is_cancelled() || group.is_cancelled()) {
+              if (group.is_cancelled()) {
+                return;
+              }
+              if (token.is_cancelled()) {
+                skipped.store(true, std::memory_order_relaxed);
                 return;
               }
               const std::size_t b = begin + c * g;
@@ -174,14 +193,13 @@ void run_range(ThreadPool& pool, std::size_t begin, std::size_t end, RangeBody& 
     }
     case Schedule::dynamic:
     case Schedule::guided: {
-      const std::size_t g =
-          opt.grain != 0 ? opt.grain : std::max<std::size_t>(1, n / (8 * workers));
+      const std::size_t g = grain != 0 ? grain : std::max<std::size_t>(1, n / (8 * workers));
       const bool guided = opt.schedule == Schedule::guided;
       const std::size_t tasks = std::min(workers, ceil_div(n, g));
       for (std::size_t t = 0; t < tasks; ++t) {
-        group.run([&body, &token, &group, &next, end, g, guided, workers] {
+        group.run([&body, &token, &group, &skipped, &next, end, g, guided, workers] {
           for (;;) {
-            if (token.is_cancelled() || group.is_cancelled()) {
+            if (group.is_cancelled()) {
               return;
             }
             std::size_t b = 0;
@@ -202,6 +220,11 @@ void run_range(ThreadPool& pool, std::size_t begin, std::size_t end, RangeBody& 
                 return;
               }
             }
+            // The chunk is claimed; if the token fired meanwhile it is dropped.
+            if (token.is_cancelled()) {
+              skipped.store(true, std::memory_order_relaxed);
+              return;
+            }
             body(b, std::min(b + chunk, end));
           }
         });
@@ -209,15 +232,16 @@ void run_range(ThreadPool& pool, std::size_t begin, std::size_t end, RangeBody& 
       break;
     }
     case Schedule::recursive: {
-      const std::size_t g =
-          opt.grain != 0 ? opt.grain : std::max<std::size_t>(1, n / (8 * workers));
-      RecursiveSplitter<RangeBody> splitter{&group, &body, g, &token};
+      const std::size_t g = grain != 0 ? grain : std::max<std::size_t>(1, n / (8 * workers));
+      RecursiveSplitter<RangeBody> splitter{&group, &body, g, &token, &skipped};
       group.run([splitter, begin, end] { splitter(begin, end); });
       break;
     }
   }
   group.wait();
-  throw_if_cancelled(token);
+  if (skipped.load(std::memory_order_relaxed)) {
+    throw_error(ErrorCode::cancelled, "parallel operation cancelled");
+  }
 }
 
 }  // namespace detail
@@ -284,18 +308,24 @@ template <class T, class Chunk, class Combine>
   }
   const std::size_t n = end - begin;
   const std::size_t grain =
-      policy.options().grain != 0 ? policy.options().grain : default_reduce_grain(n);
+      std::min(policy.options().grain != 0 ? policy.options().grain : default_reduce_grain(n), n);
   const std::size_t parts = ceil_div(n, grain);
-  std::vector<T> partial(parts, identity);
+  // A wrapper type, not std::vector<T>: for T = bool the vector would be the
+  // bit-packed specialization, and concurrent writes to different elements
+  // of it are a data race.
+  struct Slot {
+    T value;
+  };
+  std::vector<Slot> partial(parts, Slot{identity});
   ExecutionPolicy inner =
       policy.with_grain(policy.options().schedule == Schedule::static_block ? 0 : 1);
   parallel_for(inner, 0, parts, [&](std::size_t p) {
     const std::size_t b = begin + p * grain;
-    partial[p] = chunk(b, std::min(b + grain, end), identity);
+    partial[p].value = chunk(b, std::min(b + grain, end), identity);
   });
   T result = identity;
-  for (auto& value : partial) {
-    result = combine(std::move(result), std::move(value));
+  for (auto& slot : partial) {
+    result = combine(std::move(result), std::move(slot.value));
   }
   return result;
 }

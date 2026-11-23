@@ -47,7 +47,7 @@ enum class SchedulerKind {
 
 struct ThreadPoolOptions {
   /// Number of worker threads; 0 selects std::thread::hardware_concurrency()
-  /// (at least 1).
+  /// (at least 1). Values above 4096 throw AtlasError(invalid_argument).
   std::size_t num_threads = 0;
   SchedulerKind scheduler = SchedulerKind::work_stealing;
   /// Record per-worker busy time (two clock reads per task). Off by default

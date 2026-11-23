@@ -43,6 +43,8 @@ BufferPool::BufferPool() : BufferPool(Options{}) {}
 BufferPool::BufferPool(Options options) : options_(options) {
   require(is_power_of_two(options.alignment), ErrorCode::invalid_argument,
           "BufferPool: alignment must be a power of two");
+  require(options.max_cached_buffer_bytes <= (std::size_t{1} << 62U), ErrorCode::invalid_argument,
+          "BufferPool: max_cached_buffer_bytes is too large");
 }
 
 BufferPool::~BufferPool() {

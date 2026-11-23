@@ -13,6 +13,8 @@
 #include <utility>
 #include <vector>
 
+#include "atlas/core/types.hpp"
+
 namespace atlas::memory {
 
 class Arena {
@@ -45,7 +47,11 @@ class Arena {
   template <class T>
   [[nodiscard]] T* allocate_array(std::size_t n) {
     static_assert(std::is_trivially_destructible_v<T>);
-    return static_cast<T*>(allocate(sizeof(T) * n, alignof(T)));
+    std::size_t bytes = 0;
+    if (!checked_mul(sizeof(T), n, bytes)) {
+      throw std::bad_alloc();
+    }
+    return static_cast<T*>(allocate(bytes, alignof(T)));
   }
 
   /// Makes all memory reusable; keeps chunks for reuse.

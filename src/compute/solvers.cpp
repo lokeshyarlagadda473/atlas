@@ -82,6 +82,11 @@ SolverReport conjugate_gradient(const ExecutionPolicy& policy, const LinearOpera
   const std::size_t n = b.size();
   SolverReport report;
   report.rhs_norm = norm2(policy, b);
+  if (!std::isfinite(report.rhs_norm)) {
+    report.status = SolverStatus::breakdown;  // NaN/Inf in the right-hand side
+    report.residual_norm = report.rhs_norm;
+    return report;
+  }
   if (report.rhs_norm == 0.0) {
     fill(policy, x, 0.0);
     report.status = SolverStatus::converged;
@@ -100,6 +105,11 @@ SolverReport conjugate_gradient(const ExecutionPolicy& policy, const LinearOpera
   double rnorm = norm2(policy, r);
   report.initial_residual_norm = rnorm;
   record(report, options, 0, rnorm);
+  if (!std::isfinite(rnorm)) {
+    report.status = SolverStatus::breakdown;  // non-finite operator output or initial guess
+    report.residual_norm = rnorm;
+    return report;
+  }
   if (rnorm <= target) {
     report.status = SolverStatus::converged;
     report.residual_norm = rnorm;
@@ -165,6 +175,11 @@ SolverReport gmres(const ExecutionPolicy& policy, const LinearOperator& a,
   const std::size_t restart = std::min(options.restart, std::max<std::size_t>(n, 1));
   SolverReport report;
   report.rhs_norm = norm2(policy, b);
+  if (!std::isfinite(report.rhs_norm)) {
+    report.status = SolverStatus::breakdown;  // NaN/Inf in the right-hand side
+    report.residual_norm = report.rhs_norm;
+    return report;
+  }
   if (report.rhs_norm == 0.0) {
     fill(policy, x, 0.0);
     report.status = SolverStatus::converged;
@@ -192,6 +207,11 @@ SolverReport gmres(const ExecutionPolicy& policy, const LinearOperator& a,
   double beta = compute_residual();
   report.initial_residual_norm = beta;
   record(report, options, 0, beta);
+  if (!std::isfinite(beta)) {
+    report.status = SolverStatus::breakdown;  // non-finite operator output or initial guess
+    report.residual_norm = beta;
+    return report;
+  }
   report.status = SolverStatus::max_iterations_reached;
   if (beta <= target) {
     report.status = SolverStatus::converged;
@@ -236,7 +256,7 @@ SolverReport gmres(const ExecutionPolicy& policy, const LinearOperator& a,
         h[j][i] = t;
       }
       const double denom = std::hypot(h[j][j], h[j][j + 1]);
-      if (denom == 0.0) {
+      if (denom == 0.0 || !std::isfinite(denom)) {
         breakdown = true;
         break;
       }

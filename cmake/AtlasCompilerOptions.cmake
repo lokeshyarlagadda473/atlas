@@ -4,6 +4,13 @@
 include_guard(GLOBAL)
 
 function(atlas_configure_target target)
+  if(ATLAS_MARCH_NATIVE)
+    if(MSVC)
+      target_compile_options(${target} PRIVATE /arch:AVX2)
+    else()
+      target_compile_options(${target} PRIVATE -march=native)
+    endif()
+  endif()
   if(MSVC)
     target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8 /Zc:__cplusplus /EHsc
       # C4324: "structure was padded due to alignment specifier" - the padding

@@ -3,6 +3,7 @@
 // QUALITY_AUDIT.md for the defect each one guards against.
 
 #include <atomic>
+#include <cmath>
 #include <limits>
 #include <locale>
 #include <sstream>
@@ -368,4 +369,33 @@ TEST(AuditRegression, R027_EdgeListIdsMustBeWholeNumbers) {
   auto ok = graph::read_edge_list(weighted);
   ASSERT_TRUE(ok) << ok.error().describe();
   EXPECT_EQ(ok.value().edges.size(), 3u);
+}
+
+// R-028: parse_double delegated its grammar to std::from_chars, which differs
+// between standard libraries: Apple's libc++ accepted hexadecimal floats
+// ("0x10"), so the same configuration file parsed on one platform and failed
+// on another. The accepted grammar is now checked explicitly.
+TEST(AuditRegression, R028_ParseDoubleGrammarIsIdenticalOnEveryPlatform) {
+  for (const char* good : {"0", "1", "-1", "+1", ".5", "5.", "-.5", "1e3", "1E+3", "1.5e-3", "-0",
+                           "+2.5e-3", "007", "123456789012345678901234567890"}) {
+    EXPECT_TRUE(parse_double(good).has_value()) << "rejected: " << good;
+  }
+  for (const char* bad :
+       {"",     " ",     "-",      "+",    ".",     "e5",  "1e",  "1e+",  "--1",      "+-1",
+        "1..2", "1.2.3", "1_000",  "0x10", "0X1p3", "0x",  "inf", "-inf", "Infinity", "nan",
+        "NaN",  "1e999", "-1e999", " 1",   "1 ",    "1,5", "1f",  "١٢٣",  "1e3.5",    "٣"}) {
+    EXPECT_FALSE(parse_double(bad).has_value()) << "accepted: '" << bad << "'";
+  }
+  EXPECT_EQ(parse_double("1.5").value(), 1.5);
+  EXPECT_EQ(parse_double("-2.5e2").value(), -250.0);
+  EXPECT_TRUE(std::signbit(parse_double("-0").value()));
+  EXPECT_EQ(parse_u64("18446744073709551615").value(), 18446744073709551615ULL);
+  EXPECT_FALSE(parse_u64("18446744073709551616"));
+  for (const char* bad : {"", "+1", "-1", " 1", "1 ", "0x1", "1.0", "1e3", "١"}) {
+    EXPECT_FALSE(parse_u64(bad).has_value()) << "accepted: '" << bad << "'";
+  }
+  EXPECT_EQ(parse_i64("-9223372036854775808").value(), std::numeric_limits<std::int64_t>::min());
+  EXPECT_FALSE(parse_i64("9223372036854775808"));
+  EXPECT_FALSE(parse_i64("+-1"));
+  EXPECT_FALSE(parse_i64("++1"));
 }

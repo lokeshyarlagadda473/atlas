@@ -44,6 +44,54 @@ std::optional<std::int64_t> parse_i64(std::string_view text) noexcept {
   return value;
 }
 
+namespace {
+
+/// Exactly the decimal grammar
+///   [-]? ( digits [ '.' digits? ] | '.' digits ) ( [eE] [+-]? digits )?
+/// std::from_chars accepts more than this on some standard libraries
+/// (hexadecimal floats, "inf", "nan" on libc++), so the grammar is enforced
+/// here and the same text is accepted or rejected on every platform.
+bool is_decimal_float(std::string_view t) noexcept {
+  std::size_t i = 0;
+  const std::size_t n = t.size();
+  const auto digit = [&](std::size_t k) { return k < n && t[k] >= '0' && t[k] <= '9'; };
+  if (i < n && t[i] == '-') {
+    ++i;
+  }
+  std::size_t mantissa_digits = 0;
+  while (digit(i)) {
+    ++i;
+    ++mantissa_digits;
+  }
+  if (i < n && t[i] == '.') {
+    ++i;
+    while (digit(i)) {
+      ++i;
+      ++mantissa_digits;
+    }
+  }
+  if (mantissa_digits == 0) {
+    return false;
+  }
+  if (i < n && (t[i] == 'e' || t[i] == 'E')) {
+    ++i;
+    if (i < n && (t[i] == '+' || t[i] == '-')) {
+      ++i;
+    }
+    std::size_t exponent_digits = 0;
+    while (digit(i)) {
+      ++i;
+      ++exponent_digits;
+    }
+    if (exponent_digits == 0) {
+      return false;
+    }
+  }
+  return i == n;
+}
+
+}  // namespace
+
 std::optional<double> parse_double(std::string_view text) {
   if (!text.empty() && text.front() == '+') {
     text.remove_prefix(1);
@@ -51,7 +99,7 @@ std::optional<double> parse_double(std::string_view text) {
       return std::nullopt;
     }
   }
-  if (text.empty()) {
+  if (!is_decimal_float(text)) {
     return std::nullopt;
   }
   double value = 0.0;

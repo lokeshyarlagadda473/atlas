@@ -74,6 +74,12 @@ struct Spec {
   /// (finding documented in research/reports/E1_pilot_report.md). Set false
   /// for cases that must run outside the pool (e.g. ones calling wait_idle).
   bool run_inside_pool = true;
+  /// The implementation under test manages its own threads (an external
+  /// library such as OpenMP or oneTBB). The runner then creates no Atlas pool
+  /// and runs the case on the calling thread; Instance::threads still carries
+  /// the requested thread count, which the case applies to its library. The
+  /// calling thread counts as one of the `threads`, as it does for Atlas.
+  bool manages_threads = false;
   std::map<std::string, std::size_t> sizes;
   std::vector<Params> variants{Params{}};
   std::function<std::unique_ptr<Case>(const Instance&)> make;
@@ -87,6 +93,25 @@ class Registry {
  private:
   std::vector<Spec> specs_;
 };
+
+/// Information about the environment that is not discoverable by the runner
+/// (versions of external libraries, how they were configured, ...). Set it
+/// while registering benchmarks; it is written to the results file.
+void set_metadata(const std::string& key, const std::string& value);
+[[nodiscard]] const std::map<std::string, std::string>& metadata();
+
+/// A comparison that could not be performed, with the reason. Reported in
+/// `--list` output and in the results file, so that a missing library is
+/// never mistaken for a completed comparison.
+struct Unavailable {
+  std::string what;
+  std::string reason;
+};
+void report_unavailable(const std::string& what, const std::string& reason);
+[[nodiscard]] const std::vector<Unavailable>& unavailable();
+
+/// Command-line driver shared by atlas-bench and atlas-compare.
+int cli_main(int argc, char** argv, void (*registrar)(Registry&));
 
 /// Registers every built-in workload.
 void register_all(Registry& registry);

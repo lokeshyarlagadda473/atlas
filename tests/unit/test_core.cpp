@@ -81,9 +81,11 @@ TEST(Json, WritesValidNestedDocument) {
   w.key("empty").begin_object().end_object();
   w.end_object();
   EXPECT_TRUE(w.complete());
-  EXPECT_EQ(
-      out.str(),
-      R"({"name":"a\"b\n","n":3,"u":4,"x":0.5,"flag":true,"nan":null,"list":[1,2],"empty":{}})");
+  // Raw string kept outside the macro: MSVC cannot parse raw string
+  // literals inside macro arguments.
+  const std::string expected =
+      R"({"name":"a\"b\n","n":3,"u":4,"x":0.5,"flag":true,"nan":null,"list":[1,2],"empty":{}})";
+  EXPECT_EQ(out.str(), expected);
 }
 
 TEST(Json, RejectsMisuse) {

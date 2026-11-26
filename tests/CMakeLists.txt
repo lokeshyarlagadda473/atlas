@@ -55,6 +55,13 @@ atlas_add_test(atlas_test_integration integration integration/test_integration.c
 atlas_add_test(atlas_test_regression regression regression/test_regression.cpp
                 regression/test_audit_regressions.cpp)
 
+# Fuzz-target corpus replay (all compilers). Coverage-guided fuzzing itself is
+# built separately with ATLAS_BUILD_FUZZERS (see tests/fuzz/CMakeLists.txt).
+atlas_add_test(atlas_test_fuzz_replay unit fuzz/test_fuzz_replay.cpp)
+target_include_directories(atlas_test_fuzz_replay PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/fuzz)
+target_compile_definitions(atlas_test_fuzz_replay PRIVATE
+  ATLAS_FUZZ_CORPUS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fuzz/corpus")
+
 # Long-running stress tests are opt-in (they take minutes and are run by the
 # dedicated stress workflow, never by the normal CI jobs).
 if(ATLAS_BUILD_STRESS_TESTS)

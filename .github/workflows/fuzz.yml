@@ -1,0 +1,55 @@
+name: Fuzz
+
+# Coverage-guided fuzzing (libFuzzer + ASan + UBSan) of the three input
+# parsers, with a bounded time budget per target. Seeds come from
+# tests/fuzz/corpus; any crashing input is uploaded as an artifact.
+# Short runs on pushes to main; longer runs on demand.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Time budget per target (seconds)"
+        default: "600"
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    name: libFuzzer (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [matrix_market, edge_list, config]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build clang-18
+      - name: Build fuzz target
+        run: |
+          cmake -S . -B build/fuzz -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+                -DCMAKE_CXX_COMPILER=clang++-18 -DATLAS_BUILD_FUZZERS=ON \
+                -DATLAS_BUILD_TESTS=OFF -DATLAS_BUILD_EXAMPLES=OFF -DATLAS_BUILD_BENCHMARKS=OFF
+          cmake --build build/fuzz --target fuzz_${{ matrix.target }}
+      - name: Fuzz
+        env:
+          SECONDS_BUDGET: ${{ github.event.inputs.seconds || '120' }}
+        run: |
+          mkdir -p work crashes
+          cp tests/fuzz/corpus/${{ matrix.target }}/* work/
+          ./build/fuzz/tests/fuzz/fuzz_${{ matrix.target }} work \
+              -max_total_time="$SECONDS_BUDGET" -max_len=4096 -rss_limit_mb=2048 -timeout=10 \
+              -artifact_prefix=crashes/ -print_final_stats=1 2>&1 | tee fuzz.log
+      - name: Upload crashes and log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fuzz-${{ matrix.target }}
+          path: |
+            crashes/
+            fuzz.log
+          if-no-files-found: ignore

@@ -12,6 +12,7 @@ option(ATLAS_BUILD_TESTS "Build the Atlas test suite" ${PROJECT_IS_TOP_LEVEL})
 option(ATLAS_BUILD_STRESS_TESTS "Build the long-running stress tests (opt-in)" OFF)
 option(ATLAS_BUILD_COMPARE "Build atlas-compare, the benchmark comparison against external libraries" OFF)
 option(ATLAS_MARCH_NATIVE "Compile for the build machine's CPU (-march=native / /arch:AVX2). Binaries are not portable." OFF)
+option(ATLAS_BUILD_FUZZERS "Build libFuzzer targets for the parsers (Clang only, opt-in)" OFF)
 option(ATLAS_BUILD_EXAMPLES "Build the Atlas examples" ${PROJECT_IS_TOP_LEVEL})
 option(ATLAS_BUILD_BENCHMARKS "Build AtlasBench and the benchmark workloads" ${PROJECT_IS_TOP_LEVEL})
 option(ATLAS_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
@@ -41,6 +42,13 @@ include(AtlasVersion)
 
 find_package(Threads REQUIRED)
 
+if(ATLAS_BUILD_FUZZERS)
+  # Instrument the library for coverage feedback and memory/UB checking; the
+  # fuzz executables add the libFuzzer main (tests/fuzz/CMakeLists.txt).
+  add_compile_options(-fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer)
+  add_link_options(-fsanitize=address,undefined)
+endif()
+
 # ---------------------------------------------------------------------------
 # Libraries
 # ---------------------------------------------------------------------------
@@ -52,6 +60,10 @@ add_subdirectory(src)
 if(ATLAS_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
+endif()
+
+if(ATLAS_BUILD_FUZZERS)
+  add_subdirectory(tests/fuzz)
 endif()
 
 if(ATLAS_BUILD_EXAMPLES)

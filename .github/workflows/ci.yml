@@ -27,7 +27,7 @@ jobs:
           - { name: "macOS Clang",     os: macos-15,     cc: clang,    cxx: clang++ }
           - { name: "Windows MSVC",    os: windows-2022, msvc: true }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Install Ninja (Linux)
         if: runner.os == 'Linux'
@@ -62,7 +62,7 @@ jobs:
 
       - name: Upload test log on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ctest-log-${{ matrix.os }}-${{ matrix.cxx || 'msvc' }}
           path: build/**/Testing/Temporary/LastTest.log
@@ -73,7 +73,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
       - name: Build and install
         run: |
@@ -89,7 +89,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: sudo apt-get update && sudo apt-get install -y ninja-build libtbb-dev libeigen3-dev libopenblas-dev
       - name: Build atlas-compare with system libraries
         run: |
@@ -103,7 +103,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: sudo apt-get update && sudo apt-get install -y ninja-build
       - run: cmake --preset release -DATLAS_BUILD_TESTS=OFF && cmake --build --preset release
       - run: ./build/release/benchmarks/atlas-bench --config benchmarks/configs/smoke.cfg --out smoke
@@ -112,8 +112,8 @@ jobs:
     name: clang-format
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       # Pinned to the exact version used by developers: clang-format output

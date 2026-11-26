@@ -18,7 +18,7 @@ These decisions belong to the project owner. Nothing below has been decided on t
 
 ## 1. License: confirm Apache-2.0 or choose another
 
-**Current state.** `LICENSE` contains the Apache License 2.0 text and the docs, `website/site.json` and `CITATION.cff` say Apache-2.0. This was a placeholder chosen during the build phase and has **not** been confirmed by the owner.
+**Decision (2026-11-26): Apache-2.0 confirmed by the owner.** `LICENSE`, the docs, `website/site.json` and `CITATION.cff` already say Apache-2.0; no file changes were needed beyond removing the "pending" notes.
 
 **Implications.**
 - *Apache-2.0*: permissive; explicit patent grant and patent-retaliation clause; requires preserving NOTICE/attribution; compatible with GPLv3 (not GPLv2). Common for HPC and infrastructure libraries (e.g. oneTBB, LLVM with exceptions).

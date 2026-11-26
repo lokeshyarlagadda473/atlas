@@ -89,4 +89,4 @@ Contributions are welcome; see [first contributions](docs/community/first_contri
 
 ## License
 
-Apache License 2.0 (see [LICENSE](LICENSE); the owner's confirmation of this choice is pending, see [OWNER_DECISIONS.md](OWNER_DECISIONS.md)). If you use Atlas in research, please cite it using [CITATION.cff](CITATION.cff).
+Apache License 2.0 (see [LICENSE](LICENSE)). If you use Atlas in research, please cite it using [CITATION.cff](CITATION.cff).

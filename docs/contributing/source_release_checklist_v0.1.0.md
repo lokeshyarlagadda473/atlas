@@ -6,7 +6,7 @@ The generic procedure is in [release.md](release.md). This page tracks the **act
 
 | | Item | State |
 |---|---|---|
-| 🔒 | License confirmed (Apache-2.0 present, unconfirmed) | ⬜ |
+| 🔒 | License confirmed: Apache-2.0 (owner, 2026-11-26) | ✅ |
 | 🔒 | Authors / maintainers named in `AUTHORS.md` and `CITATION.cff` | ⬜ |
 | 🔒 | Security and conduct contacts set | ⬜ |
 | 🔒 | Canonical repository URL filled in (README, install docs, `website/site.json`, `CITATION.cff`) | ⬜ |

@@ -22,7 +22,7 @@
 | 14 | GitHub contribution infrastructure ready | ✅ | templates, workflows, CONTRIBUTING, GOVERNANCE, CoC, SECURITY (contacts pending owner) |
 | 15 | Research templates ready | ✅ | RQ1–RQ4, hypothesis/report/paper templates, E1 pilot executed |
 | 16 | Installation independently verified | 🟡 | Install + external consumer project verified (after fixing Q-9). "Independently" in the strict sense (another person or machine) is **not done** |
-| 17 | Security and license documentation present | ✅ | SECURITY.md, SECURITY_REVIEW.md, LICENSE, dependency inventory (section K). The license **text** present is Apache-2.0; the owner has not confirmed that choice |
+| 17 | Security and license documentation present | ✅ | SECURITY.md, SECURITY_REVIEW.md, LICENSE, dependency inventory (section K). License: Apache-2.0, confirmed by the owner 2026-11-26 |
 | 18 | Final engineering audit complete | ✅ | this document plus four audit reports |
 
 **16 verified, 2 partial (items 11 and 16): Doxygen output has not been generated here, and no independent person or machine has done the install. Item 10 is verified at 9725c59; documentation-only commits after it must pass CI again before tagging.**

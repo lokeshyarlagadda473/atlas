@@ -94,10 +94,18 @@ python scripts/benchmark/run_comparison.py --build-dir build/compare --blas-lib 
 
 `ATLAS_COMPARE_FETCH_DEPS=ON` downloads pinned Eigen and oneTBB sources (network access at configure time); with it OFF, installed packages are used.
 
+## Release benchmark (Atlas only, commit 9725c59)
+
+`benchmarks/results/20261126T203922Z_release-v0.1.0-rc/`: 210 instances, 0 verification failures, 0 with CV > 0.25; Release build without `-march=native`; 3 warm-up + 15 repetitions. Headline figures are in `docs/release_notes/v0.1.0.md` and the full tables in that directory's `report.md`.
+
+Compared with the Nov 23 default-suite run (`scripts/benchmark/compare.py`): 173 instances faster, 36 unchanged, 1 slower (fork_join at 4 threads, +14.9%). **This is not evidence of a code speed-up**: the sequential baselines, whose code did not change, also got 10–55% faster, so the difference is mostly machine state (power/thermal/background) on different days. It shows how large day-to-day variation is on this laptop.
+
+An earlier attempt the same day recorded a stale commit id and is kept under `superseded/` with an explanation.
+
 ## Earlier Atlas-only results
 
 `PERFORMANCE_AUDIT.md` and `benchmarks/results/*_default-suite/` hold the Atlas-versus-own-sequential-baseline suite from the
-build phase. Those numbers predate the audit fixes and should be regenerated on the release commit.
+build phase. Those numbers predate the audit fixes; the release benchmark above supersedes them.
 
 ## Threats to validity
 

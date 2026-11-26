@@ -33,7 +33,8 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 - ✅ Defects found and fixed with regression tests (R-006 … R-028; see QUALITY_AUDIT.md)
 - ✅ CI on every platform passed on commit 781e1a2 (private repo): Linux GCC 13 and Clang 18, Windows MSVC, macOS (macos-15, Apple Clang), ASan+UBSan, TSan, clang-tidy, clang-format 19.1.5, docs, install-and-consume, benchmark smoke. Commits after 781e1a2 have **not** been through CI yet (see the final report)
 - ✅ Independent numerical references, property-based tests, parser fuzz-lite, JSON validity, mutation sanity checks
-- ⬜ Coverage measurement; coverage-guided fuzzing
+- ✅ libFuzzer targets + bounded `Fuzz` workflow; corpus replay in every build
+- ⬜ Coverage measurement; continuous fuzzing
 
 ## Stage 5: Public-facing infrastructure
 
@@ -61,12 +62,12 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 
 ## Prioritized remaining work
 
-1. Push the post-781e1a2 commits to the private repo and confirm CI (consumer example, compare suite default-off build, docs).
+1. Owner decisions in OWNER_DECISIONS.md; then run the early evaluator program (docs/community/early_evaluators.md).
 2. Investigate why Atlas fork-join and task-spawn times grow with thread count (measured in PERFORMANCE_REPORT.md; oneTBB is 2-6x faster on this machine). Cause not yet diagnosed.
 3. Faster GEMM micro-kernel (currently 3-6x slower than OpenBLAS/Eigen); remove the per-task heap allocation (small-buffer `Task`).
 4. Repeat the comparison on Linux and macOS and with pinned/fixed-frequency CPUs; add compare workloads for graph and task graphs where a fair equivalent exists.
 5. E2 follow-ups: E2b on a different machine (independent confirmation), E3 grain sweep.
 6. Coverage measurement; libFuzzer targets for the three parsers.
-7. Pin GitHub Actions by commit SHA (owner to verify SHAs) before the repository becomes public.
+7. Review Dependabot major-version upgrades of the pinned Actions (PRs 1-3) after v0.1.0.
 8. External developer trials (at least three people, at least two operating systems); vcpkg/Conan recipes.
 9. Owner decisions: license confirmation, authors, contacts, repository URL, visibility, tagging and release, site deployment.

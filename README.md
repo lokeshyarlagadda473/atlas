@@ -55,6 +55,8 @@ int main() {
 }
 ```
 
+New here? Start with the [project overview](docs/project_overview.md), the [first-time developer guide](docs/getting_started/first_time_developer.md) and the [known limitations](docs/known_limitations.md).
+
 More: [Getting started](docs/getting_started/index.md) · [Tutorials](docs/tutorials/index.md) · [Architecture](docs/architecture/overview.md) · [Benchmarks](docs/performance/benchmarking.md) · [Examples](examples/)
 
 ## Repository layout
@@ -62,7 +64,7 @@ More: [Getting started](docs/getting_started/index.md) · [Tutorials](docs/tutor
 ```
 include/atlas/   public headers, one directory per module
 src/             module implementations
-tests/           unit, integration, numerical, concurrency, regression tests
+tests/           unit, integration, numerical, concurrency, regression, fuzz, stress tests
 examples/        runnable examples (built and executed by CTest)
 benchmarks/      AtlasBench framework, workloads, configs, results
 research/        research questions, experiment configs/scripts, reports
@@ -77,10 +79,14 @@ cmake/           CMake modules and package configuration
 
 Atlas publishes only numbers it has measured, with the raw samples and machine metadata alongside ([benchmarks/results/](benchmarks/results/)). A first comparison against OpenMP, oneTBB, Eigen and OpenBLAS (one laptop, medium sizes) is in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md): Atlas is behind the specialised libraries on dense GEMM and on fork–join/task overhead, and comparable to hand-written OpenMP loops on loop-shaped workloads. Kokkos was not compared. Atlas makes no claim to outperform any of them in general.
 
+## Try it and tell us
+
+Atlas has not yet been used outside its founding team. If you can spend 2–4 hours installing it and trying one module, the [early evaluator program](docs/community/early_evaluators.md) explains what to do and how to report what you find, including what did not work.
+
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and [GOVERNANCE.md](GOVERNANCE.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
+Contributions are welcome; see [first contributions](docs/community/first_contributions.md) for starting points. Read [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and [GOVERNANCE.md](GOVERNANCE.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE). If you use Atlas in research, please cite it using [CITATION.cff](CITATION.cff).
+Apache License 2.0 (see [LICENSE](LICENSE); the owner's confirmation of this choice is pending, see [OWNER_DECISIONS.md](OWNER_DECISIONS.md)). If you use Atlas in research, please cite it using [CITATION.cff](CITATION.cff).

@@ -1,0 +1,35 @@
+# Source release checklist: v0.1.0
+
+The generic procedure is in [release.md](release.md). This page tracks the **actual state** of v0.1.0, item by item, with evidence. ✅ verified · ⬜ not done · 🔒 owner decision (see `OWNER_DECISIONS.md`).
+
+## Owner decisions
+
+| | Item | State |
+|---|---|---|
+| 🔒 | License confirmed (Apache-2.0 present, unconfirmed) | ⬜ |
+| 🔒 | Authors / maintainers named in `AUTHORS.md` and `CITATION.cff` | ⬜ |
+| 🔒 | Security and conduct contacts set | ⬜ |
+| 🔒 | Canonical repository URL filled in (README, install docs, `website/site.json`, `CITATION.cff`) | ⬜ |
+| 🔒 | Repository made public; branch protection and private vulnerability reporting enabled | ⬜ |
+| 🔒 | GitHub Actions SHA pins approved (committed in `0715960`) | ⬜ |
+
+## Technical
+
+| | Item | Evidence |
+|---|---|---|
+| ✅ | CI green on the release-candidate code: Linux GCC 13 and Clang 18, Windows MSVC, macOS, clang-format, install-and-consume, benchmark smoke, comparison smoke; ASan+UBSan, TSan, clang-tidy; docs | GitHub Actions runs for `9725c59` (see FINAL_AUDIT.md for run ids) |
+| ✅ | Bounded fuzzing of the three parsers, no findings | `Fuzz` workflow on `9725c59`, 120 s per target; see SECURITY_REVIEW.md S-10 |
+| ✅ | Local full test suite (Windows, GCC 14): 363/363 | local run on `9725c59` |
+| ✅ | Install + external consumer (`examples/consumer`) | CI job and local run |
+| ✅ | Release benchmark run on the release-candidate commit, raw samples stored, all instances verified | `benchmarks/results/*_release-v0.1.0-rc/` |
+| ✅ | Documentation builds strictly; website builds; 0 broken internal links | `mkdocs build --strict`, `website/build.py`, `check_links.py` |
+| ✅ | Release notes drafted from current evidence | `docs/release_notes/v0.1.0.md` |
+| ⬜ | `CHANGELOG.md`: move *Unreleased* under `[0.1.0]` with the release date | do when tagging |
+| ⬜ | Privacy scan of the tracked tree and history (no secrets, personal e-mail, absolute user paths) immediately before going public | release.md step 2 |
+| ⬜ | CI green on the exact tagged commit (documentation-only commits after `9725c59` must also pass) | at tag time |
+| ⬜ | `python scripts/release/check_version.py v0.1.0` | at tag time |
+| ⬜ | Tag `v0.1.0`, review the draft release created by `release.yml`, publish manually | owner |
+
+## Explicitly not required for v0.1.0 (documented as limitations)
+
+Coverage measurement, continuous fuzzing, package-manager recipes, GPU/distributed backends, independent external installs (the early evaluator program starts after the release).

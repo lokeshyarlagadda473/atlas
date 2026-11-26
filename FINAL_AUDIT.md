@@ -15,7 +15,7 @@
 | 7 | Graph module works | ✅ | BFS/CC/PageRank validated against sequential and closed-form results |
 | 8 | Profiling works | ✅ | profiler tests; Chrome trace and JSON outputs |
 | 9 | Benchmarks produce reproducible results | ✅ | 22 verified workloads plus a verified comparison suite (OpenMP, oneTBB, Eigen, OpenBLAS); stored runs with raw samples and metadata; reports generated from files. Results are from one laptop |
-| 10 | Automated tests pass on supported configurations | ✅ (as of 781e1a2) | 360 tests: Linux GCC 13 and Clang 18, Windows MSVC, macOS (macos-15), local Windows/GCC; ASan+UBSan and TSan jobs; all 11 CI jobs green. Commits after 781e1a2 are **not yet** through CI |
+| 10 | Automated tests pass on supported configurations | ✅ (commit 9725c59) | 363/363 on Linux GCC 13, Linux Clang 18, Windows MSVC, macOS, local Windows/GCC 14; ASan+UBSan 361/361, TSan 221/221; clang-tidy, format, docs, install, benchmark and comparison smoke, fuzz: all green (CI runs 45891954447, 45891954548, 45891954442, 45891954422) |
 | 11 | API documentation generated | 🟡 | Headers documented, Doxyfile ready; **Doxygen not available locally**, so not generated |
 | 12 | User tutorials complete | ✅ | runtime, memory, numerical, graph, profiling, benchmarking |
 | 13 | Website builds locally | ✅ | `python website/build.py`; 0 broken internal links; checked in browser (light/dark, 375 px) |
@@ -25,7 +25,7 @@
 | 17 | Security and license documentation present | ✅ | SECURITY.md, SECURITY_REVIEW.md, LICENSE, dependency inventory (section K). The license **text** present is Apache-2.0; the owner has not confirmed that choice |
 | 18 | Final engineering audit complete | ✅ | this document plus four audit reports |
 
-**16 verified, 2 partial (items 11 and 16): Doxygen output has not been generated here, and no independent person or machine has done the install. Item 10 is verified at commit 781e1a2 and must be re-confirmed on the final commit.**
+**16 verified, 2 partial (items 11 and 16): Doxygen output has not been generated here, and no independent person or machine has done the install. Item 10 is verified at 9725c59; documentation-only commits after it must pass CI again before tagging.**
 
 ---
 
@@ -106,9 +106,9 @@ The library has no runtime third-party dependencies. No credentials or secrets a
 
 **Is Atlas genuinely ready for v0.1.0? As a source release for early adopters: close to ready, with conditions. As a polished or performance-competitive library: no.**
 
-What is established: correctness evidence is strong for a 0.1 library (360 tests, five CI platforms, sanitizers, independent numerical references, about 19 audit defects fixed with regression tests). What is not: the commits after 781e1a2 have not been through CI; no external person has installed it; coverage and coverage-guided fuzzing are absent; performance is behind the established libraries in several measured areas (see PERFORMANCE_REPORT.md) and release notes must say so.
+What is established: correctness evidence is strong for a 0.1 library (360 tests, five CI platforms, sanitizers, independent numerical references, about 19 audit defects fixed with regression tests). What is not: no external person has installed it; coverage and coverage-guided fuzzing are absent; performance is behind the established libraries in several measured areas (see PERFORMANCE_REPORT.md) and release notes must say so.
 
-Conditions before tagging: (1) push the later commits to the private repo and get CI green; (2) regenerate the Atlas-only benchmark results on the release commit; (3) owner decisions: license confirmation, authors, contacts, repository URL and visibility, tag and release; (4) skim result files for privacy. Release checklist: `docs/contributing/release.md`.
+Done since the last audit: CI green on 9725c59, release benchmark on 9725c59 (210/210 verified), Actions pinned by SHA, bounded libFuzzer runs with no findings. Conditions before tagging: (1) CI green on the final documentation commit; (2) the owner decisions in `OWNER_DECISIONS.md`; (3) owner decisions: license confirmation, authors, contacts, repository URL and visibility, tag and release; (4) privacy scan; see `docs/contributing/source_release_checklist_v0.1.0.md`. Release checklist: `docs/contributing/release.md`.
 
 ## M. Remaining work (prioritized)
 

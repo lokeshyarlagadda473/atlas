@@ -10,6 +10,9 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 - **Tests**: regression tests R-010…R-028, independent known-answer numerical references (published RNG vectors; NumPy/LAPACK-generated data), property-based tests with reported seeds, parser fuzz-lite, strict RFC 8259 JSON validator, opt-in long stress tests (`ATLAS_BUILD_STRESS_TESTS`, `stress` workflow).
 - **CI** verified on Linux (GCC 13, Clang 18), Windows (MSVC), macOS (Apple Clang, macos-15), ASan+UBSan, TSan, clang-tidy, clang-format, docs, install-and-consume and benchmark smoke.
 - `examples/consumer`: stand-alone project that consumes an installed Atlas, used by the CI install test.
+- Parser fuzzing: libFuzzer targets, corpus-replay test, bounded `Fuzz` workflow. GitHub Actions pinned to commit SHAs.
+- Release benchmark config and run; `run_benchmarks.py` rejects runs whose embedded commit differs from HEAD.
+- Early evaluator program, known-limitations page, first-time developer guide, OWNER_DECISIONS.md, launch drafts.
 - Prospective experiment E2 (registered before data collection), `SECURITY_REVIEW.md`, `.github/dependabot.yml`.
 - `ATLAS_MARCH_NATIVE` option; build configuration recorded in benchmark metadata.
 

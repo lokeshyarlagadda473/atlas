@@ -59,7 +59,9 @@ Open an issue with the *Module proposal* template describing: purpose, public AP
 
 ## Good first contributions
 
-Areas where self-contained, genuinely useful work exists are tracked in [ROADMAP.md](ROADMAP.md) under "Help wanted" and labelled `good first issue` in the issue tracker.
+Concrete starting points and what a first pull request should contain: [docs/community/first_contributions.md](docs/community/first_contributions.md). Issues suitable for newcomers are labelled `good first issue`; larger areas are tracked in [ROADMAP.md](ROADMAP.md) under "Help wanted".
+
+Parser changes should keep the fuzz targets passing: `atlas_test_fuzz_replay` runs in every build, and the `Fuzz` workflow runs libFuzzer (see `tests/fuzz/CMakeLists.txt` to run it locally with Clang).
 
 ## Releases
 

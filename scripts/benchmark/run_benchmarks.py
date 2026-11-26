@@ -14,6 +14,7 @@ Only the Python standard library is required.
 from __future__ import annotations
 
 import argparse
+import json
 import datetime as dt
 import os
 import shutil
@@ -52,6 +53,8 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=REPO / "benchmarks" / "configs" / "default.cfg")
     parser.add_argument("--build-dir", type=Path, default=REPO / "build" / "release")
     parser.add_argument("--results-root", type=Path, default=REPO / "benchmarks" / "results")
+    parser.add_argument("--allow-commit-mismatch", action="store_true",
+                        help="keep a run whose embedded commit differs from the checked-out HEAD")
     parser.add_argument("extra", nargs="*", help="extra arguments passed to atlas-bench (after --)")
     args = parser.parse_args()
 
@@ -80,6 +83,20 @@ def main() -> int:
     if not (out_dir / "results.json").exists():
         print("atlas-bench produced no results.json", file=sys.stderr)
         return status or 1
+    # The commit id is embedded when CMake configures the build. A build that
+    # was not reconfigured after a checkout reports a stale commit, which would
+    # give the results false provenance.
+    embedded = json.loads((out_dir / "results.json").read_text(encoding="utf-8"))["metadata"]["atlas"]["git_commit"]
+    try:
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        head = ""
+    if head and not head.startswith(embedded) and not args.allow_commit_mismatch:
+        print(f"ERROR: the binary reports commit {embedded} but HEAD is {head[:12]}; reconfigure the build "
+              f"(cmake {args.build_dir}) and rebuild, or pass --allow-commit-mismatch. Results kept in {out_dir} "
+              "for inspection; do not publish them as measurements of HEAD.", file=sys.stderr)
+        return 2
     (out_dir / "report.md").write_text(report.render(out_dir / "results.json"), encoding="utf-8")
     print(f"results: {out_dir}")
     if status != 0:

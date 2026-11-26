@@ -36,11 +36,14 @@ exclude_docs: |
   api/generated/
 nav:
   - Home: index.md
+  - Project overview: project_overview.md
   - Getting started:
       - Overview: getting_started/index.md
+      - First-time developer guide: getting_started/first_time_developer.md
       - Installation: installation/index.md
       - Your first program: getting_started/first_program.md
       - Troubleshooting: troubleshooting.md
+      - Known limitations: known_limitations.md
   - Tutorials:
       - Overview: tutorials/index.md
       - Runtime: tutorials/runtime.md
@@ -65,6 +68,11 @@ nav:
       - Measured results: performance/results.md
       - Library comparisons: performance/comparisons.md
   - Research: research/index.md
+  - Community:
+      - Early evaluator program: community/early_evaluators.md
+      - Installation validation: community/installation_validation.md
+      - Feedback report: community/developer_feedback.md
+      - First contributions: community/first_contributions.md
   - API reference: api/index.md
   - Contributing:
       - Developer guide: contributing/index.md
@@ -75,4 +83,5 @@ nav:
       - Testing: contributing/testing.md
       - Debugging: contributing/debugging.md
       - Release procedure: contributing/release.md
+      - v0.1.0 source release checklist: contributing/source_release_checklist_v0.1.0.md
   - Release notes: release_notes/v0.1.0.md

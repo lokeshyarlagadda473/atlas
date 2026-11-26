@@ -1,0 +1,1 @@
+build/gcc/benchmarks/atlas-bench.exe --config benchmarks/configs/release.cfg --out benchmarks/results/20261126T203358Z_release-v0.1.0-rc

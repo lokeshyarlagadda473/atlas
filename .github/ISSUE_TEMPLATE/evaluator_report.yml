@@ -1,0 +1,82 @@
+name: Evaluator report
+description: Your experience installing and trying Atlas (early evaluator program).
+labels: ["evaluator-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying Atlas. The full question list and the program rules are in
+        docs/community/developer_feedback.md and docs/community/early_evaluators.md.
+        Negative findings are as welcome as positive ones. This issue is public: do not include
+        personal information you do not want published.
+  - type: input
+    id: platform
+    attributes:
+      label: OS, compiler, CMake version
+      placeholder: "Ubuntu 24.04, GCC 13.2, CMake 3.28"
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Did anyone from the Atlas team help you during installation?
+      options: ["No", "Yes (describe below)"]
+    validations:
+      required: true
+  - type: textarea
+    id: checklist
+    attributes:
+      label: Installation validation checklist
+      description: Paste the checklist from docs/community/installation_validation.md, section 6.
+    validations:
+      required: true
+  - type: dropdown
+    id: install_rating
+    attributes:
+      label: Installation difficulty (1 very hard … 5 very easy)
+      options: ["1", "2", "3", "4", "5"]
+  - type: textarea
+    id: failures
+    attributes:
+      label: Build or test failures (exact commands and error text)
+  - type: dropdown
+    id: docs_rating
+    attributes:
+      label: Documentation clarity (1 confusing … 5 very clear)
+      options: ["1", "2", "3", "4", "5"]
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documentation problems (page and sentence)
+  - type: textarea
+    id: api
+    attributes:
+      label: Your own program — which module, what it did, what was awkward
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: Performance expectations and anything you measured (method and machine)
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What would you use Atlas for, and what do you use today?
+  - type: textarea
+    id: missing
+    attributes:
+      label: Missing functionality
+  - type: dropdown
+    id: continue
+    attributes:
+      label: Likelihood of using Atlas again in the next 3 months (0–10)
+      options: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+  - type: textarea
+    id: why
+    attributes:
+      label: Why that number?
+  - type: input
+    id: credit
+    attributes:
+      label: Credit (optional)
+      description: Leave empty for no credit, or give the name/handle you want listed.

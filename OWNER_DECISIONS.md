@@ -47,7 +47,7 @@ These decisions belong to the project owner. Nothing below has been decided on t
 
 ## 4. Canonical repository URL
 
-**Current state.** The code lives in the private repository `lokeshyarlagadda473/atlas`. README and install docs use `<repository-url>`; `website/site.json` has `repo_configured: false`.
+**Decision (2026-11-27):** canonical URL is https://github.com/lokeshyarlagadda473/atlas (personal account). Filled into README, install docs, `website/site.json`, `CITATION.cff` and the launch drafts.
 
 **Implications.** The URL appears in citations, package recipes and links that are hard to change later. A personal account ties the project to one person; a GitHub organization (free) makes adding maintainers and transferring ownership easier. GitHub redirects after a transfer, but citations and recipes keep the old URL. The name "atlas" is common; check for confusion with other projects named Atlas (for example the ATLAS BLAS library), which also affects discoverability.
 

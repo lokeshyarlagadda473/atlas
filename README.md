@@ -24,7 +24,7 @@ Every parallel reduction in Atlas is **deterministic**: results are bitwise iden
 Requirements: a C++20 compiler (GCC ≥ 11, Clang ≥ 15, or MSVC 19.3x), CMake ≥ 3.25, Ninja (recommended), Python 3.9+ for scripts. GoogleTest is fetched automatically (pinned by hash) when tests are enabled.
 
 ```sh
-git clone <repository-url> atlas && cd atlas
+git clone https://github.com/lokeshyarlagadda473/atlas atlas && cd atlas
 cmake --preset release
 cmake --build --preset release
 ctest --preset release

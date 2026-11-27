@@ -18,7 +18,7 @@ Windows: use either Visual Studio 2022 ("x64 Native Tools" prompt) or MSYS2 UCRT
 ## 1. Clone and build
 
 ```sh
-git clone <repository-url> atlas
+git clone https://github.com/lokeshyarlagadda473/atlas atlas
 cd atlas
 cmake --preset release          # Windows/MSVC: cmake --preset msvc
 cmake --build --preset release  # Windows/MSVC: cmake --build --preset msvc

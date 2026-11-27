@@ -6,7 +6,7 @@
 
 **Atlas is looking for its first contributors**
 
-Atlas (<repository-url>) is a young C++20 parallel-computing library (v0.1.0). It is tested on Linux, macOS and Windows with sanitizers and fuzzing, and it publishes its benchmark data, including where it is slower than oneTBB, Eigen and OpenBLAS.
+Atlas (https://github.com/lokeshyarlagadda473/atlas) is a young C++20 parallel-computing library (v0.1.0). It is tested on Linux, macOS and Windows with sanitizers and fuzzing, and it publishes its benchmark data, including where it is slower than oneTBB, Eigen and OpenBLAS.
 
 We are looking for people who enjoy one of these:
 

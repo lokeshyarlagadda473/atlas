@@ -10,7 +10,7 @@ Dear <name>,
 
 Your work on <specific paper or topic: e.g. work-stealing schedulers, loop scheduling for irregular workloads> is closely related to a small open-source project I have released, and I would value your view on its methodology.
 
-**Atlas** (<repository-url>) is a C++20 library with a work-stealing runtime and four loop schedules. Alongside it we maintain a research directory with:
+**Atlas** (https://github.com/lokeshyarlagadda473/atlas) is a C++20 library with a work-stealing runtime and four loop schedules. Alongside it we maintain a research directory with:
 
 - **E1**, an exploratory pilot on loop schedules under uniform, linear and heavy-tailed iteration costs (one machine, not pre-registered; labelled exploratory);
 - **E2**, a prospective experiment whose hypotheses, decision rules (bootstrap CIs, Holm correction, equivalence margins) and analysis script were committed before data collection. On one 8-core laptop: dynamic beat static on linear and heavy-tailed costs (supported); our prediction that static is not slower on uniform costs failed at 16 threads; a central queue was 27–63% slower than work stealing even with only p tasks per loop, which we did not predict. The run was flagged noisy by our own rule.

@@ -6,7 +6,7 @@
 
 **Atlas v0.1.0: a small, tested C++20 toolkit for parallel computing on multicore CPUs, with every number measured**
 
-Today we are releasing the first version of Atlas, an open-source (`<license>`) C++20 library for parallel computing on multicore CPUs: <repository-url>
+Today we are releasing the first version of Atlas, an open-source (`<license>`) C++20 library for parallel computing on multicore CPUs: https://github.com/lokeshyarlagadda473/atlas
 
 **What it contains**
 

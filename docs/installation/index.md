@@ -16,7 +16,7 @@
 ## Build from source
 
 ```sh
-git clone <repository-url> atlas
+git clone https://github.com/lokeshyarlagadda473/atlas atlas
 cd atlas
 cmake --preset release            # configure into build/release
 cmake --build --preset release    # build libraries, tests, examples, benchmarks

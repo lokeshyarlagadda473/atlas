@@ -31,7 +31,7 @@ These decisions belong to the project owner. Nothing below has been decided on t
 
 ## 2. Public author and maintainer names
 
-**Current state.** `AUTHORS.md` and `CITATION.cff` contain placeholders. `AUTHORS.md` states that an AI coding assistant helped draft code and docs under the founder's direction.
+**Decision (2026-11-27):** maintainer Lokesh Yarlagadda (@lokeshyarlagadda473), listed in `AUTHORS.md` and `CITATION.cff`; copyright "The Atlas contributors" (`NOTICE`). Previously placeholders. `AUTHORS.md` states that an AI coding assistant helped draft code and docs under the founder's direction.
 
 **Implications.** Names appear in citations, release notes and package metadata permanently (Git history and archives cannot be fully recalled). Listing someone without consent is not acceptable. A single named maintainer makes the bus factor visible to evaluators; that is honest and expected for a 0.1 project.
 

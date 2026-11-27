@@ -7,7 +7,7 @@ Atlas is developed by its contributors. This file lists people who have agreed t
 <!-- Add maintainers as "Name (@github-handle) — areas of responsibility".
      Do not add anyone without their consent. -->
 
-- *To be filled in by the project founder before the first public release.*
+- Lokesh Yarlagadda (@lokeshyarlagadda473) — founder and maintainer; all areas
 
 ## Contributors
 

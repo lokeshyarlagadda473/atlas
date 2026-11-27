@@ -37,7 +37,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at **[CONDUCT CONTACT — maintainers must set a private email address here before the repository is made public; see the release checklist]**. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement by opening a public issue that says only that you need to make a private conduct report (no details), after which the maintainer (@lokeshyarlagadda473) will arrange a private channel; if the report concerns the maintainer, use GitHub's [Report abuse](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) instead. Atlas currently has a single maintainer. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

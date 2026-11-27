@@ -11,7 +11,7 @@
 
 **Do not open a public issue for security problems.**
 
-Report privately through GitHub's *Private vulnerability reporting* ("Security" tab → "Report a vulnerability") on the Atlas repository. If that is unavailable, contact the maintainers at **[SECURITY CONTACT — maintainers must set a private address before public launch]**.
+Report privately through GitHub's *Private vulnerability reporting* ("Security" tab → "Report a vulnerability") on the Atlas repository. If that is unavailable, open a public issue that says only that you need a private channel (no details), and the maintainer (@lokeshyarlagadda473) will arrange one.
 
 Please include: affected version/commit, platform and compiler, a minimal reproducer, and the impact you observed. We aim to acknowledge reports within 7 days and to agree on a disclosure timeline (normally ≤ 90 days) with the reporter.
 

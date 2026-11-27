@@ -4,6 +4,10 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.1.0] — 2026-11-27
+
+First release.
+
 ### Added (release-readiness phase)
 
 - **Comparison suite `atlas-compare`** (`ATLAS_BUILD_COMPARE`, default OFF): verified benchmarks of Atlas against sequential C++, OpenMP, oneTBB, Eigen and a CBLAS library (OpenBLAS tested) for AXPY, reduction, SpMV, CG, GEMM, irregular loops, fork-join and task overhead. Missing libraries and unsupported comparisons are reported as *not performed*. `scripts/benchmark/run_comparison.py` / `compare_report.py` produce raw samples, ratios with bootstrap CIs and conservative verdicts.
@@ -25,9 +29,6 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 - `graph::is_symmetric` ignored edge multiplicity incorrectly; solvers now report breakdown on non-finite input; JSON writer rejects invalid UTF-8.
 - ASan stack-use-after-scope in a benchmark case (found by CI).
 
-## [0.1.0] — release candidate (not yet published)
-
-First release.
 
 ### Added
 

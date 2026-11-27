@@ -8,7 +8,7 @@
 
 Dear <Professor / Dr. name>,
 
-I am <owner name>, <one honest sentence about who you are>. I recently released Atlas, an open-source (<license>) C++20 library for parallel computing on multicore CPUs: https://github.com/lokeshyarlagadda473/atlas.
+I am Lokesh Yarlagadda, <one honest sentence about who you are>. I recently released Atlas, an open-source (Apache-2.0) C++20 library for parallel computing on multicore CPUs: https://github.com/lokeshyarlagadda473/atlas.
 
 I am writing because of your <course "…" / lab's work on …>. Atlas might be useful as a **small, readable codebase for teaching or student projects** on scheduling and parallel algorithms:
 
@@ -24,4 +24,4 @@ Thank you for your time.
 
 Best regards,
 <name>
-<project contact address chosen by the owner>
+<your reply-to address>

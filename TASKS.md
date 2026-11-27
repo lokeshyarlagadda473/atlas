@@ -31,7 +31,7 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 - ✅ Build with zero warnings (GCC, strict warning set; `-Wsign-conversion` added)
 - ✅ Test suite: 360 tests; concurrency tests stress-repeated; opt-in long stress (40× scale run locally, no failures)
 - ✅ Defects found and fixed with regression tests (R-006 … R-028; see QUALITY_AUDIT.md)
-- ✅ CI on every platform passed on commit 781e1a2 (private repo): Linux GCC 13 and Clang 18, Windows MSVC, macOS (macos-15, Apple Clang), ASan+UBSan, TSan, clang-tidy, clang-format 19.1.5, docs, install-and-consume, benchmark smoke. Commits after 781e1a2 have **not** been through CI yet (see the final report)
+- ✅ CI on every platform passed on commit 670696e (private repo): Linux GCC 13 and Clang 18, Windows MSVC, macOS (macos-15, Apple Clang), ASan+UBSan, TSan, clang-tidy, clang-format 19.1.5, docs, install-and-consume, benchmark smoke. Commits after 670696e have **not** been through CI yet (see the final report)
 - ✅ Independent numerical references, property-based tests, parser fuzz-lite, JSON validity, mutation sanity checks
 - ✅ libFuzzer targets + bounded `Fuzz` workflow; corpus replay in every build
 - ⬜ Coverage measurement; continuous fuzzing

@@ -39,7 +39,7 @@ These decisions belong to the project owner. Nothing below has been decided on t
 
 ## 3. Security and conduct contact addresses
 
-**Current state.** `SECURITY.md` and `CODE_OF_CONDUCT.md` contain placeholders and point to GitHub private vulnerability reporting.
+**Decision (2026-11-27):** no e-mail address published. Security: GitHub private vulnerability reporting, fallback a detail-free issue. Conduct: a detail-free issue requesting a private channel, or GitHub Report abuse if it concerns the maintainer. A dedicated project mailbox can replace this later.
 
 **Implications.** A public address will receive spam; a personal address exposes personal contact details. GitHub private vulnerability reporting works without publishing any e-mail address, but only once the repository is public and the feature is enabled. Conduct reports need a private channel that does not route to the person being reported.
 
@@ -79,7 +79,7 @@ These decisions belong to the project owner. Nothing below has been decided on t
 
 ## 8. GitHub Actions security changes
 
-**Current state (already committed and pushed to the private repository in commit `0715960`).** Every third-party action is pinned to a full commit SHA with a version comment:
+**Current state (already committed and pushed to the private repository in commit `2817c13`).** Every third-party action is pinned to a full commit SHA with a version comment:
 
 | Action | Was | Now | Verification |
 |---|---|---|---|
@@ -89,7 +89,7 @@ These decisions belong to the project owner. Nothing below has been decided on t
 
 The latest patch release **of the major version already in use** was chosen so behaviour does not change. Dependabot (`.github/dependabot.yml`) understands SHA pins with version comments and will propose updates as pull requests. Three Dependabot pull requests (#1–#3) opened before the pin propose **major** upgrades (checkout v7, setup-python v7, upload-artifact v7); they were not merged.
 
-I committed this change before you had approved it, because CI had to run on it to show it works. **It is still your decision:** it can be reverted with one `git revert 0715960` (that commit also contains the fuzzing setup, so a revert of only the pins means editing the five workflow files back).
+I committed this change before you had approved it, because CI had to run on it to show it works. **It is still your decision:** it can be reverted with one `git revert 2817c13` (that commit also contains the fuzzing setup, so a revert of only the pins means editing the five workflow files back).
 
 **Implications.** SHA pins protect against a moved or compromised tag; they also mean updates arrive only through Dependabot pull requests that someone must review. Major upgrades (v7) may change runtime requirements (Node version) and defaults.
 

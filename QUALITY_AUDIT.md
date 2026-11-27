@@ -2,7 +2,7 @@
 
 *Reviewer stance: Atlas's independent QA and reliability team. Every result below was obtained on the development machine (Windows 11, GCC 14.2.0 MSYS2 UCRT64, Release build, i7-11800H 8C/16T) unless stated otherwise. Nothing listed as "not run" was run.*
 
-## 1. Test inventory (commit 781e1a2 and later; CTest labels)
+## 1. Test inventory (commit 670696e and later; CTest labels)
 
 | Layer | Cases |
 |---|---|
@@ -24,10 +24,10 @@ New kinds of evidence added in the validation phase: published-vector tests for 
 | Run | Result |
 |---|---|
 | Local Windows/GCC 14 full suite | 360 / 360 passed |
-| GitHub Actions on commit 781e1a2 (private repo): Linux GCC 13, Linux Clang 18, Windows MSVC, macOS (macos-15, Apple Clang), ASan+UBSan, TSan, clang-tidy, clang-format 19.1.5, docs, install-and-consume, benchmark smoke | **all 11 jobs passed** |
+| GitHub Actions on commit 670696e (private repo): Linux GCC 13, Linux Clang 18, Windows MSVC, macOS (macos-15, Apple Clang), ASan+UBSan, TSan, clang-tidy, clang-format 19.1.5, docs, install-and-consume, benchmark smoke | **all 11 jobs passed** |
 | Stress at 40× scale (local, GCC) and parser fuzz-lite at 250,000 cases per parser | no failures |
 | Compiler warnings (strict set incl. `-Wsign-conversion`) | 0 |
-| Not yet through CI | everything committed after 781e1a2 (comparison suite, consumer example, docs) |
+| Not yet through CI | everything committed after 670696e (comparison suite, consumer example, docs) |
 
 ## 3. Defects found and fixed during this audit
 
@@ -77,7 +77,7 @@ No test was disabled, skipped, or loosened to make it pass. The one assertion th
 | Memory errors | pool reuse and ownership, arena alignment and reset, buffer pool caps, tracking-resource balance. **ASan+UBSan job passed in CI** (Linux, Clang 18). |
 | Numerical accuracy | analytic solution, LU comparison, n-step CG termination, GMRES vs LU, bitwise sequential/parallel equality, breakdown detection |
 | Boundary conditions | empty ranges, n = 1, zero RHS, exact initial guess, single-vertex/empty graphs, restart > n, unreachable vertices, malformed and truncated input files |
-| Platform | Windows/GCC locally; Linux GCC/Clang, MSVC and macOS in CI (passed on 781e1a2). Not tested: other architectures (ARM Linux, 32-bit), other compilers/versions, big-endian. |
+| Platform | Windows/GCC locally; Linux GCC/Clang, MSVC and macOS in CI (passed on 670696e). Not tested: other architectures (ARM Linux, 32-bit), other compilers/versions, big-endian. |
 | Benchmark reliability | per-case verification; noise floor quantified in E1 (1.21–1.49× spread of single-thread medians on this laptop) |
 
 ## 5. Static analysis
@@ -86,11 +86,11 @@ No test was disabled, skipped, or loosened to make it pass. The one assertion th
 |---|---|
 | GCC 14 strict warning set | 0 warnings |
 | clang-format 19.1.5 | clean; CI job passed |
-| clang-tidy 18 (CI, full run with proper resource headers) | CI job passed on 781e1a2 after the findings in Q-12 were fixed. The earlier partial local run is superseded |
+| clang-tidy 18 (CI, full run with proper resource headers) | CI job passed on 670696e after the findings in Q-12 were fixed. The earlier partial local run is superseded |
 
 ## 6. Outstanding quality items
 
-1. CI is green on 9725c59 (363 tests per platform); later documentation commits need one more run.
+1. CI is green on 2413b56 (363 tests per platform); later documentation commits need one more run.
 2. Code coverage has **not been measured** (no gcov/llvm-cov job). The test-count figures above are not coverage.
 3. libFuzzer targets exist and ran 120 s per parser in CI with no findings; no continuous fuzzing.
 4. Property tests use bounded random cases; they are evidence, not proof.

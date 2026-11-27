@@ -11,7 +11,7 @@ extrapolated or copied from another source.
 |---|---|
 | CPU / memory / OS | 11th Gen Intel Core i7-11800H (8 cores / 16 threads, laptop), 15.7 GiB, Windows 11 |
 | Compiler / flags | GCC 14.2.0 (MSYS2 UCRT64), `-O3 -DNDEBUG`, `-march=native`, hardening on |
-| Atlas | 0.1.0, built from commit `9c2197f` (the run recorded `git_dirty = true` because documentation files were being edited; no library source differed) |
+| Atlas | 0.1.0, built from commit `31b2d8a` (the run recorded `git_dirty = true` because documentation files were being edited; no library source differed) |
 | OpenMP | libgomp bundled with GCC (spec 201511) |
 | oneTBB | 2023.2.0, built from the pinned source with this compiler |
 | Eigen | 3.4.1 (header-only; AVX512/AVX2 vectorization enabled; OpenMP threading on) |
@@ -94,7 +94,7 @@ python scripts/benchmark/run_comparison.py --build-dir build/compare --blas-lib 
 
 `ATLAS_COMPARE_FETCH_DEPS=ON` downloads pinned Eigen and oneTBB sources (network access at configure time); with it OFF, installed packages are used.
 
-## Release benchmark (Atlas only, commit 9725c59)
+## Release benchmark (Atlas only, commit 2413b56)
 
 `benchmarks/results/20261126T203922Z_release-v0.1.0-rc/`: 210 instances, 0 verification failures, 0 with CV > 0.25; Release build without `-march=native`; 3 warm-up + 15 repetitions. Headline figures are in `docs/release_notes/v0.1.0.md` and the full tables in that directory's `report.md`.
 

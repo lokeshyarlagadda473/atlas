@@ -15,7 +15,7 @@
 | 7 | Graph module works | ✅ | BFS/CC/PageRank validated against sequential and closed-form results |
 | 8 | Profiling works | ✅ | profiler tests; Chrome trace and JSON outputs |
 | 9 | Benchmarks produce reproducible results | ✅ | 22 verified workloads plus a verified comparison suite (OpenMP, oneTBB, Eigen, OpenBLAS); stored runs with raw samples and metadata; reports generated from files. Results are from one laptop |
-| 10 | Automated tests pass on supported configurations | ✅ (commit 9725c59) | 363/363 on Linux GCC 13, Linux Clang 18, Windows MSVC, macOS, local Windows/GCC 14; ASan+UBSan 361/361, TSan 221/221; clang-tidy, format, docs, install, benchmark and comparison smoke, fuzz: all green (CI runs 45891954447, 45891954548, 45891954442, 45891954422) |
+| 10 | Automated tests pass on supported configurations | ✅ (commit 2413b56) | 363/363 on Linux GCC 13, Linux Clang 18, Windows MSVC, macOS, local Windows/GCC 14; ASan+UBSan 361/361, TSan 221/221; clang-tidy, format, docs, install, benchmark and comparison smoke, fuzz: all green (CI runs 45891954447, 45891954548, 45891954442, 45891954422) |
 | 11 | API documentation generated | 🟡 | Headers documented, Doxyfile ready; **Doxygen not available locally**, so not generated |
 | 12 | User tutorials complete | ✅ | runtime, memory, numerical, graph, profiling, benchmarking |
 | 13 | Website builds locally | ✅ | `python website/build.py`; 0 broken internal links; checked in browser (light/dark, 375 px) |
@@ -25,7 +25,7 @@
 | 17 | Security and license documentation present | ✅ | SECURITY.md, SECURITY_REVIEW.md, LICENSE, dependency inventory (section K). License: Apache-2.0, confirmed by the owner 2026-11-26 |
 | 18 | Final engineering audit complete | ✅ | this document plus four audit reports |
 
-**16 verified, 2 partial (items 11 and 16): Doxygen output has not been generated here, and no independent person or machine has done the install. Item 10 is verified at 9725c59; documentation-only commits after it must pass CI again before tagging.**
+**16 verified, 2 partial (items 11 and 16): Doxygen output has not been generated here, and no independent person or machine has done the install. Item 10 is verified at 2413b56; documentation-only commits after it must pass CI again before tagging.**
 
 ---
 
@@ -59,7 +59,7 @@ Requirements: C++20 compiler, CMake ≥ 3.25 (presets), Ninja, Python ≥ 3.9, n
 
 ## F. Testing report
 
-- 360 CTest entries (unit 81, concurrency 189, numerical 48, integration 4, regression 28, examples 8, benchmark 2): 360 passed locally; the CI matrix passed at 781e1a2 (details in QUALITY_AUDIT.md).
+- 360 CTest entries (unit 81, concurrency 189, numerical 48, integration 4, regression 28, examples 8, benchmark 2): 360 passed locally; the CI matrix passed at 670696e (details in QUALITY_AUDIT.md).
 - Validation phase added independent numerical references, property-based tests, parser fuzz-lite, strict JSON validation, mutation sanity checks and an opt-in long stress suite; it found and fixed about 19 further defects (R-010 … R-028, each regression test shown to fail on the unfixed code).
 - **Not run:** code coverage, coverage-guided fuzzing, ARM/32-bit/other compilers, days-long soak tests.
 
@@ -108,7 +108,7 @@ The library has no runtime third-party dependencies. No credentials or secrets a
 
 What is established: correctness evidence is strong for a 0.1 library (360 tests, five CI platforms, sanitizers, independent numerical references, about 19 audit defects fixed with regression tests). What is not: no external person has installed it; coverage and coverage-guided fuzzing are absent; performance is behind the established libraries in several measured areas (see PERFORMANCE_REPORT.md) and release notes must say so.
 
-Done since the last audit: CI green on 9725c59, release benchmark on 9725c59 (210/210 verified), Actions pinned by SHA, bounded libFuzzer runs with no findings. Conditions before tagging: (1) CI green on the final documentation commit; (2) the owner decisions in `OWNER_DECISIONS.md`; (3) owner decisions: license confirmation, authors, contacts, repository URL and visibility, tag and release; (4) privacy scan; see `docs/contributing/source_release_checklist_v0.1.0.md`. Release checklist: `docs/contributing/release.md`.
+Done since the last audit: CI green on 2413b56, release benchmark on 2413b56 (210/210 verified), Actions pinned by SHA, bounded libFuzzer runs with no findings. Conditions before tagging: (1) CI green on the final documentation commit; (2) the owner decisions in `OWNER_DECISIONS.md`; (3) owner decisions: license confirmation, authors, contacts, repository URL and visibility, tag and release; (4) privacy scan; see `docs/contributing/source_release_checklist_v0.1.0.md`. Release checklist: `docs/contributing/release.md`.
 
 ## M. Remaining work (prioritized)
 
@@ -121,3 +121,5 @@ v0.2.0: hardening and validation (items 2–8). Later 0.x: adaptive grain, NUMA-
 ## O. Adoption readiness
 
 See EXTERNAL_DEVELOPER_READINESS.md. An experienced C++ developer can understand, build, test, install and use Atlas from the documentation alone (shown on Windows/GCC, and the install-and-consume CI job builds `examples/consumer` against a fresh install on Linux). **Verdict: ready for an invited group of external testers; not yet for broad promotion** — first have at least three independent installs succeed and address the measured runtime-overhead gap.
+
+> **Note on commit ids (2026-11-27).** Before the repository was made public, its history was rewritten to replace the author e-mail with a GitHub noreply address. Commit ids in the Markdown reports were updated to the new ids. Raw result files (`results.json`, `environment.json`) keep the ids recorded at run time; the mapping is in `docs/contributing/commit_id_mapping.md`.

@@ -1,8 +1,8 @@
 # Experiment report: E2 (prospective): loop schedules and pool schedulers
 
-- **Registration**: [H2](../research_questions/H2_prospective.md), committed in `87aba29` before any E2 measurement existed. The run was done once; nothing was discarded or repeated.
+- **Registration**: [H2](../research_questions/H2_prospective.md), committed in `cc39cd8` before any E2 measurement existed. The run was done once; nothing was discarded or repeated.
 - **Raw data**: `research/results/20261123T204852Z_scheduling-E2/` (20 `block<k>_p<p>/results.json` files, `order.json`, `config.cfg`, `command.txt`). **Analysis**: `analysis.md` there, produced by the pre-registered `experiment_scripts/analyze_E2.py` with no changes after the data existed.
-- **Machine**: Intel Core i7-11800H laptop (8 cores / 16 threads), Windows 11, GCC 14.2.0, Release without `-march=native`, Atlas 0.1.0 (commit `5a43491`). No CPU pinning or frequency control; the machine was otherwise idle.
+- **Machine**: Intel Core i7-11800H laptop (8 cores / 16 threads), Windows 11, GCC 14.2.0, Release without `-march=native`, Atlas 0.1.0 (commit `24bfa08`). No CPU pinning or frequency control; the machine was otherwise idle.
 - **Design**: 3 distributions × 4 schedules × 2 grains × 2 pool schedulers × p ∈ {1, 4, 8, 16}; 5 blocks of 6 repetitions after 2 warm-up runs (30 samples per configuration); thread-count order shuffled per block (order stored). 192 configurations, all verified.
 - **Status**: one machine, one run. Supports statements about this laptop only. Not an independent replication of E1 (the author had seen E1).
 

@@ -16,7 +16,7 @@ Report: `research/reports/E1_pilot_report.md`. Audit findings from this phase:
 
 ## E2 (prospective on this machine): what was done
 
-Hypotheses H2a–H2d, decision rules, run protocol, runner and analysis script were committed (`87aba29`) before any E2 data existed. Design improvements over E1: five randomized blocks (30 samples per cell), Holm correction, explicit equivalence margins, explicit noise flags. Full report: `research/reports/E2_report.md`; raw data and generated analysis in `research/results/20261123T204852Z_scheduling-E2/`.
+Hypotheses H2a–H2d, decision rules, run protocol, runner and analysis script were committed (`cc39cd8`) before any E2 data existed. Design improvements over E1: five randomized blocks (30 samples per cell), Holm correction, explicit equivalence margins, explicit noise flags. Full report: `research/reports/E2_report.md`; raw data and generated analysis in `research/results/20261123T204852Z_scheduling-E2/`.
 
 ### Results (mechanical outcomes under the registered rules)
 

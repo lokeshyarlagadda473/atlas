@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Atlas</title>
+<meta name="description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roadmap · Atlas">
+<meta property="og:description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/roadmap.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="26" height="26">Atlas <small>v0.1.0</small></a>
+  <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="platform.html">Platform</a><a href="docs/index.html">Docs</a><a href="research.html">Research</a><a href="benchmarks.html">Benchmarks</a><a href="community.html">Community</a><a href="roadmap.html" aria-current="page">Roadmap</a><a href="about.html">About</a></nav>
+</div></header>
+<main id="content"><div class="wrap">
+
+<h1>Roadmap</h1>
+<p class="lead">Completed work is separated from proposals. Only the first column exists today.</p>
+<div class="two">
+<div><h2>Completed (v0.1.0)</h2><ul class="plain"><li class="done">CPU work-stealing runtime, task groups, cancellation, task graphs</li><li class="done">Deterministic parallel reductions</li><li class="done">Memory pools, arenas, buffer pools, tracking</li><li class="done">Dense/sparse kernels, CG, GMRES, Jacobi</li><li class="done">CSR graphs, BFS, connected components, PageRank</li><li class="done">Profiling and trace export</li><li class="done">AtlasBench with 22 verified workloads</li><li class="done">Documentation site, website, research infrastructure, CI definitions</li></ul></div>
+<div><h2>Next (v0.2.0)</h2><ul class="plain"><li class="planned">Run CI on Linux, macOS and MSVC and fix findings</li><li class="planned">Clean ThreadSanitizer and ASan/UBSan runs</li><li class="planned">Reduce fork/join latency at high thread counts</li><li class="planned">Independent installation trials by external developers</li><li class="planned">vcpkg and Conan recipes</li><li class="planned">Comparisons with OpenMP, oneTBB, Eigen and OpenBLAS</li></ul></div>
+</div>
+<div class="two">
+<div><h2>Planned (later 0.x)</h2><ul class="plain"><li class="planned">Adaptive grain selection</li><li class="planned">NUMA-aware allocation</li><li class="planned">ILU(0), BiCGStab, float/complex</li><li class="planned">Direction-optimizing BFS, SSSP</li><li class="planned">Hardware performance counters</li></ul></div>
+<div><h2>Future research directions</h2><ul class="plain"><li class="planned">CUDA and HIP backends</li><li class="planned">Distributed task graphs</li><li class="planned">Adaptive scheduling research program</li></ul></div>
+</div>
+<p>Full detail: <a href="https://github.com/lokeshyarlagadda473/atlas/blob/main/ROADMAP.md">ROADMAP.md</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>Atlas 0.1.0 · Apache-2.0 · no tracking, no cookies</span>
+  <span>Every performance number on this site is read from stored benchmark result files.</span>
+</div></footer>
+</body>
+</html>

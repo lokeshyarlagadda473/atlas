@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform · Atlas</title>
+<meta name="description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Platform · Atlas">
+<meta property="og:description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/platform.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="26" height="26">Atlas <small>v0.1.0</small></a>
+  <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="platform.html" aria-current="page">Platform</a><a href="docs/index.html">Docs</a><a href="research.html">Research</a><a href="benchmarks.html">Benchmarks</a><a href="community.html">Community</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+</div></header>
+<main id="content"><div class="wrap">
+
+<h1>Platform</h1>
+<p class="lead">Seven component libraries with an acyclic dependency graph, plus the AtlasBench framework. Link only what you use: <code>Atlas::runtime</code>, <code>Atlas::compute</code>, or everything through <code>Atlas::atlas</code>.</p>
+<div class="grid"><div class="card"><span class="tag">Atlas::core</span><h3>Atlas Core</h3><p>Error and Result types, configuration files, logging, platform and CPU-feature detection, a portable RNG, a JSON writer, version and build provenance.</p></div><div class="card"><span class="tag">Atlas::runtime</span><h3>Atlas Runtime</h3><p>ThreadPool with work-stealing or central-queue scheduling; submit/post; TaskGroup with exception propagation and cooperative cancellation; parallel_for, parallel_reduce and parallel_transform with static, dynamic, guided and recursive schedules; TaskGraph with cycle detection and per-node timing; runtime statistics.</p></div><div class="card"><span class="tag">Atlas::memory</span><h3>Atlas Memory</h3><p>Aligned allocation and an aligned STL allocator, FixedBlockPool, Arena, BufferPool, an allocation-tracking std::pmr resource, cache-line padding.</p></div><div class="card"><span class="tag">Atlas::compute</span><h3>Atlas Compute</h3><p>Vector operations, a row-major Matrix with gemv and cache-blocked gemm, LU solve, COO/CSR/CSC sparse matrices, SpMV, Matrix Market I/O, Conjugate Gradient, restarted GMRES, Jacobi preconditioner, matrix generators. Double precision only.</p></div><div class="card"><span class="tag">Atlas::graph</span><h3>Atlas Graph</h3><p>Edge lists, adjacency lists, CSR graphs, sequential and parallel BFS, union-find and label-propagation connected components, PageRank, path/grid/Erdős–Rényi/R-MAT generators, edge-list I/O.</p></div><div class="card"><span class="tag">Atlas::profiling</span><h3>Atlas Profiling</h3><p>Opt-in region profiler with Chrome/Perfetto trace export, process memory usage, JSON reports of runtime and allocation statistics.</p></div><div class="card"><span class="tag">Atlas::backend</span><h3>Atlas Backend</h3><p>A backend interface with a CPU implementation. CUDA and HIP are enumerated but not implemented: requesting them returns an &#x27;unsupported&#x27; error.</p></div><div class="card"><span class="tag">Atlas::benchmarks</span><h3>AtlasBench</h3><p>Benchmark registry and runner with warm-up, repetitions, percentiles, hardware/compiler metadata, CSV/JSON export, report generation and regression comparison.</p></div></div>
+<h2>One execution model</h2>
+<pre><code>atlas::runtime::ThreadPool pool;
+atlas::runtime::ExecutionPolicy par(pool, {.schedule = atlas::runtime::Schedule::dynamic});
+
+auto a = atlas::compute::poisson_2d(512, 512);
+atlas::compute::Vector b(a.rows(), 1.0), x(a.rows(), 0.0);
+auto report = atlas::compute::conjugate_gradient(par, atlas::compute::CsrOperator(a), b, x);
+
+auto g = atlas::graph::CsrGraph::from_edge_list(atlas::graph::make_rmat(18, 16, 1), {.symmetrize = true});
+auto ranks = atlas::graph::pagerank(par, g);</code></pre>
+<p>Algorithms take an <code>ExecutionPolicy</code>; <code>atlas::runtime::seq</code> runs the same call sequentially. Read the <a href="docs/architecture/overview.html">architecture overview</a>.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>Atlas 0.1.0 · Apache-2.0 · no tracking, no cookies</span>
+  <span>Every performance number on this site is read from stored benchmark result files.</span>
+</div></footer>
+</body>
+</html>

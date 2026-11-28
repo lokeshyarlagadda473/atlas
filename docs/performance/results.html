@@ -1,0 +1,5946 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Atlas Open High-Performance Computing Infrastructure — user, developer and architecture documentation.">
+      
+      
+      
+      
+        <link rel="prev" href="benchmarking.html">
+      
+      
+        <link rel="next" href="comparisons.html">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.49">
+    
+    
+      
+        <title>Measured results - Atlas Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.6f8fc17f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#measured-results" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Atlas Documentation" class="md-header__button md-logo" aria-label="Atlas Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Atlas Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Measured results
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Atlas Documentation" class="md-nav__button md-logo" aria-label="Atlas Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Atlas Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project_overview.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Project overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Getting started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Getting started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/first_time_developer.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First-time developer guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/first_program.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your first program
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known_limitations.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known limitations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Policies
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Policies
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../policies/api_stability.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API stability
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../policies/support.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Support
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/runtime.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/memory.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Memory
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/numerical.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Numerical computing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/graph.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Graph computing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/profiling.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/benchmarking.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Benchmarking
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/runtime.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/scheduler.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scheduler
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/task_graphs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Task dependency model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/memory.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Memory
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/numerical.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Numerical subsystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/graph.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Graph subsystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/backend.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backend
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/profiling.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/decisions/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Decision records
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Performance
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Performance
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="benchmarking.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Benchmark methodology
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Measured results
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="results.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Measured results
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#full-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      Full suite
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Full suite">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atlasbench-report-default-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      AtlasBench report: default-suite
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AtlasBench report: default-suite">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Environment
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Results
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#baselinebfs_sequential" class="md-nav__link">
+    <span class="md-ellipsis">
+      baseline.bfs_sequential
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baselinebuffer_new" class="md-nav__link">
+    <span class="md-ellipsis">
+      baseline.buffer_new
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baselinegemm_reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      baseline.gemm_reference
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baselinereduce_sequential" class="md-nav__link">
+    <span class="md-ellipsis">
+      baseline.reduce_sequential
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphbfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      graph.bfs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphbfs_adjacency_list" class="md-nav__link">
+    <span class="md-ellipsis">
+      graph.bfs_adjacency_list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphconnected_components" class="md-nav__link">
+    <span class="md-ellipsis">
+      graph.connected_components
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphpagerank" class="md-nav__link">
+    <span class="md-ellipsis">
+      graph.pagerank
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memoryalloc_arena" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.alloc_arena
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memoryalloc_new_delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.alloc_new_delete
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memoryalloc_pool_locked" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.alloc_pool_locked
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memoryalloc_pool_unlocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.alloc_pool_unlocked
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memorybuffer_pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.buffer_pool
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memorystream_triad" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.stream_triad
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericalcg" class="md-nav__link">
+    <span class="md-ellipsis">
+      numerical.cg
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericalgemm" class="md-nav__link">
+    <span class="md-ellipsis">
+      numerical.gemm
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericalspmv" class="md-nav__link">
+    <span class="md-ellipsis">
+      numerical.spmv
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#researchirregular_loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      research.irregular_loop
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtimefork_join" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.fork_join
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtimereduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.reduce
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtimetask_graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.task_graph
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtimetask_overhead" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.task_overhead
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Interpretation limits
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forkjoin-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fork/join latency
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fork/join latency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atlasbench-report-fork-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      AtlasBench report: fork-join
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AtlasBench report: fork-join">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Environment
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Results
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#runtimefork_join_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.fork_join
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation-limits_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Interpretation limits
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-scheduling-study-e1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Research: scheduling study E1
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="comparisons.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Library comparisons
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Community
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Community
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/early_evaluators.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Early evaluator program
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/installation_validation.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/developer_feedback.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Feedback report
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/first_contributions.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First contributions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Contributing
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Contributing
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Developer guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/repository.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Repository structure
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/building.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Building
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/coding_standards.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coding standards
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/api_conventions.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API conventions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/testing.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/debugging.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Debugging
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/release.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release procedure
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/source_release_checklist_v0.1.0.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    v0.1.0 source release checklist
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/commit_id_mapping.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Commit id mapping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release_notes/v0.1.0.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release notes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#full-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      Full suite
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Full suite">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atlasbench-report-default-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      AtlasBench report: default-suite
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AtlasBench report: default-suite">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Environment
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Results
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#baselinebfs_sequential" class="md-nav__link">
+    <span class="md-ellipsis">
+      baseline.bfs_sequential
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baselinebuffer_new" class="md-nav__link">
+    <span class="md-ellipsis">
+      baseline.buffer_new
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baselinegemm_reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      baseline.gemm_reference
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baselinereduce_sequential" class="md-nav__link">
+    <span class="md-ellipsis">
+      baseline.reduce_sequential
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphbfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      graph.bfs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphbfs_adjacency_list" class="md-nav__link">
+    <span class="md-ellipsis">
+      graph.bfs_adjacency_list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphconnected_components" class="md-nav__link">
+    <span class="md-ellipsis">
+      graph.connected_components
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graphpagerank" class="md-nav__link">
+    <span class="md-ellipsis">
+      graph.pagerank
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memoryalloc_arena" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.alloc_arena
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memoryalloc_new_delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.alloc_new_delete
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memoryalloc_pool_locked" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.alloc_pool_locked
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memoryalloc_pool_unlocked" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.alloc_pool_unlocked
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memorybuffer_pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.buffer_pool
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memorystream_triad" class="md-nav__link">
+    <span class="md-ellipsis">
+      memory.stream_triad
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericalcg" class="md-nav__link">
+    <span class="md-ellipsis">
+      numerical.cg
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericalgemm" class="md-nav__link">
+    <span class="md-ellipsis">
+      numerical.gemm
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numericalspmv" class="md-nav__link">
+    <span class="md-ellipsis">
+      numerical.spmv
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#researchirregular_loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      research.irregular_loop
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtimefork_join" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.fork_join
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtimereduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.reduce
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtimetask_graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.task_graph
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtimetask_overhead" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.task_overhead
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Interpretation limits
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forkjoin-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fork/join latency
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fork/join latency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atlasbench-report-fork-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      AtlasBench report: fork-join
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AtlasBench report: fork-join">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Environment
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#results_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Results
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#runtimefork_join_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      runtime.fork_join
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation-limits_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Interpretation limits
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#research-scheduling-study-e1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Research: scheduling study E1
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="measured-results">Measured results<a class="headerlink" href="#measured-results" title="Permanent link">&para;</a></h1>
+<p><em>This page is generated by <code>scripts/documentation/generate_results_page.py</code> from stored result files. Do not edit it by hand.</em></p>
+<div class="admonition warning">
+<p class="admonition-title">Scope of these numbers</p>
+<p>All measurements come from one laptop CPU with turbo boost enabled and uncontrolled background load. They describe Atlas on that machine only. Baselines are Atlas's own sequential references; no external library (Eigen, oneTBB, OpenMP, Kokkos, vendor BLAS) has been compared.</p>
+</div>
+<h2 id="full-suite">Full suite<a class="headerlink" href="#full-suite" title="Permanent link">&para;</a></h2>
+<p>Source: <code>benchmarks/results/20261123T013646Z_default-suite/results.json</code></p>
+<h3 id="atlasbench-report-default-suite">AtlasBench report: default-suite<a class="headerlink" href="#atlasbench-report-default-suite" title="Permanent link">&para;</a></h3>
+<p>Generated from <code>results.json</code>. All values are measured; see the raw samples in that file.</p>
+<h4 id="environment">Environment<a class="headerlink" href="#environment" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timestamp (UTC)</td>
+<td>2026-11-23T01:41:25Z</td>
+</tr>
+<tr>
+<td>Atlas</td>
+<td>0.1.0 (commit unknown, Release)</td>
+</tr>
+<tr>
+<td>Compiler</td>
+<td>gcc 14.2.0</td>
+</tr>
+<tr>
+<td>Sanitizer</td>
+<td>none</td>
+</tr>
+<tr>
+<td>OS / arch</td>
+<td>windows / x86_64</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz</td>
+</tr>
+<tr>
+<td>Logical cores</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>15.7 GiB</td>
+</tr>
+<tr>
+<td>CPU features</td>
+<td>sse2, sse3, sse4.1, sse4.2, popcnt, avx, fma, avx2, bmi1, bmi2, avx512f</td>
+</tr>
+<tr>
+<td>Warm-up / repetitions</td>
+<td>2 / 10</td>
+</tr>
+</tbody>
+</table>
+<h4 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h4>
+<p>Median of the measured repetitions; CV = stddev / mean (values above ~0.05 indicate a noisy measurement). Speedup is relative to the smallest measured thread count of the same configuration.</p>
+<h5 id="baselinebfs_sequential"><code>baseline.bfs_sequential</code><a class="headerlink" href="#baselinebfs_sequential" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>24.359 ms</td>
+<td>21.226 ms–26.942 ms</td>
+<td>0.104</td>
+<td>312.57 Medge/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="baselinebuffer_new"><code>baseline.buffer_new</code><a class="headerlink" href="#baselinebuffer_new" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>100000</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>18.643 ms</td>
+<td>17.227 ms–23.335 ms</td>
+<td>0.247</td>
+<td>5.36 Macquire/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="baselinegemm_reference"><code>baseline.gemm_reference</code><a class="headerlink" href="#baselinegemm_reference" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>384</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>77.793 ms</td>
+<td>75.648 ms–87.140 ms</td>
+<td>0.067</td>
+<td>1.46 Gflop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="baselinereduce_sequential"><code>baseline.reduce_sequential</code><a class="headerlink" href="#baselinereduce_sequential" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>5.928 ms</td>
+<td>5.811 ms–5.983 ms</td>
+<td>0.016</td>
+<td>707.51 Melement/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="graphbfs"><code>graph.bfs</code><a class="headerlink" href="#graphbfs" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>25.916 ms</td>
+<td>23.926 ms–28.703 ms</td>
+<td>0.081</td>
+<td>293.79 Medge/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>20.206 ms</td>
+<td>17.978 ms–21.342 ms</td>
+<td>0.072</td>
+<td>376.81 Medge/s</td>
+<td>1.28×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>11.891 ms</td>
+<td>10.149 ms–12.795 ms</td>
+<td>0.090</td>
+<td>640.32 Medge/s</td>
+<td>2.18×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>6.926 ms</td>
+<td>6.613 ms–7.924 ms</td>
+<td>0.085</td>
+<td>1.10 Gedge/s</td>
+<td>3.74×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>6.966 ms</td>
+<td>6.468 ms–7.400 ms</td>
+<td>0.050</td>
+<td>1.09 Gedge/s</td>
+<td>3.72×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>22.859 ms</td>
+<td>19.618 ms–27.002 ms</td>
+<td>0.150</td>
+<td>333.09 Medge/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>22.038 ms</td>
+<td>19.581 ms–26.186 ms</td>
+<td>0.145</td>
+<td>345.49 Medge/s</td>
+<td>1.04×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>12.480 ms</td>
+<td>12.016 ms–13.382 ms</td>
+<td>0.061</td>
+<td>610.10 Medge/s</td>
+<td>1.83×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>9.023 ms</td>
+<td>8.507 ms–9.944 ms</td>
+<td>0.074</td>
+<td>843.85 Medge/s</td>
+<td>2.53×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>6.908 ms</td>
+<td>6.678 ms–7.227 ms</td>
+<td>0.062</td>
+<td>1.10 Gedge/s</td>
+<td>3.31×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="graphbfs_adjacency_list"><code>graph.bfs_adjacency_list</code><a class="headerlink" href="#graphbfs_adjacency_list" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>31.685 ms</td>
+<td>27.333 ms–32.978 ms</td>
+<td>0.109</td>
+<td>240.30 Medge/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="graphconnected_components"><code>graph.connected_components</code><a class="headerlink" href="#graphconnected_components" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>47.461 ms</td>
+<td>44.659 ms–50.225 ms</td>
+<td>0.054</td>
+<td>160.43 Medge/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>40.639 ms</td>
+<td>36.096 ms–43.720 ms</td>
+<td>0.107</td>
+<td>187.35 Medge/s</td>
+<td>1.17×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>28.945 ms</td>
+<td>23.295 ms–37.553 ms</td>
+<td>0.190</td>
+<td>263.05 Medge/s</td>
+<td>1.64×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>21.183 ms</td>
+<td>18.012 ms–25.032 ms</td>
+<td>0.185</td>
+<td>359.43 Medge/s</td>
+<td>2.24×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>16.216 ms</td>
+<td>14.842 ms–16.738 ms</td>
+<td>0.066</td>
+<td>469.53 Medge/s</td>
+<td>2.93×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="graphpagerank"><code>graph.pagerank</code><a class="headerlink" href="#graphpagerank" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>331.464 ms</td>
+<td>305.807 ms–351.505 ms</td>
+<td>0.080</td>
+<td>253.03 Medge/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>243.495 ms</td>
+<td>231.237 ms–279.405 ms</td>
+<td>0.130</td>
+<td>344.44 Medge/s</td>
+<td>1.36×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>180.122 ms</td>
+<td>171.783 ms–191.293 ms</td>
+<td>0.046</td>
+<td>465.63 Medge/s</td>
+<td>1.84×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>138.742 ms</td>
+<td>130.152 ms–145.499 ms</td>
+<td>0.046</td>
+<td>604.51 Medge/s</td>
+<td>2.39×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>18</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>136.363 ms</td>
+<td>132.016 ms–146.592 ms</td>
+<td>0.051</td>
+<td>615.06 Medge/s</td>
+<td>2.43×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="memoryalloc_arena"><code>memory.alloc_arena</code><a class="headerlink" href="#memoryalloc_arena" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>1000000</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>40.369 ms</td>
+<td>39.298 ms–44.003 ms</td>
+<td>0.058</td>
+<td>37.16 Mallocation/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="memoryalloc_new_delete"><code>memory.alloc_new_delete</code><a class="headerlink" href="#memoryalloc_new_delete" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>1000000</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>219.035 ms</td>
+<td>197.704 ms–230.093 ms</td>
+<td>0.091</td>
+<td>6.85 Mallocation/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="memoryalloc_pool_locked"><code>memory.alloc_pool_locked</code><a class="headerlink" href="#memoryalloc_pool_locked" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>1000000</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>115.811 ms</td>
+<td>105.112 ms–135.070 ms</td>
+<td>0.103</td>
+<td>12.95 Mallocation/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="memoryalloc_pool_unlocked"><code>memory.alloc_pool_unlocked</code><a class="headerlink" href="#memoryalloc_pool_unlocked" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>1000000</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>65.887 ms</td>
+<td>61.957 ms–67.467 ms</td>
+<td>0.048</td>
+<td>22.77 Mallocation/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="memorybuffer_pool"><code>memory.buffer_pool</code><a class="headerlink" href="#memorybuffer_pool" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>100000</td>
+<td>seq</td>
+<td>sequential</td>
+<td>–</td>
+<td>4.661 ms</td>
+<td>4.292 ms–5.263 ms</td>
+<td>0.158</td>
+<td>21.46 Macquire/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="memorystream_triad"><code>memory.stream_triad</code><a class="headerlink" href="#memorystream_triad" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>8388608</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>12.418 ms</td>
+<td>11.958 ms–12.901 ms</td>
+<td>0.039</td>
+<td>16.21 Gbyte/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>8388608</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>11.469 ms</td>
+<td>9.951 ms–12.653 ms</td>
+<td>0.099</td>
+<td>17.55 Gbyte/s</td>
+<td>1.08×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>8388608</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>10.595 ms</td>
+<td>9.399 ms–12.094 ms</td>
+<td>0.100</td>
+<td>19.00 Gbyte/s</td>
+<td>1.17×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>8388608</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>10.271 ms</td>
+<td>9.301 ms–11.722 ms</td>
+<td>0.092</td>
+<td>19.60 Gbyte/s</td>
+<td>1.21×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>8388608</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>9.515 ms</td>
+<td>9.252 ms–10.268 ms</td>
+<td>0.048</td>
+<td>21.16 Gbyte/s</td>
+<td>1.31×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="numericalcg"><code>numerical.cg</code><a class="headerlink" href="#numericalcg" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>963.945 ms</td>
+<td>939.509 ms–1.020 s</td>
+<td>0.033</td>
+<td>1.09 Gflop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>748.660 ms</td>
+<td>719.595 ms–765.525 ms</td>
+<td>0.027</td>
+<td>1.40 Gflop/s</td>
+<td>1.29×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>496.105 ms</td>
+<td>489.779 ms–513.091 ms</td>
+<td>0.027</td>
+<td>2.11 Gflop/s</td>
+<td>1.94×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>442.074 ms</td>
+<td>417.822 ms–523.487 ms</td>
+<td>0.101</td>
+<td>2.37 Gflop/s</td>
+<td>2.18×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>512.465 ms</td>
+<td>491.437 ms–579.571 ms</td>
+<td>0.116</td>
+<td>2.05 Gflop/s</td>
+<td>1.88×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="numericalgemm"><code>numerical.gemm</code><a class="headerlink" href="#numericalgemm" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>384</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>36.915 ms</td>
+<td>31.596 ms–49.590 ms</td>
+<td>0.204</td>
+<td>3.07 Gflop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>384</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>21.336 ms</td>
+<td>18.631 ms–25.137 ms</td>
+<td>0.155</td>
+<td>5.31 Gflop/s</td>
+<td>1.73×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>384</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>15.348 ms</td>
+<td>12.684 ms–16.988 ms</td>
+<td>0.127</td>
+<td>7.38 Gflop/s</td>
+<td>2.41×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>384</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>9.271 ms</td>
+<td>8.525 ms–10.068 ms</td>
+<td>0.101</td>
+<td>12.21 Gflop/s</td>
+<td>3.98×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>384</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>5.376 ms</td>
+<td>5.133 ms–5.596 ms</td>
+<td>0.037</td>
+<td>21.06 Gflop/s</td>
+<td>6.87×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="numericalspmv"><code>numerical.spmv</code><a class="headerlink" href="#numericalspmv" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>8.213 ms</td>
+<td>7.536 ms–9.318 ms</td>
+<td>0.095</td>
+<td>1.28 Gflop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>8.285 ms</td>
+<td>4.729 ms–8.673 ms</td>
+<td>0.225</td>
+<td>1.26 Gflop/s</td>
+<td>0.99×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>4.366 ms</td>
+<td>4.264 ms–4.680 ms</td>
+<td>0.041</td>
+<td>2.40 Gflop/s</td>
+<td>1.88×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>4.225 ms</td>
+<td>3.627 ms–4.543 ms</td>
+<td>0.109</td>
+<td>2.48 Gflop/s</td>
+<td>1.94×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>1048576</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>4.287 ms</td>
+<td>4.123 ms–5.848 ms</td>
+<td>0.168</td>
+<td>2.44 Gflop/s</td>
+<td>1.92×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="researchirregular_loop"><code>research.irregular_loop</code><a class="headerlink" href="#researchirregular_loop" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=dynamic</td>
+<td>125.468 ms</td>
+<td>114.692 ms–134.359 ms</td>
+<td>0.092</td>
+<td>412.67 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=dynamic</td>
+<td>72.670 ms</td>
+<td>65.946 ms–79.284 ms</td>
+<td>0.067</td>
+<td>712.49 Mop/s</td>
+<td>1.73×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=dynamic</td>
+<td>38.886 ms</td>
+<td>37.805 ms–41.677 ms</td>
+<td>0.049</td>
+<td>1.33 Gop/s</td>
+<td>3.23×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=dynamic</td>
+<td>26.757 ms</td>
+<td>22.808 ms–37.793 ms</td>
+<td>0.225</td>
+<td>1.94 Gop/s</td>
+<td>4.69×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=dynamic</td>
+<td>13.150 ms</td>
+<td>12.697 ms–13.980 ms</td>
+<td>0.046</td>
+<td>3.94 Gop/s</td>
+<td>9.54×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=guided</td>
+<td>120.195 ms</td>
+<td>116.535 ms–126.930 ms</td>
+<td>0.044</td>
+<td>430.77 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=guided</td>
+<td>89.174 ms</td>
+<td>84.229 ms–101.623 ms</td>
+<td>0.080</td>
+<td>580.63 Mop/s</td>
+<td>1.35×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=guided</td>
+<td>42.071 ms</td>
+<td>39.348 ms–45.237 ms</td>
+<td>0.057</td>
+<td>1.23 Gop/s</td>
+<td>2.86×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=guided</td>
+<td>23.516 ms</td>
+<td>22.757 ms–24.897 ms</td>
+<td>0.043</td>
+<td>2.20 Gop/s</td>
+<td>5.11×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=guided</td>
+<td>13.538 ms</td>
+<td>12.801 ms–14.483 ms</td>
+<td>0.056</td>
+<td>3.82 Gop/s</td>
+<td>8.88×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=recursive</td>
+<td>132.011 ms</td>
+<td>123.340 ms–146.872 ms</td>
+<td>0.071</td>
+<td>392.22 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=recursive</td>
+<td>91.889 ms</td>
+<td>71.554 ms–103.958 ms</td>
+<td>0.165</td>
+<td>563.47 Mop/s</td>
+<td>1.44×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=recursive</td>
+<td>43.504 ms</td>
+<td>40.872 ms–46.781 ms</td>
+<td>0.059</td>
+<td>1.19 Gop/s</td>
+<td>3.03×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=recursive</td>
+<td>23.714 ms</td>
+<td>22.986 ms–24.582 ms</td>
+<td>0.050</td>
+<td>2.18 Gop/s</td>
+<td>5.57×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=recursive</td>
+<td>13.051 ms</td>
+<td>12.342 ms–14.689 ms</td>
+<td>0.098</td>
+<td>3.97 Gop/s</td>
+<td>10.11×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=static</td>
+<td>119.788 ms</td>
+<td>114.946 ms–124.572 ms</td>
+<td>0.036</td>
+<td>432.24 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=static</td>
+<td>75.466 ms</td>
+<td>69.794 ms–78.846 ms</td>
+<td>0.069</td>
+<td>686.09 Mop/s</td>
+<td>1.59×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=static</td>
+<td>39.710 ms</td>
+<td>37.350 ms–43.743 ms</td>
+<td>0.066</td>
+<td>1.30 Gop/s</td>
+<td>3.02×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=static</td>
+<td>26.439 ms</td>
+<td>22.553 ms–30.498 ms</td>
+<td>0.151</td>
+<td>1.96 Gop/s</td>
+<td>4.53×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=64, schedule=static</td>
+<td>15.649 ms</td>
+<td>14.156 ms–17.519 ms</td>
+<td>0.102</td>
+<td>3.31 Gop/s</td>
+<td>7.65×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=dynamic</td>
+<td>124.532 ms</td>
+<td>116.998 ms–131.536 ms</td>
+<td>0.060</td>
+<td>415.77 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=dynamic</td>
+<td>75.111 ms</td>
+<td>71.266 ms–79.472 ms</td>
+<td>0.061</td>
+<td>689.34 Mop/s</td>
+<td>1.66×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=dynamic</td>
+<td>39.475 ms</td>
+<td>38.371 ms–41.925 ms</td>
+<td>0.044</td>
+<td>1.31 Gop/s</td>
+<td>3.15×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=dynamic</td>
+<td>28.007 ms</td>
+<td>26.733 ms–39.339 ms</td>
+<td>0.186</td>
+<td>1.85 Gop/s</td>
+<td>4.45×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=dynamic</td>
+<td>14.937 ms</td>
+<td>14.398 ms–15.642 ms</td>
+<td>0.059</td>
+<td>3.47 Gop/s</td>
+<td>8.34×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=guided</td>
+<td>113.818 ms</td>
+<td>111.157 ms–121.036 ms</td>
+<td>0.042</td>
+<td>454.91 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=guided</td>
+<td>83.108 ms</td>
+<td>75.431 ms–88.076 ms</td>
+<td>0.072</td>
+<td>623.01 Mop/s</td>
+<td>1.37×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=guided</td>
+<td>40.860 ms</td>
+<td>38.130 ms–43.495 ms</td>
+<td>0.054</td>
+<td>1.27 Gop/s</td>
+<td>2.79×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=guided</td>
+<td>24.643 ms</td>
+<td>22.975 ms–25.967 ms</td>
+<td>0.069</td>
+<td>2.10 Gop/s</td>
+<td>4.62×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=guided</td>
+<td>14.304 ms</td>
+<td>13.652 ms–15.314 ms</td>
+<td>0.056</td>
+<td>3.62 Gop/s</td>
+<td>7.96×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=recursive</td>
+<td>125.859 ms</td>
+<td>110.539 ms–132.907 ms</td>
+<td>0.077</td>
+<td>411.39 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=recursive</td>
+<td>74.153 ms</td>
+<td>70.731 ms–77.551 ms</td>
+<td>0.040</td>
+<td>698.25 Mop/s</td>
+<td>1.70×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=recursive</td>
+<td>44.011 ms</td>
+<td>41.485 ms–47.042 ms</td>
+<td>0.051</td>
+<td>1.18 Gop/s</td>
+<td>2.86×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=recursive</td>
+<td>25.486 ms</td>
+<td>23.352 ms–28.445 ms</td>
+<td>0.074</td>
+<td>2.03 Gop/s</td>
+<td>4.94×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=recursive</td>
+<td>14.098 ms</td>
+<td>12.906 ms–16.238 ms</td>
+<td>0.116</td>
+<td>3.67 Gop/s</td>
+<td>8.93×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=static</td>
+<td>121.485 ms</td>
+<td>117.884 ms–132.014 ms</td>
+<td>0.052</td>
+<td>426.20 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=static</td>
+<td>78.518 ms</td>
+<td>67.799 ms–83.663 ms</td>
+<td>0.094</td>
+<td>659.43 Mop/s</td>
+<td>1.55×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=static</td>
+<td>42.166 ms</td>
+<td>39.873 ms–46.933 ms</td>
+<td>0.067</td>
+<td>1.23 Gop/s</td>
+<td>2.88×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=static</td>
+<td>26.764 ms</td>
+<td>25.616 ms–28.645 ms</td>
+<td>0.051</td>
+<td>1.93 Gop/s</td>
+<td>4.54×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=heavy_tail, grain=auto, schedule=static</td>
+<td>14.773 ms</td>
+<td>14.197 ms–17.703 ms</td>
+<td>0.097</td>
+<td>3.50 Gop/s</td>
+<td>8.22×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=dynamic</td>
+<td>121.034 ms</td>
+<td>113.459 ms–143.541 ms</td>
+<td>0.111</td>
+<td>423.85 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=dynamic</td>
+<td>70.783 ms</td>
+<td>67.927 ms–79.176 ms</td>
+<td>0.068</td>
+<td>724.75 Mop/s</td>
+<td>1.71×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=dynamic</td>
+<td>37.655 ms</td>
+<td>36.684 ms–39.848 ms</td>
+<td>0.046</td>
+<td>1.36 Gop/s</td>
+<td>3.21×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=dynamic</td>
+<td>21.652 ms</td>
+<td>19.541 ms–22.001 ms</td>
+<td>0.059</td>
+<td>2.37 Gop/s</td>
+<td>5.59×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=dynamic</td>
+<td>14.085 ms</td>
+<td>13.192 ms–15.098 ms</td>
+<td>0.058</td>
+<td>3.64 Gop/s</td>
+<td>8.59×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=guided</td>
+<td>118.596 ms</td>
+<td>115.714 ms–122.178 ms</td>
+<td>0.047</td>
+<td>432.56 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=guided</td>
+<td>72.213 ms</td>
+<td>69.124 ms–75.088 ms</td>
+<td>0.037</td>
+<td>710.39 Mop/s</td>
+<td>1.64×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=guided</td>
+<td>41.940 ms</td>
+<td>37.944 ms–43.654 ms</td>
+<td>0.057</td>
+<td>1.22 Gop/s</td>
+<td>2.83×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=guided</td>
+<td>22.749 ms</td>
+<td>20.775 ms–23.714 ms</td>
+<td>0.055</td>
+<td>2.26 Gop/s</td>
+<td>5.21×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=guided</td>
+<td>14.434 ms</td>
+<td>12.982 ms–15.453 ms</td>
+<td>0.077</td>
+<td>3.55 Gop/s</td>
+<td>8.22×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=recursive</td>
+<td>138.754 ms</td>
+<td>119.294 ms–149.092 ms</td>
+<td>0.106</td>
+<td>369.72 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=recursive</td>
+<td>70.319 ms</td>
+<td>67.477 ms–79.495 ms</td>
+<td>0.077</td>
+<td>729.53 Mop/s</td>
+<td>1.97×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=recursive</td>
+<td>39.937 ms</td>
+<td>36.039 ms–40.804 ms</td>
+<td>0.056</td>
+<td>1.28 Gop/s</td>
+<td>3.47×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=recursive</td>
+<td>24.403 ms</td>
+<td>22.382 ms–24.926 ms</td>
+<td>0.046</td>
+<td>2.10 Gop/s</td>
+<td>5.69×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=recursive</td>
+<td>13.219 ms</td>
+<td>12.798 ms–14.274 ms</td>
+<td>0.063</td>
+<td>3.88 Gop/s</td>
+<td>10.50×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=static</td>
+<td>120.399 ms</td>
+<td>114.781 ms–128.982 ms</td>
+<td>0.069</td>
+<td>426.08 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=static</td>
+<td>78.338 ms</td>
+<td>72.958 ms–84.749 ms</td>
+<td>0.062</td>
+<td>654.85 Mop/s</td>
+<td>1.54×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=static</td>
+<td>43.411 ms</td>
+<td>39.274 ms–47.437 ms</td>
+<td>0.086</td>
+<td>1.18 Gop/s</td>
+<td>2.77×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=static</td>
+<td>26.179 ms</td>
+<td>24.935 ms–27.307 ms</td>
+<td>0.036</td>
+<td>1.96 Gop/s</td>
+<td>4.60×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=64, schedule=static</td>
+<td>20.218 ms</td>
+<td>17.677 ms–22.871 ms</td>
+<td>0.110</td>
+<td>2.54 Gop/s</td>
+<td>5.96×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=dynamic</td>
+<td>115.855 ms</td>
+<td>113.918 ms–121.847 ms</td>
+<td>0.031</td>
+<td>442.79 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=dynamic</td>
+<td>85.202 ms</td>
+<td>78.552 ms–94.199 ms</td>
+<td>0.083</td>
+<td>602.10 Mop/s</td>
+<td>1.36×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=dynamic</td>
+<td>37.400 ms</td>
+<td>33.902 ms–39.281 ms</td>
+<td>0.080</td>
+<td>1.37 Gop/s</td>
+<td>3.10×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=dynamic</td>
+<td>25.325 ms</td>
+<td>24.023 ms–26.055 ms</td>
+<td>0.037</td>
+<td>2.03 Gop/s</td>
+<td>4.57×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=dynamic</td>
+<td>16.971 ms</td>
+<td>16.512 ms–18.045 ms</td>
+<td>0.044</td>
+<td>3.02 Gop/s</td>
+<td>6.83×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=guided</td>
+<td>120.359 ms</td>
+<td>116.881 ms–129.523 ms</td>
+<td>0.083</td>
+<td>426.22 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=guided</td>
+<td>72.167 ms</td>
+<td>65.785 ms–80.077 ms</td>
+<td>0.094</td>
+<td>710.85 Mop/s</td>
+<td>1.67×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=guided</td>
+<td>40.796 ms</td>
+<td>37.411 ms–42.163 ms</td>
+<td>0.055</td>
+<td>1.26 Gop/s</td>
+<td>2.95×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=guided</td>
+<td>23.489 ms</td>
+<td>22.344 ms–25.246 ms</td>
+<td>0.066</td>
+<td>2.18 Gop/s</td>
+<td>5.12×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=guided</td>
+<td>17.116 ms</td>
+<td>16.389 ms–17.547 ms</td>
+<td>0.033</td>
+<td>3.00 Gop/s</td>
+<td>7.03×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=recursive</td>
+<td>124.107 ms</td>
+<td>115.337 ms–136.639 ms</td>
+<td>0.080</td>
+<td>413.35 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=recursive</td>
+<td>73.600 ms</td>
+<td>69.937 ms–79.549 ms</td>
+<td>0.082</td>
+<td>697.01 Mop/s</td>
+<td>1.69×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=recursive</td>
+<td>42.828 ms</td>
+<td>41.464 ms–48.150 ms</td>
+<td>0.058</td>
+<td>1.20 Gop/s</td>
+<td>2.90×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=recursive</td>
+<td>26.000 ms</td>
+<td>25.445 ms–27.567 ms</td>
+<td>0.042</td>
+<td>1.97 Gop/s</td>
+<td>4.77×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=recursive</td>
+<td>14.478 ms</td>
+<td>13.719 ms–16.039 ms</td>
+<td>0.084</td>
+<td>3.54 Gop/s</td>
+<td>8.57×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=static</td>
+<td>119.076 ms</td>
+<td>112.049 ms–130.667 ms</td>
+<td>0.066</td>
+<td>430.82 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=static</td>
+<td>103.749 ms</td>
+<td>92.251 ms–106.487 ms</td>
+<td>0.067</td>
+<td>494.46 Mop/s</td>
+<td>1.15×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=static</td>
+<td>64.924 ms</td>
+<td>60.114 ms–67.496 ms</td>
+<td>0.042</td>
+<td>790.15 Mop/s</td>
+<td>1.83×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=static</td>
+<td>49.760 ms</td>
+<td>45.221 ms–52.296 ms</td>
+<td>0.076</td>
+<td>1.03 Gop/s</td>
+<td>2.39×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=linear, grain=auto, schedule=static</td>
+<td>26.175 ms</td>
+<td>23.709 ms–27.929 ms</td>
+<td>0.073</td>
+<td>1.96 Gop/s</td>
+<td>4.55×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=dynamic</td>
+<td>117.090 ms</td>
+<td>110.976 ms–141.371 ms</td>
+<td>0.105</td>
+<td>437.27 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=dynamic</td>
+<td>74.206 ms</td>
+<td>67.808 ms–78.484 ms</td>
+<td>0.060</td>
+<td>689.97 Mop/s</td>
+<td>1.58×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=dynamic</td>
+<td>43.990 ms</td>
+<td>40.149 ms–47.753 ms</td>
+<td>0.078</td>
+<td>1.16 Gop/s</td>
+<td>2.66×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=dynamic</td>
+<td>19.853 ms</td>
+<td>19.332 ms–20.970 ms</td>
+<td>0.033</td>
+<td>2.58 Gop/s</td>
+<td>5.90×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=dynamic</td>
+<td>16.291 ms</td>
+<td>14.722 ms–18.970 ms</td>
+<td>0.099</td>
+<td>3.14 Gop/s</td>
+<td>7.19×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=guided</td>
+<td>118.213 ms</td>
+<td>110.072 ms–123.741 ms</td>
+<td>0.075</td>
+<td>433.12 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=guided</td>
+<td>70.083 ms</td>
+<td>66.903 ms–75.127 ms</td>
+<td>0.071</td>
+<td>730.56 Mop/s</td>
+<td>1.69×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=guided</td>
+<td>42.337 ms</td>
+<td>40.972 ms–44.809 ms</td>
+<td>0.041</td>
+<td>1.21 Gop/s</td>
+<td>2.79×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=guided</td>
+<td>27.594 ms</td>
+<td>25.947 ms–30.777 ms</td>
+<td>0.089</td>
+<td>1.86 Gop/s</td>
+<td>4.28×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=guided</td>
+<td>16.751 ms</td>
+<td>15.465 ms–18.511 ms</td>
+<td>0.081</td>
+<td>3.06 Gop/s</td>
+<td>7.06×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=recursive</td>
+<td>113.644 ms</td>
+<td>104.430 ms–120.041 ms</td>
+<td>0.064</td>
+<td>450.53 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=recursive</td>
+<td>79.789 ms</td>
+<td>74.168 ms–87.176 ms</td>
+<td>0.062</td>
+<td>641.69 Mop/s</td>
+<td>1.42×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=recursive</td>
+<td>40.893 ms</td>
+<td>36.282 ms–43.848 ms</td>
+<td>0.104</td>
+<td>1.25 Gop/s</td>
+<td>2.78×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=recursive</td>
+<td>31.261 ms</td>
+<td>21.300 ms–39.291 ms</td>
+<td>0.279</td>
+<td>1.64 Gop/s</td>
+<td>3.64×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=recursive</td>
+<td>15.984 ms</td>
+<td>14.584 ms–17.233 ms</td>
+<td>0.076</td>
+<td>3.20 Gop/s</td>
+<td>7.11×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=static</td>
+<td>117.510 ms</td>
+<td>114.088 ms–120.786 ms</td>
+<td>0.025</td>
+<td>435.71 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=static</td>
+<td>87.849 ms</td>
+<td>72.948 ms–98.492 ms</td>
+<td>0.129</td>
+<td>582.82 Mop/s</td>
+<td>1.34×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=static</td>
+<td>47.769 ms</td>
+<td>45.825 ms–52.176 ms</td>
+<td>0.064</td>
+<td>1.07 Gop/s</td>
+<td>2.46×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=static</td>
+<td>23.029 ms</td>
+<td>21.551 ms–23.802 ms</td>
+<td>0.042</td>
+<td>2.22 Gop/s</td>
+<td>5.10×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=64, schedule=static</td>
+<td>26.548 ms</td>
+<td>22.228 ms–29.025 ms</td>
+<td>0.111</td>
+<td>1.93 Gop/s</td>
+<td>4.43×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=dynamic</td>
+<td>114.091 ms</td>
+<td>111.074 ms–117.448 ms</td>
+<td>0.027</td>
+<td>448.76 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=dynamic</td>
+<td>80.600 ms</td>
+<td>76.731 ms–82.449 ms</td>
+<td>0.060</td>
+<td>635.23 Mop/s</td>
+<td>1.42×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=dynamic</td>
+<td>46.212 ms</td>
+<td>40.906 ms–50.063 ms</td>
+<td>0.095</td>
+<td>1.11 Gop/s</td>
+<td>2.47×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=dynamic</td>
+<td>23.019 ms</td>
+<td>21.948 ms–23.763 ms</td>
+<td>0.031</td>
+<td>2.22 Gop/s</td>
+<td>4.96×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=dynamic</td>
+<td>19.059 ms</td>
+<td>18.377 ms–20.358 ms</td>
+<td>0.069</td>
+<td>2.69 Gop/s</td>
+<td>5.99×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=guided</td>
+<td>118.332 ms</td>
+<td>113.846 ms–130.858 ms</td>
+<td>0.066</td>
+<td>432.68 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=guided</td>
+<td>71.521 ms</td>
+<td>67.773 ms–76.714 ms</td>
+<td>0.050</td>
+<td>715.87 Mop/s</td>
+<td>1.65×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=guided</td>
+<td>45.752 ms</td>
+<td>43.994 ms–47.180 ms</td>
+<td>0.047</td>
+<td>1.12 Gop/s</td>
+<td>2.59×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=guided</td>
+<td>22.072 ms</td>
+<td>21.081 ms–23.690 ms</td>
+<td>0.060</td>
+<td>2.32 Gop/s</td>
+<td>5.36×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=guided</td>
+<td>18.108 ms</td>
+<td>16.427 ms–19.414 ms</td>
+<td>0.065</td>
+<td>2.83 Gop/s</td>
+<td>6.53×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=recursive</td>
+<td>116.925 ms</td>
+<td>106.331 ms–138.391 ms</td>
+<td>0.112</td>
+<td>437.89 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=recursive</td>
+<td>74.625 ms</td>
+<td>70.653 ms–81.589 ms</td>
+<td>0.053</td>
+<td>686.10 Mop/s</td>
+<td>1.57×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=recursive</td>
+<td>45.221 ms</td>
+<td>39.875 ms–48.956 ms</td>
+<td>0.093</td>
+<td>1.13 Gop/s</td>
+<td>2.59×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=recursive</td>
+<td>25.326 ms</td>
+<td>24.007 ms–27.899 ms</td>
+<td>0.080</td>
+<td>2.02 Gop/s</td>
+<td>4.62×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=recursive</td>
+<td>17.416 ms</td>
+<td>16.970 ms–19.479 ms</td>
+<td>0.067</td>
+<td>2.94 Gop/s</td>
+<td>6.71×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=static</td>
+<td>124.932 ms</td>
+<td>122.090 ms–132.369 ms</td>
+<td>0.034</td>
+<td>409.82 Mop/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=static</td>
+<td>74.987 ms</td>
+<td>68.488 ms–79.806 ms</td>
+<td>0.075</td>
+<td>682.79 Mop/s</td>
+<td>1.67×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=static</td>
+<td>51.536 ms</td>
+<td>49.034 ms–58.510 ms</td>
+<td>0.200</td>
+<td>993.48 Mop/s</td>
+<td>2.42×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=static</td>
+<td>22.184 ms</td>
+<td>21.643 ms–23.054 ms</td>
+<td>0.026</td>
+<td>2.31 Gop/s</td>
+<td>5.63×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>200000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>distribution=uniform, grain=auto, schedule=static</td>
+<td>22.502 ms</td>
+<td>21.071 ms–23.608 ms</td>
+<td>0.057</td>
+<td>2.28 Gop/s</td>
+<td>5.55×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="runtimefork_join"><code>runtime.fork_join</code><a class="headerlink" href="#runtimefork_join" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>8.597 ms</td>
+<td>6.180 ms–12.456 ms</td>
+<td>0.306</td>
+<td>1.16 Mfork_join/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>13.946 ms</td>
+<td>12.170 ms–19.337 ms</td>
+<td>0.222</td>
+<td>717.07 kfork_join/s</td>
+<td>0.62×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>64.491 ms</td>
+<td>60.710 ms–72.853 ms</td>
+<td>0.089</td>
+<td>155.06 kfork_join/s</td>
+<td>0.13×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>162.821 ms</td>
+<td>145.077 ms–195.031 ms</td>
+<td>0.113</td>
+<td>61.42 kfork_join/s</td>
+<td>0.05×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>356.846 ms</td>
+<td>334.474 ms–387.197 ms</td>
+<td>0.062</td>
+<td>28.02 kfork_join/s</td>
+<td>0.02×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>7.518 ms</td>
+<td>6.584 ms–9.762 ms</td>
+<td>0.168</td>
+<td>1.33 Mfork_join/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>20.167 ms</td>
+<td>18.881 ms–23.068 ms</td>
+<td>0.122</td>
+<td>495.86 kfork_join/s</td>
+<td>0.37×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>53.306 ms</td>
+<td>51.319 ms–56.335 ms</td>
+<td>0.039</td>
+<td>187.60 kfork_join/s</td>
+<td>0.14×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>161.841 ms</td>
+<td>137.326 ms–175.533 ms</td>
+<td>0.104</td>
+<td>61.79 kfork_join/s</td>
+<td>0.05×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>353.452 ms</td>
+<td>338.382 ms–382.356 ms</td>
+<td>0.077</td>
+<td>28.29 kfork_join/s</td>
+<td>0.02×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="runtimereduce"><code>runtime.reduce</code><a class="headerlink" href="#runtimereduce" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>5.855 ms</td>
+<td>5.747 ms–6.283 ms</td>
+<td>0.039</td>
+<td>716.33 Melement/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>2.754 ms</td>
+<td>2.677 ms–3.012 ms</td>
+<td>0.047</td>
+<td>1.52 Gelement/s</td>
+<td>2.13×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>1.476 ms</td>
+<td>1.445 ms–1.604 ms</td>
+<td>0.076</td>
+<td>2.84 Gelement/s</td>
+<td>3.97×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>792.0 µs</td>
+<td>772.4 µs–844.6 µs</td>
+<td>0.044</td>
+<td>5.30 Gelement/s</td>
+<td>7.39×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>592.1 µs</td>
+<td>532.1 µs–692.5 µs</td>
+<td>0.135</td>
+<td>7.08 Gelement/s</td>
+<td>9.89×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=guided</td>
+<td>5.634 ms</td>
+<td>5.416 ms–5.842 ms</td>
+<td>0.034</td>
+<td>744.51 Melement/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=guided</td>
+<td>2.730 ms</td>
+<td>2.662 ms–2.808 ms</td>
+<td>0.023</td>
+<td>1.54 Gelement/s</td>
+<td>2.06×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=guided</td>
+<td>1.526 ms</td>
+<td>1.387 ms–1.767 ms</td>
+<td>0.105</td>
+<td>2.75 Gelement/s</td>
+<td>3.69×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=guided</td>
+<td>749.3 µs</td>
+<td>723.5 µs–786.6 µs</td>
+<td>0.054</td>
+<td>5.60 Gelement/s</td>
+<td>7.52×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=guided</td>
+<td>614.4 µs</td>
+<td>464.4 µs–660.1 µs</td>
+<td>0.144</td>
+<td>6.83 Gelement/s</td>
+<td>9.17×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=recursive</td>
+<td>5.571 ms</td>
+<td>5.464 ms–6.014 ms</td>
+<td>0.038</td>
+<td>752.94 Melement/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=recursive</td>
+<td>2.749 ms</td>
+<td>2.682 ms–2.813 ms</td>
+<td>0.021</td>
+<td>1.53 Gelement/s</td>
+<td>2.03×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=recursive</td>
+<td>1.418 ms</td>
+<td>1.406 ms–1.455 ms</td>
+<td>0.016</td>
+<td>2.96 Gelement/s</td>
+<td>3.93×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=recursive</td>
+<td>809.2 µs</td>
+<td>776.4 µs–839.7 µs</td>
+<td>0.064</td>
+<td>5.18 Gelement/s</td>
+<td>6.88×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=recursive</td>
+<td>480.7 µs</td>
+<td>459.4 µs–528.7 µs</td>
+<td>0.091</td>
+<td>8.73 Gelement/s</td>
+<td>11.59×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>5.722 ms</td>
+<td>5.624 ms–5.818 ms</td>
+<td>0.027</td>
+<td>733.00 Melement/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>2.688 ms</td>
+<td>2.631 ms–2.748 ms</td>
+<td>0.025</td>
+<td>1.56 Gelement/s</td>
+<td>2.13×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>1.367 ms</td>
+<td>1.348 ms–1.450 ms</td>
+<td>0.050</td>
+<td>3.07 Gelement/s</td>
+<td>4.19×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>815.8 µs</td>
+<td>750.4 µs–922.7 µs</td>
+<td>0.082</td>
+<td>5.14 Gelement/s</td>
+<td>7.01×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>4194304</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>826.5 µs</td>
+<td>752.0 µs–887.4 µs</td>
+<td>0.078</td>
+<td>5.07 Gelement/s</td>
+<td>6.92×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="runtimetask_graph"><code>runtime.task_graph</code><a class="headerlink" href="#runtimetask_graph" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>16384</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>12.510 ms</td>
+<td>11.526 ms–22.708 ms</td>
+<td>0.323</td>
+<td>1.31 Mnode/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>16384</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>7.779 ms</td>
+<td>7.281 ms–8.716 ms</td>
+<td>0.169</td>
+<td>2.11 Mnode/s</td>
+<td>1.61×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>16384</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>5.903 ms</td>
+<td>5.534 ms–6.262 ms</td>
+<td>0.053</td>
+<td>2.78 Mnode/s</td>
+<td>2.12×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>16384</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>5.194 ms</td>
+<td>4.824 ms–5.509 ms</td>
+<td>0.065</td>
+<td>3.15 Mnode/s</td>
+<td>2.41×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>16384</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>5.360 ms</td>
+<td>4.866 ms–5.918 ms</td>
+<td>0.112</td>
+<td>3.06 Mnode/s</td>
+<td>2.33×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h5 id="runtimetask_overhead"><code>runtime.task_overhead</code><a class="headerlink" href="#runtimetask_overhead" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>100000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>64.407 ms</td>
+<td>56.379 ms–69.705 ms</td>
+<td>0.170</td>
+<td>1.55 Mtask/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>100000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>92.911 ms</td>
+<td>89.735 ms–100.307 ms</td>
+<td>0.066</td>
+<td>1.08 Mtask/s</td>
+<td>0.69×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>100000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>104.419 ms</td>
+<td>102.592 ms–107.554 ms</td>
+<td>0.027</td>
+<td>957.68 ktask/s</td>
+<td>0.62×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>100000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>115.884 ms</td>
+<td>109.161 ms–123.830 ms</td>
+<td>0.052</td>
+<td>862.94 ktask/s</td>
+<td>0.56×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>100000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>–</td>
+<td>133.816 ms</td>
+<td>124.793 ms–152.563 ms</td>
+<td>0.094</td>
+<td>747.29 ktask/s</td>
+<td>0.48×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h4 id="interpretation-limits">Interpretation limits<a class="headerlink" href="#interpretation-limits" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Single machine, single run of the suite; no cross-machine or cross-compiler comparison is implied.</li>
+<li>Background load on the host is not controlled; consult CV and p10–p90 before drawing conclusions.</li>
+<li>Baselines are in-tree sequential references, not external libraries. No comparison with Eigen, oneTBB, Kokkos, OpenMP or a vendor BLAS was performed.</li>
+</ul>
+<h2 id="forkjoin-latency">Fork/join latency<a class="headerlink" href="#forkjoin-latency" title="Permanent link">&para;</a></h2>
+<p>Source: <code>benchmarks/results/20261123T013548Z_fork-join/results.json</code></p>
+<h3 id="atlasbench-report-fork-join">AtlasBench report: fork-join<a class="headerlink" href="#atlasbench-report-fork-join" title="Permanent link">&para;</a></h3>
+<p>Generated from <code>results.json</code>. All values are measured; see the raw samples in that file.</p>
+<h4 id="environment_1">Environment<a class="headerlink" href="#environment_1" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timestamp (UTC)</td>
+<td>2026-11-23T01:36:46Z</td>
+</tr>
+<tr>
+<td>Atlas</td>
+<td>0.1.0 (commit unknown, Release)</td>
+</tr>
+<tr>
+<td>Compiler</td>
+<td>gcc 14.2.0</td>
+</tr>
+<tr>
+<td>Sanitizer</td>
+<td>none</td>
+</tr>
+<tr>
+<td>OS / arch</td>
+<td>windows / x86_64</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz</td>
+</tr>
+<tr>
+<td>Logical cores</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>15.7 GiB</td>
+</tr>
+<tr>
+<td>CPU features</td>
+<td>sse2, sse3, sse4.1, sse4.2, popcnt, avx, fma, avx2, bmi1, bmi2, avx512f</td>
+</tr>
+<tr>
+<td>Warm-up / repetitions</td>
+<td>2 / 10</td>
+</tr>
+</tbody>
+</table>
+<h4 id="results_1">Results<a class="headerlink" href="#results_1" title="Permanent link">&para;</a></h4>
+<p>Median of the measured repetitions; CV = stddev / mean (values above ~0.05 indicate a noisy measurement). Speedup is relative to the smallest measured thread count of the same configuration.</p>
+<h5 id="runtimefork_join_1"><code>runtime.fork_join</code><a class="headerlink" href="#runtimefork_join_1" title="Permanent link">&para;</a></h5>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>n</th>
+<th>Threads</th>
+<th>Scheduler</th>
+<th>Params</th>
+<th>Median</th>
+<th>p10–p90</th>
+<th>CV</th>
+<th>Throughput</th>
+<th>Speedup</th>
+<th>Verified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>1</td>
+<td>central_queue</td>
+<td>schedule=dynamic</td>
+<td>7.622 ms</td>
+<td>6.817 ms–9.370 ms</td>
+<td>0.186</td>
+<td>1.31 Mfork_join/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>2</td>
+<td>central_queue</td>
+<td>schedule=dynamic</td>
+<td>21.011 ms</td>
+<td>19.397 ms–25.771 ms</td>
+<td>0.142</td>
+<td>475.94 kfork_join/s</td>
+<td>0.36×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>4</td>
+<td>central_queue</td>
+<td>schedule=dynamic</td>
+<td>106.833 ms</td>
+<td>97.449 ms–114.940 ms</td>
+<td>0.072</td>
+<td>93.60 kfork_join/s</td>
+<td>0.07×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>8</td>
+<td>central_queue</td>
+<td>schedule=dynamic</td>
+<td>346.237 ms</td>
+<td>335.825 ms–363.095 ms</td>
+<td>0.035</td>
+<td>28.88 kfork_join/s</td>
+<td>0.02×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>16</td>
+<td>central_queue</td>
+<td>schedule=dynamic</td>
+<td>1.308 s</td>
+<td>1.287 s–1.348 s</td>
+<td>0.024</td>
+<td>7.64 kfork_join/s</td>
+<td>0.01×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>1</td>
+<td>central_queue</td>
+<td>schedule=static</td>
+<td>6.386 ms</td>
+<td>5.477 ms–8.769 ms</td>
+<td>0.485</td>
+<td>1.57 Mfork_join/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>2</td>
+<td>central_queue</td>
+<td>schedule=static</td>
+<td>33.780 ms</td>
+<td>27.524 ms–45.341 ms</td>
+<td>0.203</td>
+<td>296.04 kfork_join/s</td>
+<td>0.19×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>4</td>
+<td>central_queue</td>
+<td>schedule=static</td>
+<td>104.737 ms</td>
+<td>99.987 ms–121.993 ms</td>
+<td>0.079</td>
+<td>95.48 kfork_join/s</td>
+<td>0.06×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>8</td>
+<td>central_queue</td>
+<td>schedule=static</td>
+<td>362.442 ms</td>
+<td>353.669 ms–367.593 ms</td>
+<td>0.020</td>
+<td>27.59 kfork_join/s</td>
+<td>0.02×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>16</td>
+<td>central_queue</td>
+<td>schedule=static</td>
+<td>1.308 s</td>
+<td>1.266 s–1.361 s</td>
+<td>0.027</td>
+<td>7.65 kfork_join/s</td>
+<td>0.00×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>4.497 ms</td>
+<td>4.408 ms–5.064 ms</td>
+<td>0.058</td>
+<td>2.22 Mfork_join/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>27.327 ms</td>
+<td>24.929 ms–29.029 ms</td>
+<td>0.098</td>
+<td>365.94 kfork_join/s</td>
+<td>0.16×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>65.328 ms</td>
+<td>61.953 ms–73.546 ms</td>
+<td>0.124</td>
+<td>153.07 kfork_join/s</td>
+<td>0.07×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>133.179 ms</td>
+<td>129.025 ms–142.326 ms</td>
+<td>0.054</td>
+<td>75.09 kfork_join/s</td>
+<td>0.03×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=dynamic</td>
+<td>376.376 ms</td>
+<td>359.254 ms–394.898 ms</td>
+<td>0.047</td>
+<td>26.57 kfork_join/s</td>
+<td>0.01×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>1</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>4.018 ms</td>
+<td>3.988 ms–4.244 ms</td>
+<td>0.032</td>
+<td>2.49 Mfork_join/s</td>
+<td>–</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>2</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>27.972 ms</td>
+<td>27.480 ms–32.060 ms</td>
+<td>0.085</td>
+<td>357.51 kfork_join/s</td>
+<td>0.14×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>4</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>71.105 ms</td>
+<td>65.555 ms–80.721 ms</td>
+<td>0.089</td>
+<td>140.64 kfork_join/s</td>
+<td>0.06×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>8</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>138.874 ms</td>
+<td>125.807 ms–163.617 ms</td>
+<td>0.111</td>
+<td>72.01 kfork_join/s</td>
+<td>0.03×</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>medium</td>
+<td>10000</td>
+<td>16</td>
+<td>work_stealing</td>
+<td>schedule=static</td>
+<td>346.811 ms</td>
+<td>328.132 ms–363.863 ms</td>
+<td>0.056</td>
+<td>28.83 kfork_join/s</td>
+<td>0.01×</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h4 id="interpretation-limits_1">Interpretation limits<a class="headerlink" href="#interpretation-limits_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Single machine, single run of the suite; no cross-machine or cross-compiler comparison is implied.</li>
+<li>Background load on the host is not controlled; consult CV and p10–p90 before drawing conclusions.</li>
+<li>Baselines are in-tree sequential references, not external libraries. No comparison with Eigen, oneTBB, Kokkos, OpenMP or a vendor BLAS was performed.</li>
+</ul>
+<h2 id="research-scheduling-study-e1">Research: scheduling study E1<a class="headerlink" href="#research-scheduling-study-e1" title="Permanent link">&para;</a></h2>
+<p>Raw data and generated analysis: <code>research/results/20261123T013259Z_scheduling-study-E1/</code> (<code>analysis.md</code>). Interpretation and limitations: <code>research/reports/E1_pilot_report.md</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+      
+    
+  </body>
+</html>

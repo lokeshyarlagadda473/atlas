@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Atlas</title>
+<meta name="description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research · Atlas">
+<meta property="og:description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/research.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="26" height="26">Atlas <small>v0.1.0</small></a>
+  <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="platform.html">Platform</a><a href="docs/index.html">Docs</a><a href="research.html" aria-current="page">Research</a><a href="benchmarks.html">Benchmarks</a><a href="community.html">Community</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+</div></header>
+<main id="content"><div class="wrap">
+
+<h1>Research</h1>
+<p class="lead">Theme: <strong>adaptive scheduling and memory behaviour in irregular computational workloads.</strong> Atlas provides the infrastructure to state hypotheses, run experiments reproducibly and report them, including their limitations.</p>
+<h2>Research questions</h2>
+<ul class="plain">
+<li><strong>RQ1</strong>: How do loop schedules compare as workload irregularity grows? <em>Pilot experiment E1 run.</em></li>
+<li><strong>RQ2</strong>: Work stealing versus a central queue across task sizes. <em>Pilot data within E1.</em></li>
+<li><strong>RQ3</strong>: Choosing task granularity, and whether it can be predicted online. <em>Planned.</em></li>
+<li><strong>RQ4</strong>: How scheduling interacts with memory locality in memory-bound irregular kernels. <em>Planned; needs hardware counters.</em></li>
+</ul>
+<h2>E1 pilot: loop schedules under irregular costs</h2>
+<p>Synthetic loop of 200,000 iterations whose cost follows a uniform, linearly growing, or heavy-tailed (Pareto α = 1.5) distribution. Total work is identical across schedules.</p>
+<div class="table-wrap"><table><thead><tr><th>distribution</th><th class="num">static</th><th class="num">dynamic</th><th class="num">guided</th><th class="num">recursive</th></tr></thead><tbody><tr><th scope='row'>uniform</th><td class="num">8.01×</td><td class="num">9.83×</td><td class="num">10.06×</td><td class="num">10.26×</td></tr><tr><th scope='row'>linear</th><td class="num">5.47×</td><td class="num">8.91×</td><td class="num">8.59×</td><td class="num">10.66×</td></tr><tr><th scope='row'>heavy_tail</th><td class="num">8.48×</td><td class="num">10.89×</td><td class="num">8.40×</td><td class="num">9.94×</td></tr></tbody><caption>Speedup at 16 threads over 1 thread, work-stealing pool, grain=auto. Pilot data from one laptop CPU (11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz); exploratory only.</caption></table></div><p>Raw data and analysis: <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/results/20261123T013259Z_scheduling-study-E1/">research/results/20261123T013259Z_scheduling-study-E1/</a>. Report: <a href="https://github.com/lokeshyarlagadda473/atlas/blob/main/research/reports/E1_pilot_report.md">research/reports/E1_pilot_report.md</a>.</p>
+<div class="note">A first E1 run was found to be methodologically flawed: the waiting thread helped execute tasks, giving some schedules an extra thread. It was superseded and is kept, with an explanation, in <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/results/superseded/">research/results/superseded/</a>.</div>
+<h2>Methodology and reproducibility</h2>
+<ul>
+<li>Hypotheses and templates: <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/research_questions/">research/research_questions/</a></li>
+<li>Experiment configs and scripts: <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/experiment_configs/">research/experiment_configs/</a>, <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/experiment_scripts/">research/experiment_scripts/</a></li>
+<li>Report and paper templates: <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reports/">research/reports/</a></li>
+<li><a href="docs/performance/benchmarking.html">Benchmark methodology</a></li>
+</ul>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>Atlas 0.1.0 · Apache-2.0 · no tracking, no cookies</span>
+  <span>Every performance number on this site is read from stored benchmark result files.</span>
+</div></footer>
+</body>
+</html>

@@ -22,7 +22,7 @@
 | 14 | GitHub contribution infrastructure ready | ✅ | templates, workflows, CONTRIBUTING, GOVERNANCE, CoC, SECURITY (contacts pending owner) |
 | 15 | Research templates ready | ✅ | RQ1–RQ4, hypothesis/report/paper templates, E1 pilot executed |
 | 16 | Installation independently verified | 🟡 | Install + external consumer project verified (after fixing Q-9). "Independently" in the strict sense (another person or machine) is **not done** |
-| 17 | Security and license documentation present | ✅ | SECURITY.md, SECURITY_REVIEW.md, LICENSE, dependency inventory (section K). License: Apache-2.0, confirmed by the owner 2026-11-26 |
+| 17 | Security and license documentation present | ✅ | SECURITY.md, reports/SECURITY_REVIEW.md, LICENSE, dependency inventory (section K). License: Apache-2.0, confirmed by the owner 2026-11-26 |
 | 18 | Final engineering audit complete | ✅ | this document plus four audit reports |
 
 **16 verified, 2 partial (items 11 and 16): Doxygen output has not been generated here, and no independent person or machine has done the install. Item 10 is verified at 2413b56; documentation-only commits after it must pass CI again before tagging.**
@@ -59,14 +59,14 @@ Requirements: C++20 compiler, CMake ≥ 3.25 (presets), Ninja, Python ≥ 3.9, n
 
 ## F. Testing report
 
-- 360 CTest entries (unit 81, concurrency 189, numerical 48, integration 4, regression 28, examples 8, benchmark 2): 360 passed locally; the CI matrix passed at 670696e (details in QUALITY_AUDIT.md).
+- 360 CTest entries (unit 81, concurrency 189, numerical 48, integration 4, regression 28, examples 8, benchmark 2): 360 passed locally; the CI matrix passed at 670696e (details in reports/QUALITY_AUDIT.md).
 - Validation phase added independent numerical references, property-based tests, parser fuzz-lite, strict JSON validation, mutation sanity checks and an opt-in long stress suite; it found and fixed about 19 further defects (R-010 … R-028, each regression test shown to fail on the unfixed code).
 - **Not run:** code coverage, coverage-guided fuzzing, ARM/32-bit/other compilers, days-long soak tests.
 
 ## G. Benchmark report
 
-- Atlas-only suite and E1: stored under `benchmarks/results/` and `research/results/` (see PERFORMANCE_AUDIT.md); regenerate on the release commit.
-- **Library comparison (new, measured):** `benchmarks/results/20261123T204221Z_comparison/`, summarised in `PERFORMANCE_REPORT.md`. Atlas is 3–6× slower than OpenBLAS/Eigen on GEMM at ≤ 8 threads, and about 2–6× slower than oneTBB on fork–join and task spawning on this machine; against hand-written OpenMP loops it is faster or indistinguishable on loop-shaped workloads (MinGW libgomp). No general "faster than" claim is supported.
+- Atlas-only suite and E1: stored under `benchmarks/results/` and `research/results/` (see reports/PERFORMANCE_AUDIT.md); regenerate on the release commit.
+- **Library comparison (new, measured):** `benchmarks/results/20261123T204221Z_comparison/`, summarised in `reports/PERFORMANCE_REPORT.md`. Atlas is 3–6× slower than OpenBLAS/Eigen on GEMM at ≤ 8 threads, and about 2–6× slower than oneTBB on fork–join and task spawning on this machine; against hand-written OpenMP loops it is faster or indistinguishable on loop-shaped workloads (MinGW libgomp). No general "faster than" claim is supported.
 - Prospective experiment E2 (research/reports/E2_report.md): two of four registered hypotheses supported, two refuted; run flagged noisy; single machine.
 
 ## H. Documentation
@@ -100,19 +100,19 @@ CPU only; no GPU or distributed backends; `double` only; no NUMA awareness; lock
 | Contributor Covenant | 2.1 | CC-BY-4.0 | CODE_OF_CONDUCT text | official text, attribution retained |
 | Apache License | 2.0 | — | LICENSE | official text from apache.org |
 
-The library has no runtime third-party dependencies. No credentials or secrets are in the tree. No telemetry. Result files contain hardware metadata but no host or user names; one generated file contained a local path and was sanitized, and the script was fixed so this cannot recur. Hardening flags are on by default. Parser robustness was improved (R-006). Sanitizers ran clean in CI; see SECURITY_REVIEW.md. Outstanding: coverage-guided fuzzing; pinning GitHub Actions by SHA; private security and conduct contacts (owner decision).
+The library has no runtime third-party dependencies. No credentials or secrets are in the tree. No telemetry. Result files contain hardware metadata but no host or user names; one generated file contained a local path and was sanitized, and the script was fixed so this cannot recur. Hardening flags are on by default. Parser robustness was improved (R-006). Sanitizers ran clean in CI; see reports/SECURITY_REVIEW.md. Outstanding: coverage-guided fuzzing; pinning GitHub Actions by SHA; private security and conduct contacts (owner decision).
 
 ## L. Release readiness
 
 **Is Atlas genuinely ready for v0.1.0? As a source release for early adopters: close to ready, with conditions. As a polished or performance-competitive library: no.**
 
-What is established: correctness evidence is strong for a 0.1 library (360 tests, five CI platforms, sanitizers, independent numerical references, about 19 audit defects fixed with regression tests). What is not: no external person has installed it; coverage and coverage-guided fuzzing are absent; performance is behind the established libraries in several measured areas (see PERFORMANCE_REPORT.md) and release notes must say so.
+What is established: correctness evidence is strong for a 0.1 library (360 tests, five CI platforms, sanitizers, independent numerical references, about 19 audit defects fixed with regression tests). What is not: no external person has installed it; coverage and coverage-guided fuzzing are absent; performance is behind the established libraries in several measured areas (see reports/PERFORMANCE_REPORT.md) and release notes must say so.
 
-Done since the last audit: CI green on 2413b56, release benchmark on 2413b56 (210/210 verified), Actions pinned by SHA, bounded libFuzzer runs with no findings. Conditions before tagging: (1) CI green on the final documentation commit; (2) the owner decisions in `OWNER_DECISIONS.md`; (3) owner decisions: license confirmation, authors, contacts, repository URL and visibility, tag and release; (4) privacy scan; see `docs/contributing/source_release_checklist_v0.1.0.md`. Release checklist: `docs/contributing/release.md`.
+Done since the last audit: CI green on 2413b56, release benchmark on 2413b56 (210/210 verified), Actions pinned by SHA, bounded libFuzzer runs with no findings. Conditions before tagging: (1) CI green on the final documentation commit; (2) the owner decisions in `project/OWNER_DECISIONS.md`; (3) owner decisions: license confirmation, authors, contacts, repository URL and visibility, tag and release; (4) privacy scan; see `docs/contributing/source_release_checklist_v0.1.0.md`. Release checklist: `docs/contributing/release.md`.
 
 ## M. Remaining work (prioritized)
 
-See `TASKS.md` ("Prioritized remaining work").
+See `project/TASKS.md` ("Prioritized remaining work").
 
 ## N. Expansion roadmap
 
@@ -120,6 +120,6 @@ v0.2.0: hardening and validation (items 2–8). Later 0.x: adaptive grain, NUMA-
 
 ## O. Adoption readiness
 
-See EXTERNAL_DEVELOPER_READINESS.md. An experienced C++ developer can understand, build, test, install and use Atlas from the documentation alone (shown on Windows/GCC, and the install-and-consume CI job builds `examples/consumer` against a fresh install on Linux). **Verdict: ready for an invited group of external testers; not yet for broad promotion** — first have at least three independent installs succeed and address the measured runtime-overhead gap.
+See reports/EXTERNAL_DEVELOPER_READINESS.md. An experienced C++ developer can understand, build, test, install and use Atlas from the documentation alone (shown on Windows/GCC, and the install-and-consume CI job builds `examples/consumer` against a fresh install on Linux). **Verdict: ready for an invited group of external testers; not yet for broad promotion** — first have at least three independent installs succeed and address the measured runtime-overhead gap.
 
 > **Note on commit ids (2026-11-27).** Before the repository was made public, its history was rewritten to replace the author e-mail with a GitHub noreply address. Commit ids in the Markdown reports were updated to the new ids. Raw result files (`results.json`, `environment.json`) keep the ids recorded at run time; the mapping is in `docs/contributing/commit_id_mapping.md`.

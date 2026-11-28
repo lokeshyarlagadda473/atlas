@@ -52,7 +52,7 @@ Do not include personal information you do not want to be public. Issues on a pu
 2. Did performance meet your expectations? (much worse / worse / as expected / better / much better / did not check)
 3. Did you compare with another library (OpenMP, oneTBB, Eigen, BLAS, Kokkos, …)? Results and method, if so.
 
-(Our own measurements, including where Atlas is slower than established libraries, are in `PERFORMANCE_REPORT.md`.)
+(Our own measurements, including where Atlas is slower than established libraries, are in `reports/PERFORMANCE_REPORT.md`.)
 
 ## G. Actual use cases
 

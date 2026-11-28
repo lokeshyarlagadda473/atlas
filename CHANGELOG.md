@@ -4,6 +4,15 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+- FetchContent support documented, with `examples/fetchcontent` built in CI on Linux, macOS and Windows.
+- Line and branch coverage measured in CI (`coverage` job, HTML report artifact). First measurement: 94.5% lines, 88.9% branches.
+- API stability and support policies (`docs/policies/`).
+- Strategy and v0.2.0 planning documents (`strategy/`).
+
+### Changed
+- Reports and audits moved from the repository root to `reports/`; planning records to `project/`.
+
 ## [0.1.0] — 2026-11-27
 
 First release.
@@ -16,8 +25,8 @@ First release.
 - `examples/consumer`: stand-alone project that consumes an installed Atlas, used by the CI install test.
 - Parser fuzzing: libFuzzer targets, corpus-replay test, bounded `Fuzz` workflow. GitHub Actions pinned to commit SHAs.
 - Release benchmark config and run; `run_benchmarks.py` rejects runs whose embedded commit differs from HEAD.
-- Early evaluator program, known-limitations page, first-time developer guide, OWNER_DECISIONS.md, launch drafts.
-- Prospective experiment E2 (registered before data collection), `SECURITY_REVIEW.md`, `.github/dependabot.yml`.
+- Early evaluator program, known-limitations page, first-time developer guide, project/OWNER_DECISIONS.md, launch drafts.
+- Prospective experiment E2 (registered before data collection), `reports/SECURITY_REVIEW.md`, `.github/dependabot.yml`.
 - `ATLAS_MARCH_NATIVE` option; build configuration recorded in benchmark metadata.
 
 ### Fixed (each with a regression test shown to fail before the fix)
@@ -53,4 +62,4 @@ First release.
 
 ### Performance
 
-- Bounded spin-before-sleep for idle workers, round-robin injection of external submissions, and minimum chunk sizes for level-1/SpMV kernels; measured effect documented in `PERFORMANCE_AUDIT.md`.
+- Bounded spin-before-sleep for idle workers, round-robin injection of external submissions, and minimum chunk sizes for level-1/SpMV kernels; measured effect documented in `reports/PERFORMANCE_AUDIT.md`.

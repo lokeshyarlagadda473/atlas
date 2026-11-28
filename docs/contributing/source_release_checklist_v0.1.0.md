@@ -1,6 +1,6 @@
 # Source release checklist: v0.1.0
 
-The generic procedure is in [release.md](release.md). This page tracks the **actual state** of v0.1.0, item by item, with evidence. ✅ verified · ⬜ not done · 🔒 owner decision (see `OWNER_DECISIONS.md`).
+The generic procedure is in [release.md](release.md). This page tracks the **actual state** of v0.1.0, item by item, with evidence. ✅ verified · ⬜ not done · 🔒 owner decision (see `project/OWNER_DECISIONS.md`).
 
 ## Owner decisions
 
@@ -17,8 +17,8 @@ The generic procedure is in [release.md](release.md). This page tracks the **act
 
 | | Item | Evidence |
 |---|---|---|
-| ✅ | CI green on the release-candidate code: Linux GCC 13 and Clang 18, Windows MSVC, macOS, clang-format, install-and-consume, benchmark smoke, comparison smoke; ASan+UBSan, TSan, clang-tidy; docs | GitHub Actions runs for `2413b56` (see FINAL_AUDIT.md for run ids) |
-| ✅ | Bounded fuzzing of the three parsers, no findings | `Fuzz` workflow on `2413b56`, 120 s per target; see SECURITY_REVIEW.md S-10 |
+| ✅ | CI green on the release-candidate code: Linux GCC 13 and Clang 18, Windows MSVC, macOS, clang-format, install-and-consume, benchmark smoke, comparison smoke; ASan+UBSan, TSan, clang-tidy; docs | GitHub Actions runs for `2413b56` (see reports/FINAL_AUDIT.md for run ids) |
+| ✅ | Bounded fuzzing of the three parsers, no findings | `Fuzz` workflow on `2413b56`, 120 s per target; see reports/SECURITY_REVIEW.md S-10 |
 | ✅ | Local full test suite (Windows, GCC 14): 363/363 | local run on `2413b56` |
 | ✅ | Install + external consumer (`examples/consumer`) | CI job and local run |
 | ✅ | Release benchmark run on the release-candidate commit, raw samples stored, all instances verified | `benchmarks/results/*_release-v0.1.0-rc/` |

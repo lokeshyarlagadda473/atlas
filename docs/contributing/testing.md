@@ -22,7 +22,7 @@ Tests are registered with `gtest_discover_tests`, so each `TEST` is a separate C
 
 ## Rules
 
-- **Never weaken a test to make it pass.** If a test is flaky, find out why. Two flaky tests found during v0.1.0 development were traced to a real counter-visibility bug and to a test that asserted a scheduling outcome the runtime does not guarantee; both are recorded in `QUALITY_AUDIT.md`.
+- **Never weaken a test to make it pass.** If a test is flaky, find out why. Two flaky tests found during v0.1.0 development were traced to a real counter-visibility bug and to a test that asserted a scheduling outcome the runtime does not guarantee; both are recorded in `reports/QUALITY_AUDIT.md`.
 - Every bug fix adds a regression test named `R<NNN>_<what>` in `tests/regression/`, or extends the closest existing test and references it in the PR.
 - Concurrency tests must be deterministic in what they assert: assert guarantees (exactly-once execution, dependency order), never timings or particular interleavings.
 - Numerical tests state their tolerance and why it is appropriate.

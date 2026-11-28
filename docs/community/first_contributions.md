@@ -17,7 +17,7 @@ Thank you for considering a contribution. This page lists concrete, well-scoped 
 | **Tests** | edge cases for an existing function; a new seed for the parser fuzz corpus (`tests/fuzz/corpus/`); a known-answer numerical test | C++, GoogleTest |
 | **Examples** | a small, self-contained program showing one module on a realistic task | C++ |
 | **Benchmarks** | a new verified AtlasBench workload; running the comparison suite on your machine and sharing the raw results directory | C++, measurement discipline |
-| **Performance investigations** | profile why fork–join/task-spawn overhead grows with thread count (see `PERFORMANCE_REPORT.md`) | concurrency, profiling |
+| **Performance investigations** | profile why fork–join/task-spawn overhead grows with thread count (see `reports/PERFORMANCE_REPORT.md`) | concurrency, profiling |
 
 Issues suitable for newcomers are labelled `good first issue`; the list is maintained in the issue tracker, not here, so it stays current.
 

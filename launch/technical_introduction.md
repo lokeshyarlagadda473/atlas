@@ -32,7 +32,7 @@ int main() {
 
 ## What the measurements say
 
-See `PERFORMANCE_REPORT.md` for tables with confidence intervals. In brief, on one 8-core laptop: Atlas matches or beats hand-written OpenMP loops for AXPY, reductions and irregular loops; it trails OpenBLAS/Eigen on GEMM (3–6×) and oneTBB on task-spawn and fork–join overhead (2–6×); sparse kernels are mixed. We publish where we lose.
+See `reports/PERFORMANCE_REPORT.md` for tables with confidence intervals. In brief, on one 8-core laptop: Atlas matches or beats hand-written OpenMP loops for AXPY, reductions and irregular loops; it trails OpenBLAS/Eigen on GEMM (3–6×) and oneTBB on task-spawn and fork–join overhead (2–6×); sparse kernels are mixed. We publish where we lose.
 
 ## Research use
 
@@ -40,4 +40,4 @@ The `research/` directory contains registered hypotheses, run scripts, raw data 
 
 ## Status and roadmap
 
-v0.1.0 is a first release: CPU only, `double` only, source distribution. Next priorities (from `TASKS.md`): diagnose and reduce runtime overhead at high thread counts, a faster GEMM kernel, replication of benchmarks on Linux and macOS, coverage measurement, and package-manager recipes.
+v0.1.0 is a first release: CPU only, `double` only, source distribution. Next priorities (from `project/TASKS.md`): diagnose and reduce runtime overhead at high thread counts, a faster GEMM kernel, replication of benchmarks on Linux and macOS, coverage measurement, and package-manager recipes.

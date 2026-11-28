@@ -11,7 +11,7 @@ Read this before deciding whether Atlas fits your problem. Everything here is a 
 - **Not on package managers** (vcpkg, Conan, Spack, distribution packages). Build from source.
 - **APIs may change** in any 0.x minor version (Semantic Versioning, pre-1.0 rules).
 
-## Performance (measured; see PERFORMANCE_REPORT.md)
+## Performance (measured; see reports/PERFORMANCE_REPORT.md)
 
 These come from one laptop (Intel i7-11800H, Windows, GCC 14) and may differ on your machine.
 
@@ -28,8 +28,8 @@ These come from one laptop (Intel i7-11800H, Windows, GCC 14) and may differ on 
 
 ## Quality and security
 
-- Code coverage has **not** been measured.
-- Parsers (Matrix Market, edge lists, configuration files) have regression tests, a corpus-replay test, and a libFuzzer setup with bounded CI runs (see `SECURITY_REVIEW.md` for exactly what has run). Treat files from untrusted sources with care and cap sizes before calling Atlas.
+- Code coverage was first measured on 2026-11-27: 94.5% of lines and 88.9% of branches in library code (details and the known uncovered paths in `reports/QUALITY_AUDIT.md`). CI reports it on every push.
+- Parsers (Matrix Market, edge lists, configuration files) have regression tests, a corpus-replay test, and a libFuzzer setup with bounded CI runs (see `reports/SECURITY_REVIEW.md` for exactly what has run). Treat files from untrusted sources with care and cap sizes before calling Atlas.
 - No one outside the founding team has installed Atlas yet. The early evaluator program (`docs/community/early_evaluators.md`) exists to change that.
 
 ## Research results

@@ -31,7 +31,7 @@ Provide high-quality, extensible, reproducible computing infrastructure that let
 | 15 | Research templates | Research questions, hypotheses, configs, scripts, report templates |
 | 16 | Install verified | Install tree consumed by an external CMake project |
 | 17 | Security/license docs | SECURITY.md, dependency and license inventory |
-| 18 | Final audit | FINAL_AUDIT.md with honest status |
+| 18 | Final audit | reports/FINAL_AUDIT.md with honest status |
 
 ## Non-goals for v0.1.0
 

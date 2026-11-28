@@ -65,7 +65,7 @@ These decisions belong to the project owner. Nothing below has been decided on t
 
 **Current state.** No tag exists. `release.yml` creates only a **draft** release when a `v*.*.*` tag is pushed; publishing the draft is manual.
 
-**Implications.** A published release is permanent in practice (archives get mirrored and cited). Versions cannot be reused once published. The technical blockers are listed in `FINAL_AUDIT.md` section L and the release checklist.
+**Implications.** A published release is permanent in practice (archives get mirrored and cited). Versions cannot be reused once published. The technical blockers are listed in `reports/FINAL_AUDIT.md` section L and the release checklist.
 
 **Recommendation.** Tag `v0.1.0` after the repository is public, CI is green on the tagged commit, and the release notes have been read by you. Publish as a pre-1.0 release with the limitations prominent; do not market it as performance-competitive.
 

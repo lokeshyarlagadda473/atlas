@@ -1,6 +1,6 @@
 # Comparing Atlas with other libraries
 
-`atlas-compare` (CMake option `ATLAS_BUILD_COMPARE`, default OFF) runs the same workloads through Atlas, plain sequential C++, OpenMP, oneTBB, Eigen and a CBLAS library such as OpenBLAS. The measured results and what they do and do not support are in `PERFORMANCE_REPORT.md` at the repository root.
+`atlas-compare` (CMake option `ATLAS_BUILD_COMPARE`, default OFF) runs the same workloads through Atlas, plain sequential C++, OpenMP, oneTBB, Eigen and a CBLAS library such as OpenBLAS. The measured results and what they do and do not support are in `reports/PERFORMANCE_REPORT.md` at the repository root.
 
 ## Fairness contract
 

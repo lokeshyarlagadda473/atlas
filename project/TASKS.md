@@ -6,7 +6,7 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 
 - ✅ Survey toolchain (GCC 14.2, MSVC without SDK, no CMake/Ninja/Clang/Doxygen preinstalled)
 - ✅ Install CMake 4.x and Ninja via pip; pin GoogleTest by SHA-256
-- ✅ PROJECT_SPEC.md, IMPLEMENTATION_PLAN.md, TASKS.md
+- ✅ project/PROJECT_SPEC.md, project/IMPLEMENTATION_PLAN.md, project/TASKS.md
 
 ## Stage 2: Foundation
 
@@ -30,11 +30,11 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 
 - ✅ Build with zero warnings (GCC, strict warning set; `-Wsign-conversion` added)
 - ✅ Test suite: 360 tests; concurrency tests stress-repeated; opt-in long stress (40× scale run locally, no failures)
-- ✅ Defects found and fixed with regression tests (R-006 … R-028; see QUALITY_AUDIT.md)
+- ✅ Defects found and fixed with regression tests (R-006 … R-028; see reports/QUALITY_AUDIT.md)
 - ✅ CI on every platform passed on commit 670696e (private repo): Linux GCC 13 and Clang 18, Windows MSVC, macOS (macos-15, Apple Clang), ASan+UBSan, TSan, clang-tidy, clang-format 19.1.5, docs, install-and-consume, benchmark smoke. Commits after 670696e have **not** been through CI yet (see the final report)
 - ✅ Independent numerical references, property-based tests, parser fuzz-lite, JSON validity, mutation sanity checks
 - ✅ libFuzzer targets + bounded `Fuzz` workflow; corpus replay in every build
-- ⬜ Coverage measurement; continuous fuzzing
+- ✅ Coverage measurement (CI job, 94.5% lines / 88.9% branches, 2026-11-27) · ⬜ continuous fuzzing · ⬜ tests for the uncovered solver-failure, cancellation-skip and `Arena` move-assignment paths
 
 ## Stage 5: Public-facing infrastructure
 
@@ -47,11 +47,11 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 
 ## Stage 6: Audits
 
-- ✅ ARCHITECTURE_AUDIT.md
-- ✅ QUALITY_AUDIT.md
-- ✅ PERFORMANCE_AUDIT.md
-- ✅ EXTERNAL_DEVELOPER_READINESS.md (simulated first-time user on this machine)
-- ✅ FINAL_AUDIT.md
+- ✅ reports/ARCHITECTURE_AUDIT.md
+- ✅ reports/QUALITY_AUDIT.md
+- ✅ reports/PERFORMANCE_AUDIT.md
+- ✅ reports/EXTERNAL_DEVELOPER_READINESS.md (simulated first-time user on this machine)
+- ✅ reports/FINAL_AUDIT.md
 
 ## Stage 7: Release preparation
 
@@ -62,8 +62,8 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 
 ## Prioritized remaining work
 
-1. Owner decisions in OWNER_DECISIONS.md; then run the early evaluator program (docs/community/early_evaluators.md).
-2. Investigate why Atlas fork-join and task-spawn times grow with thread count (measured in PERFORMANCE_REPORT.md; oneTBB is 2-6x faster on this machine). Cause not yet diagnosed.
+1. Owner decisions in project/OWNER_DECISIONS.md; then run the early evaluator program (docs/community/early_evaluators.md).
+2. Investigate why Atlas fork-join and task-spawn times grow with thread count (measured in reports/PERFORMANCE_REPORT.md; oneTBB is 2-6x faster on this machine). Cause not yet diagnosed.
 3. Faster GEMM micro-kernel (currently 3-6x slower than OpenBLAS/Eigen); remove the per-task heap allocation (small-buffer `Task`).
 4. Repeat the comparison on Linux and macOS and with pinned/fixed-frequency CPUs; add compare workloads for graph and task graphs where a fair equivalent exists.
 5. E2 follow-ups: E2b on a different machine (independent confirmation), E3 grain sweep.

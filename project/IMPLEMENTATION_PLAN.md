@@ -34,7 +34,7 @@ This plan was written at the start of development and annotated as work progress
 | 3b Benchmarking | AtlasBench framework, 22 workloads, scripts | done |
 | 4 Continuous validation | build + tests after each module, stress repetition of concurrency tests | done (local GCC only) |
 | 5 Public infrastructure | docs site, website, GitHub templates/workflows, research | done |
-| 6 Final audit | FINAL_AUDIT.md + four audit reports | done |
+| 6 Final audit | reports/FINAL_AUDIT.md + four audit reports | done |
 | 7 Release preparation | checklist, release notes draft, install verification | done (publication requires owner authorization) |
 
 See [TASKS.md](TASKS.md) for the detailed task list and remaining work.

@@ -29,15 +29,15 @@
 |---|---|---|---|
 | G1 | FetchContent works but is not documented anywhere | `docs/installation/index.md`, README | The most common way C++ users try a library is invisible |
 | G2 | Not on any package manager | `docs/known_limitations.md` | Excludes vcpkg/Conan users entirely |
-| G3 | Task-spawn and fork-join overhead is 2–6× worse than oneTBB **and grows with thread count**. Every task heap-allocates; queues are lock-based | `PERFORMANCE_REPORT.md`, `known_limitations.md` | Disqualifies Atlas as a general task runtime until fixed |
+| G3 | Task-spawn and fork-join overhead is 2–6× worse than oneTBB **and grows with thread count**. Every task heap-allocates; queues are lock-based | `reports/PERFORMANCE_REPORT.md`, `known_limitations.md` | Disqualifies Atlas as a general task runtime until fixed |
 | G4 | GEMM is 3–6× slower than BLAS | same | Fine if stated; fatal if Atlas is pitched as a dense linear-algebra library |
-| G5 | Coverage has never been measured | `TASKS.md` | Trust gap for anyone evaluating Atlas as a dependency |
+| G5 | Coverage has never been measured | `project/TASKS.md` | Trust gap for anyone evaluating Atlas as a dependency |
 | G6 | `ROADMAP.md` v0.2.0 section is stale: CI, sanitizers and comparisons are listed as "next" but are already done | `ROADMAP.md` | Makes the project look less finished than it is (corrected alongside this document) |
 | G7 | About 20 Markdown files at the repository root (audits, plans, reports) | root | A newcomer can't find the three that matter (README, CONTRIBUTING, LICENSE) |
 | G8 | No API stability policy, no thread-safety or ownership guide, no support policy | `docs/` | Library adopters ask these questions first |
 | G9 | The `evaluator-feedback` label referenced by the evaluator program does not exist; there are no repo topics and no homepage | GitHub settings | Feedback is harder to triage; the repo is invisible in topic search |
 | G10 | `double` only, no NUMA, 32-bit vertex ids, CPU only | `known_limitations.md` | Acceptable for 0.x; matters for research users |
-| G11 | All performance evidence comes from one laptop (i7-11800H, Windows), and day-to-day variation of 10–55% has been observed | `PERFORMANCE_REPORT.md` | Claims can't be generalised; an independent rerun is needed |
+| G11 | All performance evidence comes from one laptop (i7-11800H, Windows), and day-to-day variation of 10–55% has been observed | `reports/PERFORMANCE_REPORT.md` | Claims can't be generalised; an independent rerun is needed |
 | G12 | Single maintainer | `AUTHORS.md` | Bus factor 1; this is the main risk to any "regular contributors" goal |
 
 ### Claims that lack evidence

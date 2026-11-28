@@ -20,7 +20,7 @@ Today we are releasing the first version of Atlas, an open-source (`<license>`) 
 
 **How fast is it? Honestly:**
 
-We compared Atlas with OpenMP, oneTBB, Eigen and OpenBLAS on one laptop and published the raw data (<link to PERFORMANCE_REPORT.md>). Atlas is competitive with hand-written OpenMP loops on loop-shaped workloads. It is **slower** than OpenBLAS and Eigen for dense matrix multiplication (3–6×), and slower than oneTBB for very fine-grained tasks (2–6×). If raw speed is your only criterion, use those libraries today. Atlas aims for a coherent, readable, deterministic toolkit, and we are working on the overheads.
+We compared Atlas with OpenMP, oneTBB, Eigen and OpenBLAS on one laptop and published the raw data (<link to reports/PERFORMANCE_REPORT.md>). Atlas is competitive with hand-written OpenMP loops on loop-shaped workloads. It is **slower** than OpenBLAS and Eigen for dense matrix multiplication (3–6×), and slower than oneTBB for very fine-grained tasks (2–6×). If raw speed is your only criterion, use those libraries today. Atlas aims for a coherent, readable, deterministic toolkit, and we are working on the overheads.
 
 **What we are asking for**
 

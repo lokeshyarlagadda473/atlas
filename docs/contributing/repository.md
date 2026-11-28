@@ -23,4 +23,4 @@
 | `scripts/` | build (format, tidy), test (install check), benchmark, documentation (links), release (version, package) |
 | `.github/` | workflows, issue/PR templates |
 
-Top-level documents: `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `GOVERNANCE.md`, `CHANGELOG.md`, `ROADMAP.md`, `AUTHORS.md`, `CITATION.cff`, `PROJECT_SPEC.md`, `IMPLEMENTATION_PLAN.md`, `TASKS.md`, and the audit reports (`*_AUDIT.md`, `EXTERNAL_DEVELOPER_READINESS.md`).
+Top-level documents: `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `GOVERNANCE.md`, `CHANGELOG.md`, `ROADMAP.md`, `AUTHORS.md`, `CITATION.cff`, `project/PROJECT_SPEC.md`, `project/IMPLEMENTATION_PLAN.md`, `project/TASKS.md`, and the audit reports (`*_AUDIT.md`, `reports/EXTERNAL_DEVELOPER_READINESS.md`).

@@ -1,6 +1,6 @@
 # First 30-day adoption plan (draft)
 
-Day 0 is the day the owner makes the repository public and publishes v0.1.0. Before day 0 the owner decisions in `OWNER_DECISIONS.md` (items 1–6) must be made.
+Day 0 is the day the owner makes the repository public and publishes v0.1.0. Before day 0 the owner decisions in `project/OWNER_DECISIONS.md` (items 1–6) must be made.
 
 ## Goals for the 30 days (measurable, set in advance)
 
@@ -19,7 +19,7 @@ Stars, forks and page views are recorded but are **not** adoption measures.
 **Week 0 (before day 0)**
 - Owner decisions 1–6; repository public; branch protection and private vulnerability reporting on; v0.1.0 tagged and published from a green CI run.
 - Re-run the install validation on a clean machine of each OS available to the owner.
-- Create `good first issue` issues from `TASKS.md` (5–8 small, well-described issues).
+- Create `good first issue` issues from `project/TASKS.md` (5–8 small, well-described issues).
 
 **Week 1: personal network and evaluators**
 - Invite 5–8 people personally (colleagues, classmates, instructors) to the evaluator program. No coaching; collect reports.

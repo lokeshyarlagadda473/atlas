@@ -7,6 +7,8 @@
 | 0.1.x | Yes (latest patch release) |
 | < 0.1 | No |
 
+After a new minor release, the previous minor line receives security fixes for 3 months. See the [support policy](docs/policies/support.md).
+
 ## Reporting a vulnerability
 
 **Do not open a public issue for security problems.**

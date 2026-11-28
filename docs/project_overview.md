@@ -9,7 +9,7 @@ Atlas (Open High-Performance Computing Infrastructure) is an open-source C++20 l
 - C++ developers who want one coherent, documented set of parallel building blocks with **reproducible results** (bitwise-deterministic reductions and solvers).
 - Students and researchers studying scheduling, irregular workloads and benchmarking methodology, who need a small, readable runtime they can modify and measure.
 
-It is **not** yet a drop-in replacement for oneTBB, OpenMP, Eigen or a BLAS where raw performance is the main requirement; our own measurements show where it is behind (see `PERFORMANCE_REPORT.md`).
+It is **not** yet a drop-in replacement for oneTBB, OpenMP, Eigen or a BLAS where raw performance is the main requirement; our own measurements show where it is behind (see `reports/PERFORMANCE_REPORT.md`).
 
 ## Status (v0.1.0, first release)
 

@@ -38,7 +38,7 @@ Severity: **High**: incorrect behaviour or blocks adoption; **Medium**: design w
 
 ## Verification of fixes
 
-After A-1 to A-7 were applied, the full suite was rebuilt and run: all tests pass. The concurrency and regression labels were repeated 50×. Results are in `QUALITY_AUDIT.md`.
+After A-1 to A-7 were applied, the full suite was rebuilt and run: all tests pass. The concurrency and regression labels were repeated 50×. Results are in `reports/QUALITY_AUDIT.md`.
 
 ## Scalability limitations (by design in v0.1)
 

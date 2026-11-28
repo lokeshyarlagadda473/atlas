@@ -1,6 +1,6 @@
 # Launch materials (DRAFTS: not sent, not posted)
 
-Everything in this directory is a draft for the project owner to review, edit and approve message by message. Nothing here has been sent to anyone or posted anywhere. See `OWNER_DECISIONS.md`, item 9.
+Everything in this directory is a draft for the project owner to review, edit and approve message by message. Nothing here has been sent to anyone or posted anywhere. See `project/OWNER_DECISIONS.md`, item 9.
 
 | File | Purpose |
 |---|---|

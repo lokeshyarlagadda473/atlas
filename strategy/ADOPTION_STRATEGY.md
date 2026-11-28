@@ -32,7 +32,7 @@
 
 - No mass or generic messages; every outreach message is personal and sent by the owner.
 - No star requests or incentives tied to stars.
-- No performance claims beyond what `PERFORMANCE_REPORT.md` supports, always with machine and configuration.
+- No performance claims beyond what `reports/PERFORMANCE_REPORT.md` supports, always with machine and configuration.
 - No organisation or person named as a user without written consent.
 - Public-facing contact arrangements and outreach reviewed by a trusted adult where appropriate; no personal contact details in the repository.
 

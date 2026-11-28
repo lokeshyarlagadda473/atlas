@@ -30,7 +30,16 @@ cmake --build --preset release
 ctest --preset release
 ```
 
-Install and use from another CMake project:
+Use it from your own CMake project without installing anything (FetchContent):
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(atlas GIT_REPOSITORY https://github.com/lokeshyarlagadda473/atlas.git GIT_TAG v0.1.0 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(atlas)
+target_link_libraries(my_app PRIVATE Atlas::atlas)
+```
+
+Or install it and use `find_package`:
 
 ```sh
 cmake --install build/release --prefix /path/to/install
@@ -71,13 +80,16 @@ research/        research questions, experiment configs/scripts, reports
 docs/            MkDocs documentation site (+ Doxygen API config)
 website/         static project website (python website/build.py)
 scripts/         build, test, benchmark, documentation and release helpers
+reports/         performance, quality, security and research reports (evidence)
+strategy/        product positioning, v0.2.0 plan, adoption and education plans
+project/         task list, owner decisions, original spec and plan
 cmake/           CMake modules and package configuration
 .github/         CI workflows, issue and PR templates
 ```
 
 ## Performance claims
 
-Atlas publishes only numbers it has measured, with the raw samples and machine metadata alongside ([benchmarks/results/](benchmarks/results/)). A first comparison against OpenMP, oneTBB, Eigen and OpenBLAS (one laptop, medium sizes) is in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md): Atlas is behind the specialised libraries on dense GEMM and on fork–join/task overhead, and comparable to hand-written OpenMP loops on loop-shaped workloads. Kokkos was not compared. Atlas makes no claim to outperform any of them in general.
+Atlas publishes only numbers it has measured, with the raw samples and machine metadata alongside ([benchmarks/results/](benchmarks/results/)). A first comparison against OpenMP, oneTBB, Eigen and OpenBLAS (one laptop, medium sizes) is in [reports/PERFORMANCE_REPORT.md](reports/PERFORMANCE_REPORT.md): Atlas is behind the specialised libraries on dense GEMM and on fork–join/task overhead, and comparable to hand-written OpenMP loops on loop-shaped workloads. Kokkos was not compared. Atlas makes no claim to outperform any of them in general.
 
 ## Try it and tell us
 

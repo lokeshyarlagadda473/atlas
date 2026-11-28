@@ -1,6 +1,6 @@
 // Regression tests R-010 ... R-020, found by the release-readiness audit.
 // Each of these failed on the code as it was before the audit; see
-// QUALITY_AUDIT.md for the defect each one guards against.
+// reports/QUALITY_AUDIT.md for the defect each one guards against.
 
 #include <atomic>
 #include <cmath>

@@ -71,7 +71,7 @@ Scope: single machine, GCC on Windows (MinGW libgomp), medium sizes. Ratio > 1 m
 ### Reading the table honestly
 
 - **Dense and sparse kernels.** Atlas's GEMM is a portable cache-blocked kernel, 3–6× slower than OpenBLAS and Eigen on this CPU at 8 threads or fewer. Atlas should not be presented as a BLAS replacement. SpMV and CG against the external libraries show no uniform winner: ratios 0.3–1.4 depending on thread count and library.
-- **Runtime overheads.** oneTBB's scheduler is faster than Atlas's for fork–join and task spawning here (roughly 2–6×) and for the irregular `parallel_for` with its dynamic partitioners (1.2–1.5×). Atlas's task-spawn and fork–join times *grow* with thread count (task spawn: 58 ms at 1 thread, 154 ms at 16), which points to contention on submission or wake-up paths. This is the most actionable finding and is recorded in `TASKS.md`; the cause has **not** been diagnosed.
+- **Runtime overheads.** oneTBB's scheduler is faster than Atlas's for fork–join and task spawning here (roughly 2–6×) and for the irregular `parallel_for` with its dynamic partitioners (1.2–1.5×). Atlas's task-spawn and fork–join times *grow* with thread count (task spawn: 58 ms at 1 thread, 154 ms at 16), which points to contention on submission or wake-up paths. This is the most actionable finding and is recorded in `project/TASKS.md`; the cause has **not** been diagnosed.
 - **Where Atlas does well.** Against hand-written OpenMP loops for loop-shaped workloads (AXPY, reduction, irregular loops), against libgomp's fork–join on MinGW, and OpenMP tasks at ≥ 4 threads. The OpenMP numbers are specific to MinGW's libgomp and say nothing about OpenMP on Linux or MSVC.
 - No result here supports a general claim that Atlas is faster than oneTBB, OpenMP or Eigen. Only the specific, machine-bound statements in the table are supported.
 
@@ -104,7 +104,7 @@ An earlier attempt the same day recorded a stale commit id and is kept under `su
 
 ## Earlier Atlas-only results
 
-`PERFORMANCE_AUDIT.md` and `benchmarks/results/*_default-suite/` hold the Atlas-versus-own-sequential-baseline suite from the
+`reports/PERFORMANCE_AUDIT.md` and `benchmarks/results/*_default-suite/` hold the Atlas-versus-own-sequential-baseline suite from the
 build phase. Those numbers predate the audit fixes; the release benchmark above supersedes them.
 
 ## Threats to validity

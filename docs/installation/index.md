@@ -11,7 +11,7 @@
 | Network | only when building tests | GoogleTest 1.15.2 is downloaded and verified by SHA-256 |
 
 !!! warning "Verification status"
-    v0.1.0 has been built and tested locally with **GCC 14.2 (MSYS2 UCRT64) on Windows 11**. Linux (GCC, Clang), macOS (Apple Clang) and MSVC configurations are defined in CI but had not been executed at the time of the v0.1.0 audit. See `FINAL_AUDIT.md`.
+    v0.1.0 has been built and tested locally with **GCC 14.2 (MSYS2 UCRT64) on Windows 11**. Linux (GCC, Clang), macOS (Apple Clang) and MSVC configurations are defined in CI but had not been executed at the time of the v0.1.0 audit. See `reports/FINAL_AUDIT.md`.
 
 ## Build from source
 
@@ -65,6 +65,28 @@ target_link_libraries(my_app PRIVATE Atlas::atlas)
 Configure with `-DCMAKE_PREFIX_PATH=/opt/atlas`. Individual components are available as `Atlas::core`, `Atlas::memory`, `Atlas::runtime`, `Atlas::profiling`, `Atlas::compute`, `Atlas::graph` and `Atlas::backend`; their dependencies are linked transitively.
 
 The repository's `scripts/test/install_test.py --prefix /opt/atlas` performs exactly this check with a throw-away project.
+
+## Use with FetchContent (no install step)
+
+The quickest way to try Atlas from your own CMake project. CMake downloads and builds the library alongside your code; Atlas's tests, examples and benchmarks stay off.
+
+```cmake
+cmake_minimum_required(VERSION 3.21)
+project(my_app CXX)
+
+include(FetchContent)
+FetchContent_Declare(atlas
+  GIT_REPOSITORY https://github.com/lokeshyarlagadda473/atlas.git
+  GIT_TAG        v0.1.0
+  GIT_SHALLOW    TRUE)
+FetchContent_MakeAvailable(atlas)
+
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE Atlas::atlas)
+target_compile_features(my_app PRIVATE cxx_std_20)
+```
+
+A complete project is in [`examples/fetchcontent`](https://github.com/lokeshyarlagadda473/atlas/tree/main/examples/fetchcontent) and is built in CI on Linux, macOS and Windows. To use a local checkout instead of downloading, configure with `-DFETCHCONTENT_SOURCE_DIR_ATLAS=/path/to/atlas`.
 
 ## Use as a subproject
 

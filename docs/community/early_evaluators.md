@@ -50,7 +50,7 @@ Please time each step roughly. "It took 40 minutes because X" is the most useful
 
 ## How the program is run (for maintainers)
 
-1. **Recruit** through the channels in `launch/outreach_channels.md`, only after the owner approves outreach (see `OWNER_DECISIONS.md`). Aim for diversity of OS (at least Linux, macOS and Windows), compiler, and background (HPC, scientific computing, systems, students).
+1. **Recruit** through the channels in `launch/outreach_channels.md`, only after the owner approves outreach (see `project/OWNER_DECISIONS.md`). Aim for diversity of OS (at least Linux, macOS and Windows), compiler, and background (HPC, scientific computing, systems, students).
 2. **Do not coach.** Point evaluators to the documents; if they get stuck, ask them to file the problem as an issue and record whether help was needed.
 3. **Log** each evaluator in a private log (spreadsheet or a private repository issue) with: pseudonym, date, OS/compiler, status (independent/assisted/incomplete), time to first successful build, report link. Do not commit personal data to the public repository.
 4. **Triage** every report within 7 days: create issues labelled `evaluator-feedback`, fix blocking install problems first.

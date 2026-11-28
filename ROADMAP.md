@@ -11,14 +11,9 @@ This roadmap separates what **exists** from what is **planned**. Planned items a
 - Profiling, CPU backend abstraction, AtlasBench with 22 verified workloads.
 - Tests, examples, documentation site, website, research templates, CI workflows, CMake package.
 
-## 🔧 Next: v0.2.0 (focus: hardening and external validation)
+## 🔧 Next: v0.2.0 (focus: usability, reliability, adoption)
 
-1. Run CI on all platforms (Linux GCC/Clang, macOS Clang, Windows MSVC) and fix what it finds. *v0.1.0 was built and tested locally only with GCC 14 on Windows.*
-2. ThreadSanitizer and ASan/UBSan clean runs on Linux (configured, not yet executed).
-3. External developer trials: at least three independent developers install Atlas and report friction.
-4. Packaging: vcpkg and Conan recipes (not yet published anywhere).
-5. Baseline comparisons against established libraries (OpenMP loops, oneTBB `parallel_for`, Eigen SpMV/CG) with published methodology.
-6. 32-bit sparse index option for CSR (reduces SpMV memory traffic).
+The detailed, prioritised plan is [strategy/V0.2.0_PLAN.md](strategy/V0.2.0_PLAN.md). In short: documented and CI-tested FetchContent, a vcpkg port, fixing the task-spawn/fork-join overhead, coverage measurement, API-stability/support and thread-safety documentation, and whatever the first independent evaluators find. (Multi-platform CI, sanitizer runs and the external comparisons listed here previously were completed for v0.1.0.)
 
 ## 🔭 Planned (later 0.x)
 

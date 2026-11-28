@@ -57,8 +57,8 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 
 - ✅ Version single-sourced in CMake; `check_version.py`; release notes draft; release checklist; packaging script
 - ✅ Clean-copy build and install/consume test
-- ⬜ Owner decisions: repository URL, contacts, authors (see docs/contributing/release.md)
-- ⬜ Publish (tag, push, release, deploy) — requires explicit owner authorization
+- ✅ Owner decisions: repository URL, contacts, authors (2026-11-27)
+- ✅ Published v0.1.0: public repo, tag, release, website (2026-11-27)
 
 ## Prioritized remaining work
 

@@ -102,3 +102,9 @@ I committed this change before you had approved it, because CI had to run on it 
 **Implications.** Outreach is externally visible and speaks for the project; recipients should be chosen by you. Messages contain no invented endorsements, users or affiliations, and should stay that way.
 
 **Recommendation.** Start with the early evaluator program (10 developers) before any broad announcement, so the first public impression is backed by outside installs. Approve each channel and message individually.
+
+---
+
+## Status update (2026-11-27)
+
+Decided and done: 1 license (Apache-2.0), 2 authors, 3 contacts (no e-mail published), 4 URL, 5 public, 6 v0.1.0 tagged and released, 7 website on GitHub Pages, 8 Actions pins approved. History rewritten to a noreply author e-mail before going public. **Open: 9 outreach** — drafts in `launch/`, nothing sent.

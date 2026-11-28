@@ -34,7 +34,7 @@ Status legend: ✅ done and verified · 🟡 done, verification pending outside 
 - ✅ CI on every platform passed on commit 670696e (private repo): Linux GCC 13 and Clang 18, Windows MSVC, macOS (macos-15, Apple Clang), ASan+UBSan, TSan, clang-tidy, clang-format 19.1.5, docs, install-and-consume, benchmark smoke. Commits after 670696e have **not** been through CI yet (see the final report)
 - ✅ Independent numerical references, property-based tests, parser fuzz-lite, JSON validity, mutation sanity checks
 - ✅ libFuzzer targets + bounded `Fuzz` workflow; corpus replay in every build
-- ✅ Coverage measurement (CI job, 94.5% lines / 88.9% branches, 2026-11-27) · ⬜ continuous fuzzing · ⬜ tests for the uncovered solver-failure, cancellation-skip and `Arena` move-assignment paths
+- ✅ Coverage measurement (CI job, 93.4% lines / 88.2% branches on Linux, 2026-11-27) · ⬜ continuous fuzzing · ⬜ tests for the uncovered solver-failure, cancellation-skip and `Arena` move-assignment paths
 
 ## Stage 5: Public-facing infrastructure
 

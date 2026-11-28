@@ -28,7 +28,7 @@ These come from one laptop (Intel i7-11800H, Windows, GCC 14) and may differ on 
 
 ## Quality and security
 
-- Code coverage was first measured on 2026-11-27: 94.5% of lines and 88.9% of branches in library code (details and the known uncovered paths in `reports/QUALITY_AUDIT.md`). CI reports it on every push.
+- Code coverage was first measured on 2026-11-27: 93.4% of lines and 88.2% of branches in library code on Linux CI (94.5% / 88.9% locally on Windows) (details and the known uncovered paths in `reports/QUALITY_AUDIT.md`). CI reports it on every push.
 - Parsers (Matrix Market, edge lists, configuration files) have regression tests, a corpus-replay test, and a libFuzzer setup with bounded CI runs (see `reports/SECURITY_REVIEW.md` for exactly what has run). Treat files from untrusted sources with care and cap sizes before calling Atlas.
 - No one outside the founding team has installed Atlas yet. The early evaluator program (`docs/community/early_evaluators.md`) exists to change that.
 

@@ -6,7 +6,7 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ### Added
 - FetchContent support documented, with `examples/fetchcontent` built in CI on Linux, macOS and Windows.
-- Line and branch coverage measured in CI (`coverage` job, HTML report artifact). First measurement: 94.5% lines, 88.9% branches.
+- Line and branch coverage measured in CI (`coverage` job, HTML report artifact). First measurement: 93.4% lines, 88.2% branches (CI, Linux GCC 13); 94.5% / 88.9% locally on Windows GCC 14.
 - API stability and support policies (`docs/policies/`).
 - Strategy and v0.2.0 planning documents (`strategy/`).
 

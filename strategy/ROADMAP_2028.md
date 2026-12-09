@@ -1,5 +1,7 @@
 # Roadmap to March 2028
 
+> **Monthly detail now lives in [`ecosystem/INTERNATIONAL_ROADMAP.md`](../ecosystem/INTERNATIONAL_ROADMAP.md)** (from 2026-12-08), including the decision gates. The assumptions below still apply.
+
 The March 2028 targets are **moonshots chosen by the owner**, not forecasts. This document shows (1) a month-by-month plan, (2) checkpoints that tell us early whether the moonshot path is still alive, and (3) the assumptions each target needs. Definitions are in `METRICS_DEFINITIONS.md`. Starting point on 2026-11-27: every metric is **0**.
 
 ## Two tracks

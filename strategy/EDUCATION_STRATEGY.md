@@ -1,5 +1,7 @@
 # Atlas Learning Track (education strategy)
 
+> **Superseded in structure by [`ecosystem/ATLAS_ACADEMY.md`](../ecosystem/ATLAS_ACADEMY.md)** (eight modules, from 2026-12-08). The principles below (self-paced, autograded, instructor-independent, aggregate-only counting) still apply.
+
 **Why education:** Atlas is small (~7,000 lines of library code), fully tested, documented with architecture decision records, and comes with a verified benchmarking methodology. Very few HPC code bases are this readable. The Learning Track teaches parallel programming *with* and *by reading* Atlas, and must work without the owner running cohorts.
 
 ## Structure: 7 self-paced modules, each about 4–6 hours

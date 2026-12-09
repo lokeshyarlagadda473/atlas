@@ -82,8 +82,8 @@ class CancellationBySchedule : public ::testing::TestWithParam<Schedule> {};
 TEST_P(CancellationBySchedule, CancelBeforeChunksStartSkipsThemAndThrows) {
   ThreadPool pool({.num_threads = 4});
   CancellationSource source;
-  const ExecutionPolicy policy(pool,
-                               {.schedule = GetParam(), .grain = 16, .cancellation = source.token()});
+  const ExecutionPolicy policy(
+      pool, {.schedule = GetParam(), .grain = 16, .cancellation = source.token()});
   std::atomic<std::size_t> visited{0};
   try {
     parallel_for(policy, 0, 1 << 16, [&](std::size_t) {
@@ -101,8 +101,8 @@ TEST_P(CancellationBySchedule, AlreadyCancelledTokenRunsNothing) {
   ThreadPool pool({.num_threads = 4});
   CancellationSource source;
   source.cancel();
-  const ExecutionPolicy policy(pool,
-                               {.schedule = GetParam(), .grain = 16, .cancellation = source.token()});
+  const ExecutionPolicy policy(
+      pool, {.schedule = GetParam(), .grain = 16, .cancellation = source.token()});
   std::atomic<std::size_t> visited{0};
   EXPECT_THROW(parallel_for(policy, 0, 4096, [&](std::size_t) { visited.fetch_add(1); }),
                AtlasError);
@@ -112,7 +112,9 @@ TEST_P(CancellationBySchedule, AlreadyCancelledTokenRunsNothing) {
 INSTANTIATE_TEST_SUITE_P(AllSchedules, CancellationBySchedule,
                          ::testing::Values(Schedule::static_block, Schedule::dynamic,
                                            Schedule::guided, Schedule::recursive),
-                         [](const ::testing::TestParamInfo<Schedule>& p) { return std::string(to_string(p.param)); });
+                         [](const ::testing::TestParamInfo<Schedule>& p) {
+                           return std::string(to_string(p.param));
+                         });
 
 // --- Arena move assignment ---------------------------------------------------
 

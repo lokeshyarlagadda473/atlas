@@ -39,11 +39,14 @@ nav:
   - Project overview: project_overview.md
   - Getting started:
       - Overview: getting_started/index.md
+      - 10-minute quickstart: getting_started/quickstart.md
       - First-time developer guide: getting_started/first_time_developer.md
       - Installation: installation/index.md
       - Your first program: getting_started/first_program.md
       - Troubleshooting: troubleshooting.md
-      - Known limitations: known_limitations.md
+      - Known limitations and reproducibility: known_limitations.md
+      - Thread-safety guide: guides/thread_safety.md
+      - Roadmap: roadmap.md
   - Policies:
       - API stability: policies/api_stability.md
       - Support: policies/support.md

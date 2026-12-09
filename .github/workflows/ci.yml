@@ -127,6 +127,32 @@ jobs:
           exe=$(find build/fc -name 'fetch_consumer' -o -name 'fetch_consumer.exe' | head -n1)
           "$exe"
 
+  vcpkg-port:
+    name: vcpkg overlay port (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install atlas-hpc from the overlay port
+        shell: bash
+        run: |
+          VCPKG="${VCPKG_INSTALLATION_ROOT}/vcpkg"
+          "$VCPKG" install atlas-hpc --overlay-ports="${GITHUB_WORKSPACE}/ports" --clean-after-build
+      - name: Build examples/consumer against the vcpkg package
+        shell: bash
+        run: |
+          cmake -S examples/consumer -B build/vc -DCMAKE_BUILD_TYPE=Release "-DCMAKE_TOOLCHAIN_FILE=${VCPKG_INSTALLATION_ROOT}/scripts/buildsystems/vcpkg.cmake"
+          cmake --build build/vc --config Release
+      - name: Run
+        shell: bash
+        run: |
+          exe=$(find build/vc -name 'atlas_consumer' -o -name 'atlas_consumer.exe' -o -name 'consumer' -o -name 'consumer.exe' | head -n1)
+          echo "running $exe"; "$exe"
+
   compare-smoke:
     name: Comparison suite correctness (Linux; not a performance measurement)
     runs-on: ubuntu-24.04

@@ -53,7 +53,7 @@ atlas_add_test(atlas_test_reference numerical numerical/test_reference.cpp)
 atlas_add_test(atlas_test_properties_numeric numerical numerical/test_properties_numeric.cpp)
 atlas_add_test(atlas_test_integration integration integration/test_integration.cpp)
 atlas_add_test(atlas_test_regression regression regression/test_regression.cpp
-                regression/test_audit_regressions.cpp)
+                regression/test_audit_regressions.cpp regression/test_coverage_gaps.cpp)
 
 # Fuzz-target corpus replay (all compilers). Coverage-guided fuzzing itself is
 # built separately with ATLAS_BUILD_FUZZERS (see tests/fuzz/CMakeLists.txt).

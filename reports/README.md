@@ -12,3 +12,4 @@ Evidence documents behind the v0.1.0 release. Each states its date, machine and 
 | [ARCHITECTURE_AUDIT.md](ARCHITECTURE_AUDIT.md) | Architecture review |
 | [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md) | Build-phase performance audit (superseded by the performance report) |
 | [EXTERNAL_DEVELOPER_READINESS.md](EXTERNAL_DEVELOPER_READINESS.md) | Readiness for outside developers |
+| [TASK_OVERHEAD_LINUX_PERF.md](TASK_OVERHEAD_LINUX_PERF.md) | Linux `perf` profile of task-startup overhead (Dec 2026) |

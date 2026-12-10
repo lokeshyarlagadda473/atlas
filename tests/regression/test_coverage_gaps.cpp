@@ -5,6 +5,7 @@
 #include <atomic>
 #include <cmath>
 #include <limits>
+#include <memory>
 #include <utility>
 
 #include <gtest/gtest.h>
@@ -13,6 +14,7 @@
 #include "atlas/core/error.hpp"
 #include "atlas/memory/arena.hpp"
 #include "atlas/runtime/parallel.hpp"
+#include "atlas/runtime/task.hpp"
 #include "atlas/runtime/thread_pool.hpp"
 
 using namespace atlas;
@@ -147,4 +149,56 @@ TEST(ArenaMoveAssign, SelfMoveIsANoOp) {
   memory::Arena& alias = arena;
   arena = std::move(alias);
   EXPECT_EQ(arena.bytes_used(), used);
+}
+
+// --- Task small-buffer storage ------------------------------------------------
+
+namespace {
+struct Counted {
+  static inline int alive = 0;
+  int* hits;
+  explicit Counted(int* h) : hits(h) { ++alive; }
+  Counted(const Counted& o) : hits(o.hits) { ++alive; }
+  Counted(Counted&& o) noexcept : hits(o.hits) { ++alive; }
+  Counted& operator=(const Counted&) = delete;
+  Counted& operator=(Counted&&) = delete;
+  ~Counted() { --alive; }
+  void operator()() const { ++*hits; }
+};
+struct Big {
+  Counted c;
+  char pad[256] = {};
+  void operator()() const { c(); }
+};
+}  // namespace
+
+TEST(TaskStorage, InlineAndHeapCallablesRunMoveAndDestroyOnce) {
+  int hits = 0;
+  {
+    Task small(Counted{&hits});
+    Task big(Big{Counted{&hits}});
+    EXPECT_EQ(Counted::alive, 2);
+    Task moved_small(std::move(small));
+    Task moved_big(std::move(big));
+    EXPECT_FALSE(small.valid());  // NOLINT(bugprone-use-after-move)
+    EXPECT_FALSE(big.valid());    // NOLINT(bugprone-use-after-move)
+    EXPECT_EQ(Counted::alive, 2);
+    moved_small();
+    moved_big();
+    EXPECT_EQ(hits, 2);
+    moved_small = std::move(moved_big);  // destroys the small callable
+    EXPECT_EQ(Counted::alive, 1);
+    moved_small();
+    EXPECT_EQ(hits, 3);
+  }
+  EXPECT_EQ(Counted::alive, 0);
+}
+
+TEST(TaskStorage, MoveOnlyCaptureWorks) {
+  auto p = std::make_unique<int>(5);
+  int out = 0;
+  Task t([q = std::move(p), &out] { out = *q; });
+  Task u(std::move(t));
+  u();
+  EXPECT_EQ(out, 5);
 }

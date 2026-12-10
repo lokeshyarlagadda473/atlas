@@ -85,6 +85,124 @@ class WorkQueue {
   std::uint64_t peak_ = 0;
 };
 
+/// Chase–Lev work-stealing deque (Chase & Lev, SPAA 2005), with the C11
+/// memory orderings of Lê, Pop, Cohen & Zappa Nardelli (PPoPP 2013), made
+/// slightly stronger (seq_cst on top/bottom instead of standalone fences) so
+/// ThreadSanitizer can model it. Only the owning worker may push() and pop();
+/// any thread may steal(). Elements are raw Task callables (one word each,
+/// see detail::TaskAccess). Retired arrays are kept until destruction, so a
+/// thief that read an old array pointer never touches freed memory.
+/// See docs/architecture/decisions/0005-chase-lev-deques.md.
+class ChaseLevDeque {
+ public:
+  ChaseLevDeque() {
+    arrays_.push_back(std::make_unique<Array>(kInitialCapacity));
+    array_.store(arrays_.back().get(), std::memory_order_relaxed);
+  }
+  ChaseLevDeque(const ChaseLevDeque&) = delete;
+  ChaseLevDeque& operator=(const ChaseLevDeque&) = delete;
+  ~ChaseLevDeque() {
+    while (void* p = pop()) {
+      (void)detail::TaskAccess::adopt(p);  // destroys the callable
+    }
+  }
+
+  /// Owner only.
+  void push(void* item) {
+    const std::int64_t b = bottom_.load(std::memory_order_relaxed);
+    const std::int64_t t = top_.load(std::memory_order_acquire);
+    Array* a = array_.load(std::memory_order_relaxed);
+    if (b - t > a->capacity - 1) {
+      a = grow(a, b, t);
+    }
+    a->put(b, item);
+    bottom_.store(b + 1, std::memory_order_release);
+    const auto depth = static_cast<std::uint64_t>(b + 1 - t);
+    if (depth > peak_.load(std::memory_order_relaxed)) {
+      peak_.store(depth, std::memory_order_relaxed);
+    }
+  }
+
+  /// Owner only. Newest first; nullptr when empty.
+  void* pop() {
+    const std::int64_t b = bottom_.load(std::memory_order_relaxed) - 1;
+    Array* a = array_.load(std::memory_order_relaxed);
+    bottom_.store(b, std::memory_order_seq_cst);
+    std::int64_t t = top_.load(std::memory_order_seq_cst);
+    if (t > b) {
+      bottom_.store(b + 1, std::memory_order_relaxed);
+      return nullptr;
+    }
+    void* item = a->get(b);
+    if (t == b) {
+      // Last element: race the thieves for it.
+      if (!top_.compare_exchange_strong(t, t + 1, std::memory_order_seq_cst,
+                                        std::memory_order_relaxed)) {
+        item = nullptr;
+      }
+      bottom_.store(b + 1, std::memory_order_relaxed);
+    }
+    return item;
+  }
+
+  /// Any thread. Oldest first; nullptr when empty or when another thief won.
+  void* steal() {
+    std::int64_t t = top_.load(std::memory_order_seq_cst);
+    const std::int64_t b = bottom_.load(std::memory_order_seq_cst);
+    if (t >= b) {
+      return nullptr;
+    }
+    Array* a = array_.load(std::memory_order_acquire);
+    void* item = a->get(t);
+    if (!top_.compare_exchange_strong(t, t + 1, std::memory_order_seq_cst,
+                                      std::memory_order_relaxed)) {
+      return nullptr;
+    }
+    return item;
+  }
+
+  std::uint64_t peak() const { return peak_.load(std::memory_order_relaxed); }
+  void reset_peak() {
+    const std::int64_t n =
+        bottom_.load(std::memory_order_relaxed) - top_.load(std::memory_order_relaxed);
+    peak_.store(n > 0 ? static_cast<std::uint64_t>(n) : 0, std::memory_order_relaxed);
+  }
+
+ private:
+  static constexpr std::int64_t kInitialCapacity = 256;
+
+  struct Array {
+    explicit Array(std::int64_t cap)
+        : capacity(cap),
+          slots(std::make_unique<std::atomic<void*>[]>(static_cast<std::size_t>(cap))) {}
+    void* get(std::int64_t i) const noexcept {
+      return slots[static_cast<std::size_t>(i & (capacity - 1))].load(std::memory_order_relaxed);
+    }
+    void put(std::int64_t i, void* p) noexcept {
+      slots[static_cast<std::size_t>(i & (capacity - 1))].store(p, std::memory_order_relaxed);
+    }
+    std::int64_t capacity;
+    std::unique_ptr<std::atomic<void*>[]> slots;
+  };
+
+  Array* grow(Array* old, std::int64_t b, std::int64_t t) {
+    auto bigger = std::make_unique<Array>(old->capacity * 2);
+    for (std::int64_t i = t; i < b; ++i) {
+      bigger->put(i, old->get(i));
+    }
+    Array* raw = bigger.get();
+    arrays_.push_back(std::move(bigger));  // old array stays alive for thieves
+    array_.store(raw, std::memory_order_release);
+    return raw;
+  }
+
+  alignas(cache_line_size) std::atomic<std::int64_t> top_{0};
+  alignas(cache_line_size) std::atomic<std::int64_t> bottom_{0};
+  std::atomic<Array*> array_{nullptr};
+  std::atomic<std::uint64_t> peak_{0};
+  std::vector<std::unique_ptr<Array>> arrays_;  // owner only (and destructor)
+};
+
 /// Per-worker counters, padded to a cache line to avoid false sharing.
 struct alignas(cache_line_size) WorkerCounters {
   std::atomic<std::uint64_t> executed{0};
@@ -105,7 +223,8 @@ struct alignas(cache_line_size) WorkerCounters {
 };
 
 struct alignas(cache_line_size) Worker {
-  WorkQueue queue;
+  ChaseLevDeque deque;  // tasks spawned by this worker (lock-free)
+  WorkQueue inbox;      // tasks posted from outside the pool (locked)
   WorkerCounters counters;
   std::uint64_t rng_state = 0;  // only touched by the owning thread
 };
@@ -174,12 +293,15 @@ class ThreadPool::Impl {
       // External submissions are dealt round-robin across worker deques so
       // that a burst of tasks does not serialize every worker on a single
       // queue lock (measured: docs/performance/audit.md, finding P-2).
-      const std::size_t target =
-          tls_worker_pool == owner_
-              ? tls_worker_index
-              : static_cast<std::size_t>(next_victim_.fetch_add(1, std::memory_order_relaxed) %
-                                         workers_.size());
-      workers_[target].queue.push_back(std::move(task));
+      // Only the owner may push to a Chase-Lev deque, so external
+      // submissions go to the target worker's locked inbox instead.
+      if (tls_worker_pool == owner_) {
+        workers_[tls_worker_index].deque.push(detail::TaskAccess::release(task));
+      } else {
+        const auto target = static_cast<std::size_t>(
+            next_victim_.fetch_add(1, std::memory_order_relaxed) % workers_.size());
+        workers_[target].inbox.push_back(std::move(task));
+      }
     } else {
       global_.push_back(std::move(task));
     }
@@ -274,7 +396,7 @@ class ThreadPool::Impl {
       ws.steal_attempts = w.counters.steal_attempts.load(std::memory_order_relaxed);
       ws.failed_steals = w.counters.failed_steals.load(std::memory_order_relaxed);
       ws.sleeps = w.counters.sleeps.load(std::memory_order_relaxed);
-      ws.peak_queue_depth = w.queue.peak();
+      ws.peak_queue_depth = std::max(w.deque.peak(), w.inbox.peak());
       ws.busy_time = std::chrono::nanoseconds(w.counters.busy_ns.load(std::memory_order_relaxed));
       s.tasks_executed += ws.tasks_executed;
       s.workers.push_back(ws);
@@ -285,7 +407,8 @@ class ThreadPool::Impl {
   void reset_stats() {
     for (auto& w : workers_) {
       w.counters.reset();
-      w.queue.reset_peak();
+      w.deque.reset_peak();
+      w.inbox.reset_peak();
     }
     global_.reset_peak();
     submitted_ = 0;
@@ -335,6 +458,14 @@ class ThreadPool::Impl {
     return got;
   }
 
+  bool take_from_victim(std::size_t victim, Task& task) {
+    if (void* p = workers_[victim].deque.steal()) {
+      task = detail::TaskAccess::adopt(p);
+      return true;
+    }
+    return workers_[victim].inbox.pop_front(task);
+  }
+
   bool steal(std::size_t self, Task& task, bool& stolen) {
     const std::size_t n = workers_.size();
     if (n <= 1) {
@@ -348,7 +479,7 @@ class ThreadPool::Impl {
         continue;
       }
       relaxed_add(counters.steal_attempts);
-      if (workers_[victim].queue.pop_front(task)) {
+      if (take_from_victim(victim, task)) {
         // Counted at acquisition (before the task runs) so the count is
         // visible to anyone synchronizing with the task's completion.
         relaxed_add(counters.stolen);
@@ -365,7 +496,11 @@ class ThreadPool::Impl {
     if (options_.scheduler == SchedulerKind::central_queue) {
       return consumed(global_.pop_front(task));
     }
-    if (workers_[self].queue.pop_back(task)) {
+    if (void* p = workers_[self].deque.pop()) {
+      task = detail::TaskAccess::adopt(p);
+      return consumed(true);
+    }
+    if (workers_[self].inbox.pop_front(task)) {
       return consumed(true);
     }
     if (global_.pop_front(task)) {
@@ -379,8 +514,8 @@ class ThreadPool::Impl {
       return consumed(true);
     }
     if (options_.scheduler == SchedulerKind::work_stealing) {
-      for (auto& w : workers_) {
-        if (w.queue.pop_front(task)) {
+      for (std::size_t i = 0; i < workers_.size(); ++i) {
+        if (take_from_victim(i, task)) {
           return consumed(true);
         }
       }

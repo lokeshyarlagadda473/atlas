@@ -10,6 +10,10 @@
 
 namespace atlas::runtime {
 
+namespace detail {
+struct TaskAccess;
+}
+
 class Task {
  public:
   Task() noexcept = default;
@@ -32,6 +36,7 @@ class Task {
   void operator()() { impl_->call(); }
 
  private:
+  friend struct detail::TaskAccess;
   struct Concept {
     virtual ~Concept() = default;
     virtual void call() = 0;
@@ -46,5 +51,18 @@ class Task {
 
   std::unique_ptr<Concept> impl_;
 };
+
+namespace detail {
+/// Runtime-internal: moves a Task's callable in and out of a raw pointer so
+/// lock-free queues can store one word per task without a second allocation.
+struct TaskAccess {
+  [[nodiscard]] static void* release(Task& t) noexcept { return t.impl_.release(); }
+  [[nodiscard]] static Task adopt(void* p) noexcept {
+    Task t;
+    t.impl_.reset(static_cast<Task::Concept*>(p));
+    return t;
+  }
+};
+}  // namespace detail
 
 }  // namespace atlas::runtime

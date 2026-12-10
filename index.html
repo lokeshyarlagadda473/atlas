@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas · Open High-Performance Computing Infrastructure</title>
+<meta name="description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atlas · Open High-Performance Computing Infrastructure">
+<meta property="og:description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/index.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="26" height="26">Atlas <small>v0.1.0</small></a>
+  <nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="platform.html">Platform</a><a href="docs/index.html">Docs</a><a href="research.html">Research</a><a href="benchmarks.html">Benchmarks</a><a href="community.html">Community</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+</div></header>
+<main id="content"><div class="wrap">
+
+<h1>Parallel computing infrastructure you can read, test and measure.</h1>
+<p class="lead">Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.</p>
+<div class="status">
+  <span class="pill ok">v0.1.0 · first release</span>
+  <span class="pill">C++20 · CMake</span>
+  <span class="pill">CPU multicore</span>
+  <span class="pill">Apache-2.0</span>
+</div>
+<div class="actions">
+  <a class="btn primary" href="docs/installation/index.html">Install</a>
+  <a class="btn" href="docs/getting_started/first_program.html">First program</a>
+  <a class="btn" href="benchmarks.html">Measured results</a>
+</div>
+<pre><code>cmake --preset release
+cmake --build --preset release
+ctest --preset release</code></pre>
+
+<h2>What Atlas provides today</h2>
+<div class="grid">
+  <div class="card"><span class="tag">runtime</span><h3>Work-stealing thread pool</h3><p>Futures, task groups, cancellation, four loop schedules and DAG task graphs with critical-path reports.</p></div>
+  <div class="card"><span class="tag">determinism</span><h3>Reproducible reductions</h3><p>Parallel sums, norms, CG, GMRES and PageRank give bitwise-identical results for any thread count.</p></div>
+  <div class="card"><span class="tag">compute</span><h3>Sparse &amp; dense linear algebra</h3><p>CSR/CSC/COO, SpMV, blocked GEMM, Conjugate Gradient, GMRES(m), Jacobi preconditioning, Matrix Market I/O.</p></div>
+  <div class="card"><span class="tag">graph</span><h3>Graph analytics</h3><p>CSR graphs, parallel BFS, connected components, PageRank and R-MAT generation.</p></div>
+  <div class="card"><span class="tag">memory</span><h3>Allocators</h3><p>Block pools, arenas, buffer pools, aligned allocation and allocation tracking.</p></div>
+  <div class="card"><span class="tag">atlasbench</span><h3>Honest benchmarking</h3><p>22 workloads, each verified for correctness; raw samples and machine metadata are stored with every result.</p></div>
+</div>
+
+<h2>Project status</h2>
+<div class="note"><strong>Early and CPU-only.</strong> Atlas v0.1.0 has been built and tested on Windows with GCC 14. Linux, macOS and MSVC builds are configured in CI but had not been run at release-candidate time. There is no GPU or distributed backend yet. See the <a href="roadmap.html">roadmap</a>.</div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>Atlas 0.1.0 · Apache-2.0 · no tracking, no cookies</span>
+  <span>Every performance number on this site is read from stored benchmark result files.</span>
+</div></footer>
+</body>
+</html>

@@ -35,6 +35,6 @@ Level-1 vector kernels use a minimum grain of 4096 elements, and CSR SpMV uses 5
 
 An idle worker polls for new work for `spin_iterations` rounds, executing `pause` on x86 and yielding every 64 rounds. Only then does it sleep on a condition variable. This cut the end-to-end time of the `poisson_cg` example from 25.9 s to 8.4 s on the development machine (finding P-1). The trade-off is a short burst of CPU usage after work ends; set `spin_iterations = 0` to disable it.
 
-## Why lock-based deques
+## Why Chase–Lev deques
 
-See [ADR-0002](decisions/0002-lock-based-deques.md). In short: correctness is easy to reason about and check with ThreadSanitizer. Lock-free Chase–Lev deques are a candidate optimization once benchmarks show that queue operations dominate.
+Atlas started with mutex-protected deques ([ADR-0002](decisions/0002-lock-based-deques.md)). A Linux `perf` profile then showed the queue locks dominating fork–join, so worker-spawned tasks now use lock-free Chase–Lev deques ([ADR-0005](decisions/0005-chase-lev-deques.md)). Tasks posted from outside the pool go to a small locked inbox per worker.

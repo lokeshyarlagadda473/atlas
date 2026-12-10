@@ -1,8 +1,8 @@
 # ADR-0005: Lock-free Chase–Lev deques for worker-spawned tasks
 
-- Status: Proposed (accepted only if the acceptance bar below is met)
+- Status: Accepted (bar met; see `reports/CHASE_LEV_DEQUES.md`)
 - Date: 2026-12-09
-- Supersedes: [ADR-0002](0002-lock-based-deques.md), if accepted
+- Supersedes: [ADR-0002](0002-lock-based-deques.md)
 
 ## Context
 

@@ -42,9 +42,8 @@ std::optional<double> RuntimeStats::utilization() const {
 
 namespace {
 
-/// Mutex-protected deque. A lock-based queue is used deliberately: it is
-/// simple to reason about, ThreadSanitizer-friendly, and adequate for the
-/// task granularities Atlas targets (see docs/architecture/scheduler.md).
+/// Mutex-protected FIFO, used for the central queue and for per-worker
+/// inboxes of tasks posted from outside the pool (ADR-0005).
 class WorkQueue {
  public:
   void push_back(Task&& task) {

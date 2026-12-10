@@ -1,6 +1,6 @@
 # ADR-0002: Lock-based work-stealing deques
 
-- Status: Accepted
+- Status: Superseded by [ADR-0005](0005-chase-lev-deques.md)
 - Date: 2026-11-22
 
 ## Context

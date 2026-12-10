@@ -85,7 +85,7 @@ class WorkQueue {
   std::uint64_t peak_ = 0;
 };
 
-/// Chase–Lev work-stealing deque (Chase & Lev, SPAA 2005), with the C11
+/// Chase-Lev work-stealing deque (Chase & Lev, SPAA 2005), with the C11
 /// memory orderings of Lê, Pop, Cohen & Zappa Nardelli (PPoPP 2013), made
 /// slightly stronger (seq_cst on top/bottom instead of standalone fences) so
 /// ThreadSanitizer can model it. Only the owning worker may push() and pop();

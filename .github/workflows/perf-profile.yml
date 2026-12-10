@@ -1,0 +1,72 @@
+# On-demand Linux `perf` profile of Atlas task-startup overhead (decision gate
+# G1, ecosystem/INTERNATIONAL_ROADMAP.md). Shared CI runners are virtual
+# machines: hardware counters are usually unavailable, so this samples with
+# the software cpu-clock event. Use the call-graph shares, not absolute times.
+name: Perf profile
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit to profile
+        default: main
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    name: perf record (${{ inputs.ref }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Install perf
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q linux-tools-common "linux-tools-$(uname -r)" ninja-build || sudo apt-get install -y -q linux-tools-generic ninja-build
+          sudo sysctl -w kernel.perf_event_paranoid=1 kernel.kptr_restrict=0
+          perf --version
+          nproc; lscpu | head -20
+      - name: Build atlas-compare with frame pointers
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_CXX_FLAGS="-fno-omit-frame-pointer -mno-omit-leaf-frame-pointer" \
+            -DATLAS_BUILD_COMPARE=ON -DATLAS_BUILD_TESTS=OFF -DATLAS_BUILD_EXAMPLES=OFF
+          cmake --build build --target atlas-compare
+      - name: Timings (Atlas and oneTBB)
+        run: |
+          exe=$(find build -name atlas-compare -type f | head -n1)
+          echo "EXE=$exe" >> "$GITHUB_ENV"
+          T="1,2,$(nproc)"
+          "$exe" --filter fork_join --threads "$T" --repetitions 15 --out out/timing_fork_join
+          "$exe" --filter task_overhead --threads "$T" --repetitions 15 --out out/timing_task_overhead
+      - name: perf record and report
+        run: |
+          mkdir -p out
+          for b in fork_join task_overhead; do
+            perf record -e cpu-clock -F 2999 --call-graph fp -o "out/$b.data" -- \
+              "$EXE" --filter "$b.atlas" --threads "$(nproc)" --repetitions 30 --warmup 2 --out "out/rec_$b" --quiet
+            perf report -i "out/$b.data" --stdio --no-children --percent-limit 1 --sort symbol > "out/${b}_self.txt"
+            perf report -i "out/$b.data" --stdio --children --percent-limit 3 --sort symbol -g none > "out/${b}_children.txt"
+            perf report -i "out/$b.data" --stdio --no-children --percent-limit 2 --sort dso,symbol -g caller,0.5,callee --max-stack 12 > "out/${b}_callgraph.txt"
+            echo "=== $b: top self-time symbols ==="; grep -E '^ +[0-9]' "out/${b}_self.txt" | head -25
+          done
+      - name: perf stat (software events)
+        run: |
+          for b in fork_join task_overhead; do
+            perf stat -e task-clock,context-switches,cpu-migrations,page-faults -o "out/${b}_stat.txt" -- \
+              "$EXE" --filter "$b.atlas" --threads "$(nproc)" --repetitions 30 --out "out/stat_$b" --quiet
+            cat "out/${b}_stat.txt"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: perf-profile-${{ github.run_id }}
+          path: |
+            out/*.txt
+            out/timing_*/*
+          retention-days: 30

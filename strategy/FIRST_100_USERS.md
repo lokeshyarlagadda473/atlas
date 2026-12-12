@@ -15,7 +15,7 @@ Not counted: stars, forks, page views, release downloads, clones, social-media r
 
 ## Stage 1: the first 10 (Dec 2026 – Jan 2027)
 
-- **Recruit:** personal invitations only (`C:\Users\godboss\atlas-outreach\evaluator_invites.md`, private). Aim for 5–8 invitations per week until 10 have completed. Expect roughly 1 completion per 3 invitations; that ratio is an assumption to be replaced by measured data.
+- **Recruit:** personal invitations only (kept privately in the owner's `atlas-outreach/` folder, outside the repository). Aim for 5–8 invitations per week until 10 have completed. Expect roughly 1 completion per 3 invitations; that ratio is an assumption to be replaced by measured data.
 - **Mix:** ≥ 2 each on Linux, macOS and Windows; at least 3 who have never used CMake packages before (they find install friction).
 - **No coaching.** Problems go to issues; anyone helped hands-on is logged as `assisted`.
 - **Output:** `docs/community/evaluation_summary.md` with all results, including failures. It is published (with consent) before the public announcement.

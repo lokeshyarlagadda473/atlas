@@ -8,7 +8,11 @@
 cmake_minimum_required(VERSION 3.21)
 project(atlas_consumer LANGUAGES CXX)
 
-find_package(Atlas 0.1 REQUIRED COMPONENTS runtime compute graph)
+# The minimum Atlas version this example expects. Atlas uses SameMinorVersion
+# compatibility, so 0.2 accepts any 0.2.z. CI overrides it only while the
+# vcpkg overlay port still packages an older release.
+set(ATLAS_REQUIRED_VERSION "0.2" CACHE STRING "Atlas version requested by find_package")
+find_package(Atlas ${ATLAS_REQUIRED_VERSION} REQUIRED COMPONENTS runtime compute graph)
 
 add_executable(consumer main.cpp)
 target_link_libraries(consumer PRIVATE Atlas::atlas)

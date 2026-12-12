@@ -2,9 +2,9 @@
 
 **Atlas Open High-Performance Computing Infrastructure** is an open-source C++20 platform providing modular building blocks for parallel execution, memory management, numerical computing, graph processing, and reproducible performance measurement on multicore CPUs.
 
-> **Status: v0.1.0 (first release, pre-1.0).** The CPU runtime, memory, compute, graph, profiling and benchmarking modules are implemented and tested. APIs may change between 0.x minor versions. GPU and distributed execution are **not** implemented yet; see [ROADMAP.md](ROADMAP.md).
+> **Status: v0.2.0 (pre-1.0).** The CPU runtime, memory, compute, graph, profiling and benchmarking modules are implemented and tested. APIs may change between 0.x minor versions. GPU and distributed execution are **not** implemented yet; see [ROADMAP.md](ROADMAP.md).
 
-## What is in v0.1.0
+## What is in Atlas
 
 | Module | Provides |
 |---|---|

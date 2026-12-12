@@ -4,6 +4,8 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-11
+
 ### Added
 - Lock-free Chase–Lev work-stealing deques for worker-spawned tasks (ADR-0005, superseding ADR-0002). Fork–join is about 2× faster at 4–16 threads on the development laptop and 3.5× faster at 4 threads on a Linux CI runner (`reports/CHASE_LEV_DEQUES.md`).
 - Stress test asserting that every task runs exactly once across deque growth and concurrent steals.
@@ -13,8 +15,10 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 - Line and branch coverage measured in CI (`coverage` job, HTML report artifact). First measurement: 93.4% lines, 88.2% branches (CI, Linux GCC 13); 94.5% / 88.9% locally on Windows GCC 14.
 - API stability and support policies (`docs/policies/`).
 - Strategy and v0.2.0 planning documents (`strategy/`).
+- Tests for previously uncovered failure paths: solver breakdown on non-finite input, GMRES iteration limits, cancellation under every schedule, arena move-assignment.
 
 ### Changed
+- Worker-spawned tasks no longer take a lock: owner push/pop is lock-free. Tasks posted from outside the pool go to a small locked inbox per worker. No public API changes.
 - Reports and audits moved from the repository root to `reports/`; planning records to `project/`.
 
 ## [0.1.0] — 2026-11-27

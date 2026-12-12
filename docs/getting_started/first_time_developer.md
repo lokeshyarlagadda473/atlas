@@ -28,7 +28,7 @@ Follow [installation validation](../community/installation_validation.md), steps
 [Your first program](first_program.md) walks through a thread pool and a parallel reduction. Then build `examples/consumer` against an installed Atlas (installation validation, step 4); that directory is the template for using Atlas from your own CMake project:
 
 ```cmake
-find_package(Atlas 0.1 REQUIRED COMPONENTS runtime compute graph)
+find_package(Atlas 0.2 REQUIRED COMPONENTS runtime compute graph)
 target_link_libraries(my_app PRIVATE Atlas::atlas)
 ```
 

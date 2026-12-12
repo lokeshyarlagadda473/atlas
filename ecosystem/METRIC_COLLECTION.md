@@ -36,7 +36,7 @@
 
 ## 3. The private tracker
 
-Kept at `C:\Users\godboss\atlas-outreach\` (never committed):
+Kept in the owner's private `atlas-outreach/` folder, outside the repository (never committed):
 
 | File | Contents |
 |---|---|

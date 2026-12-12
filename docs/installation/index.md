@@ -11,7 +11,7 @@
 | Network | only when building tests | GoogleTest 1.15.2 is downloaded and verified by SHA-256 |
 
 !!! warning "Verification status"
-    v0.1.0 has been built and tested locally with **GCC 14.2 (MSYS2 UCRT64) on Windows 11**. Linux (GCC, Clang), macOS (Apple Clang) and MSVC configurations are defined in CI but had not been executed at the time of the v0.1.0 audit. See `reports/FINAL_AUDIT.md`.
+    CI builds and tests every commit on Linux (GCC 13, Clang 18), macOS (Apple Clang, arm64) and Windows (MSVC 2022), plus ASan+UBSan and ThreadSanitizer. The maintainer also builds locally with GCC (MSYS2 UCRT64) on Windows 11. Other compilers and platforms are untested.
 
 ## Build from source
 
@@ -57,7 +57,7 @@ This installs headers to `include/atlas/`, static libraries (`libatlas_core.a`, 
 ```cmake
 cmake_minimum_required(VERSION 3.21)
 project(my_app CXX)
-find_package(Atlas 0.1 REQUIRED)              # optionally: COMPONENTS runtime compute
+find_package(Atlas 0.2 REQUIRED)              # optionally: COMPONENTS runtime compute
 add_executable(my_app main.cpp)
 target_link_libraries(my_app PRIVATE Atlas::atlas)
 ```

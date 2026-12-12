@@ -11,6 +11,6 @@ cmake --build build-consumer
 ./build-consumer/consumer      # exit status 0 = all results correct
 ```
 
-`find_package(Atlas 0.1 REQUIRED COMPONENTS runtime compute graph)` provides the
+`find_package(Atlas 0.2 REQUIRED COMPONENTS runtime compute graph)` provides the
 imported target `Atlas::atlas` (and per-module targets). CI builds and runs this
 exact directory against a fresh install (`scripts/test/install_test.py`).

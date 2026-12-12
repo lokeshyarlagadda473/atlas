@@ -2,7 +2,7 @@
 # Run from the repository root: doxygen docs/api/Doxyfile
 
 PROJECT_NAME           = "Atlas"
-PROJECT_NUMBER         = 0.1.0
+PROJECT_NUMBER         = 0.2.0
 PROJECT_BRIEF          = "Open High-Performance Computing Infrastructure"
 OUTPUT_DIRECTORY       = docs/api/generated
 INPUT                  = include/atlas README.md

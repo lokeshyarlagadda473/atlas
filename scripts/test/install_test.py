@@ -2,7 +2,7 @@
 """Verify that an installed Atlas can be consumed by an external CMake project.
 
 Copies examples/consumer (a stand-alone project) outside the source tree, configures it
-with find_package(Atlas 0.1 REQUIRED), links Atlas::atlas, builds it and runs it.
+with find_package(Atlas 0.2 REQUIRED), links Atlas::atlas, builds it and runs it.
 
 Usage: python scripts/test/install_test.py --prefix /path/to/install [--generator Ninja]
 """

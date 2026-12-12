@@ -91,4 +91,6 @@ nav:
       - Release procedure: contributing/release.md
       - v0.1.0 source release checklist: contributing/source_release_checklist_v0.1.0.md
       - Commit id mapping: contributing/commit_id_mapping.md
-  - Release notes: release_notes/v0.1.0.md
+  - Release notes:
+      - v0.2.0: release_notes/v0.2.0.md
+      - v0.1.0: release_notes/v0.1.0.md

@@ -24,3 +24,7 @@
 3. **Privacy.** Names, e-mail addresses and other contact details of real people are kept **outside** this repository, in the owner's private tracker (`atlas-outreach/`). The repository holds templates and aggregate counts only.
 4. **The owner sends every message.** Drafts can be prepared, but nothing is sent, posted or published without the owner's decision. The owner is a minor: outreach lists, message templates and any public-facing contact arrangement are reviewed by a trusted adult first.
 5. **Public changes need approval.** Anything that changes the public repository settings, website or announcements is proposed first (see `INFRASTRUCTURE.md`).
+
+## Growth phase (from December 2026)
+
+The operating documents for the first-100-developers campaign, prospect research method, content calendar, demonstration applications, contributor recruitment and growth dashboard are in [`growth/`](growth/README.md).

@@ -1,0 +1,2 @@
+evaluator_id,recruitment_source,invited_on,platform,compiler,install_method,atlas_version,install_status,install_minutes,first_successful_example,activated,step3_done,feedback_summary,repeat_use_followup_due,repeat_use_confirmed,quote_permission,notes
+E-2026-001,referral,2026-12-15,linux-x86_64,gcc-13,fetchcontent,main@abcdef0,succeeded,12,quickstart,yes,b,"docs clear; wanted Eigen interop",2027-01-14,,anonymous,EXAMPLE ROW - DELETE

@@ -12,9 +12,9 @@ Atlas is a young project maintained by one student, part-time. This page says wh
 | Code coverage measured and reported in CI | done |
 | API-stability and support policies | done |
 | 10-minute quickstart, thread-safety guide, this roadmap | done |
-| vcpkg port (overlay port in the repository; upstream submission after release) | in progress |
-| Task-startup overhead: fix it, or document the measured limitation. The investigation closes 31 January 2027 | in progress |
-| Tests for the remaining high-risk uncovered paths | in progress |
+| vcpkg port (overlay port in the repository, tested in CI; upstream submission after release) | done |
+| Task-startup overhead: fix it, or document the measured limitation | done: lock-free deques, fork–join about 2× faster ([ADR-0005](architecture/decisions/0005-chase-lev-deques.md)) |
+| Tests for the remaining high-risk uncovered paths | done |
 | Fixes for whatever the first external evaluators report | waiting for evaluators |
 
 ## v0.3.0 — useful in real applications (target: mid-2027)

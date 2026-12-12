@@ -6,6 +6,7 @@
 // Every test body runs under a watchdog: a suspected deadlock aborts the
 // process with a message instead of silently hanging until a CI timeout.
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cstdio>
@@ -124,6 +125,44 @@ TEST(Stress, NestedSubmissionAndGroupWaitsBalance) {
     for (auto& t : producers)
       t.join();
     EXPECT_EQ(leaves.load(), 8 * roots_per_producer * 729);
+  });
+}
+
+// Targets the lock-free Chase-Lev deques (ADR-0005). A sum of counters can
+// hide a lost task plus a duplicated one, so every task gets its own slot and
+// the test asserts that each slot was hit exactly once. Bursts of 2000
+// children from one worker force the deque to grow (initial capacity 256)
+// while idle workers and an external helper thread steal concurrently.
+TEST(Stress, ChaseLevDequesRunEveryTaskExactlyOnceAcrossGrowthAndSteals) {
+  with_watchdog(300s, [] {
+    for (std::size_t threads : {2U, 4U, 8U}) {
+      runtime::ThreadPool pool({.num_threads = threads, .spin_iterations = 0});
+      const std::size_t rounds = 10 * scale();
+      static constexpr std::size_t burst = 2000;
+      for (std::size_t r = 0; r < rounds; ++r) {
+        std::vector<std::atomic<std::uint8_t>> hits(burst * 4);
+        runtime::TaskGroup outer(pool);
+        for (std::size_t q = 0; q < 4; ++q) {
+          outer.run([&, q] {
+            runtime::TaskGroup inner(pool);  // children go to this worker's deque
+            for (std::size_t i = 0; i < burst; ++i) {
+              inner.run(
+                  [&hits, q, i] { hits[q * burst + i].fetch_add(1, std::memory_order_relaxed); });
+            }
+            inner.wait();
+          });
+        }
+        outer.wait();  // this (non-worker) thread helps by stealing
+        for (std::size_t k = 0; k < hits.size(); ++k) {
+          ASSERT_EQ(hits[k].load(), 1U) << "task " << k << " threads " << threads;
+        }
+      }
+      std::uint64_t peak = 0;
+      for (const auto& w : pool.stats().workers) {
+        peak = std::max(peak, w.peak_queue_depth);
+      }
+      EXPECT_GT(peak, 256U) << "the growth path was not exercised";
+    }
   });
 }
 

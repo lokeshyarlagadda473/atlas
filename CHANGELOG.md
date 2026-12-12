@@ -5,6 +5,10 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 ## [Unreleased]
 
 ### Added
+- Lock-free Chase–Lev work-stealing deques for worker-spawned tasks (ADR-0005, superseding ADR-0002). Fork–join is about 2× faster at 4–16 threads on the development laptop and 3.5× faster at 4 threads on a Linux CI runner (`reports/CHASE_LEV_DEQUES.md`).
+- Stress test asserting that every task runs exactly once across deque growth and concurrent steals.
+- On-demand Linux `perf` profiling workflow (`perf-profile.yml`); vcpkg overlay port `ports/atlas-hpc` tested in CI; quickstart, thread-safety guide and public roadmap.
+- Growth operations documents (`ecosystem/growth/`).
 - FetchContent support documented, with `examples/fetchcontent` built in CI on Linux, macOS and Windows.
 - Line and branch coverage measured in CI (`coverage` job, HTML report artifact). First measurement: 93.4% lines, 88.2% branches (CI, Linux GCC 13); 94.5% / 88.9% locally on Windows GCC 14.
 - API stability and support policies (`docs/policies/`).

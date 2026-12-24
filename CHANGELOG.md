@@ -4,7 +4,7 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
-## [0.2.0] — 2026-12-11
+## [0.2.0] — 2026-12-23
 
 ### Added
 - Two showcase examples: `dataflow` (a branching task-graph pipeline that writes a Perfetto trace) and `scientific` (sparse solvers checked against an exact solution and across thread counts).

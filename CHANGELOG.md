@@ -6,6 +6,8 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ### Added
 
+- Two showcase examples: `dataflow` (a branching task-graph pipeline that writes a Perfetto trace) and `scientific` (sparse solvers checked against an exact solution and across thread counts).
+- `research/university-kit/`: two lab exercises and a benchmark report template. A draft Conan 2 recipe in `packaging/conan/`.
 - `atlas_hpc`, a Python package with sparse solvers, graph algorithms and deterministic parallel reductions. It is built from source (`python/README.md`) and is not on PyPI yet.
 - `atlas-repro`, the Atlas Reproducibility Benchmark: checks whether Atlas, OpenMP and oneTBB give bitwise-identical results across thread counts and runs (sum, dot, conjugate gradient). CI fails if any Atlas result varies. See `research/reproducibility/`.
 

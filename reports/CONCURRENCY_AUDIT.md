@@ -20,7 +20,7 @@ After the fix, 372 of 372 tests passed on Windows with GCC (examples and benchma
 | Two thieves never take the same task | Each must advance `top_` from the value it read. Only one compare-and-swap succeeds. |
 | No ABA problem | Indices are 64-bit and `top_` only increases. |
 | Growing the deque is safe while thieves read | The old array is not modified after the copy, and it is kept until the deque is destroyed. |
-| No lost wake-up | A poster increments `queued_` and then reads `sleeping_`. A worker increments `sleeping_` and then checks `queued_`. All are sequentially consistent, so one of them sees the other. A `TaskGroup` waiter can also consume a wake-up and then leave because its group finished; it passes the wake-up on. That case was found by reading the code and has no test that reproduces it. |
+| No lost wake-up | A poster increments `queued_` and then reads `sleeping_`. A worker increments `sleeping_` and then checks `queued_`. All are sequentially consistent, so one of them sees the other. A `TaskGroup` waiter can also consume a wake-up and then leave because its group finished; it passes the wake-up on. That case was found by reading the code. The model check added later reproduces it: without the call that passes the wake-up on, the model deadlocks. |
 | Shutdown does not miss a task | It waits for posters already inside `post()`, joins the workers, then waits for the pending count to reach zero. |
 
 ## Expected behaviour that can look like a bug
@@ -31,7 +31,7 @@ After the fix, 372 of 372 tests passed on Windows with GCC (examples and benchma
 
 ## Remaining risks
 
-- **Only the deque is model-checked, and only in small cases.** Since this audit, `tests/model/` checks the deque with Relacy: four small scenarios, every execution with at most 3 forced context switches, and no violation found. Two of 11 planted ordering bugs are not caught, so this is evidence and not proof. For everything else, ThreadSanitizer and the stress tests cover only the interleavings that happened.
+- **The model check covers only small cases.** Since this audit, `tests/model/` checks the deque and the sleep, wake-up and shutdown protocol with Relacy: nine small scenarios, every execution with at most 2 or 3 forced context switches, and no violation found. Two of 31 planted bugs, both in the deque, are not caught, so this is evidence and not proof. For everything else, ThreadSanitizer and the stress tests cover only the interleavings that happened.
 - **Limited ARM coverage.** ARM has a weaker memory model than x86. The deque has not had a dedicated long stress run on ARM Linux.
 - **Memory is held.** Arrays replaced by growth are freed only when the pool is destroyed. Their total size is less than that of the current array.
 - **Allocation failure elsewhere.** The new tests cover queue growth only, not every allocation in the library.

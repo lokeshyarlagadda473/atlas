@@ -1,6 +1,6 @@
 name: Model check
 
-# Checks the work-stealing deque with the Relacy model checker, and checks
+# Checks the deque and the sleep/wake-up protocol with the Relacy model checker, and checks
 # that planted bugs are still caught. See tests/model/README.md.
 
 on:
@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   relacy:
-    name: Deque (Relacy)
+    name: Thread pool (Relacy)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

@@ -114,3 +114,9 @@ Contributions are welcome; see [first contributions](docs/community/first_contri
 ## License
 
 Apache License 2.0 (see [LICENSE](LICENSE)). If you use Atlas in research, please cite it using [CITATION.cff](CITATION.cff).
+
+## Before you rely on a result
+
+- Atlas guarantees repeatable reductions for the same binary on the same machine. It does not promise the same bits across different machines or builds.
+- The project is pre-1.0, so APIs may change between 0.x minor versions.
+- Check the [performance report](reports/PERFORMANCE_REPORT.md) before choosing Atlas for dense GEMM or other workloads where it is known to be slower.

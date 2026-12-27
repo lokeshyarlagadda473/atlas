@@ -11,7 +11,7 @@ import atlas_hpc as ah
 x = np.random.default_rng(0).standard_normal(10_000_000)
 ah.sum(x), ah.dot(x, x), ah.norm2(x)      # same bits for any thread count
 
-A = ah.poisson_2d(256, 256)               # scipy.sparse CSR
+A = ah.poisson_2d(256, 256)               # scipy.sparse CSR; needs SciPy installed
 r = ah.cg(A, np.ones(A.shape[0]), rtol=1e-10, preconditioner="jacobi")
 r.converged, r.iterations, r.x
 
@@ -25,7 +25,7 @@ ah.set_num_threads(8)                     # 0 = all hardware threads
 
 ## Examples
 
-[`examples/atlas_hpc_tour.py`](examples/atlas_hpc_tour.py) compares `ah.sum` with `numpy.sum` on 1-8 threads and prints the bit patterns, solves a `poisson_2d` system with `ah.cg` (optionally plotting the residual history with `--plot out.png`), and runs PageRank on a small edge list.
+[`examples/atlas_hpc_tour.py`](https://github.com/lokeshyarlagadda473/atlas/blob/main/python/examples/atlas_hpc_tour.py) compares `ah.sum` with `numpy.sum` on 1-8 threads and prints the bit patterns, solves a `poisson_2d` system with `ah.cg` (optionally plotting the residual history with `--plot out.png`), and runs PageRank on a small edge list.
 
 ## Why bitwise reproducibility?
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check the Chase-Lev deque in src/runtime/thread_pool.cpp with Relacy.
+"""Check the thread pool's deque and its sleep/wake-up protocol with Relacy.
 
-The class is copied from the real source, so the check follows the code. Only
-the atomic types, the initial capacity and the slot initialisation change.
+The code is copied from the real source, so the check follows it. Only the
+types, and a few constants and names listed in the extract functions, change.
 Each planted bug below is then checked as well: a checker that cannot find a
 known bug proves little. See tests/model/README.md.
 
@@ -19,15 +19,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[1] / "src" / "runtime" / "thread_pool.cpp"
-SCENARIOS = ["Last", "Grow", "Thieves", "Reuse"]
-CONTEXT_BOUND = 3
+RUNTIME = HERE.parents[1] / "src" / "runtime"
+SOURCE = RUNTIME / "thread_pool.cpp"
+GROUP_SOURCE = RUNTIME / "task_group.cpp"
 RANDOM_RUNS = 200_000
 MO = "std::memory_order_"
 PUSH, POP, STEAL, GROW = "void push(", "void* pop(", "void* steal(", "Array* grow("
 
 # name: (function, original text, replacement, whether Relacy must catch it)
-PLANTED_BUGS = {
+DEQUE_BUGS = {
     "push_bottom_relaxed": (PUSH, f"bottom_.store(b + 1, {MO}release)", f"bottom_.store(b + 1, {MO}relaxed)", True),
     "pop_bottom_release": (POP, f"bottom_.store(b, {MO}seq_cst)", f"bottom_.store(b, {MO}release)", True),
     "pop_top_acquire": (POP, f"top_.load({MO}seq_cst)", f"top_.load({MO}acquire)", True),
@@ -49,17 +49,70 @@ PLANTED_BUGS = {
 }
 
 
-def replace_once(text, old, new):
-    if text.count(old) != 1:
-        sys.exit(f"error: expected exactly one {old!r} in the deque; update {Path(__file__).name}")
+SLEEP_BUGS = {
+    # Without the lock, a wake-up can fall between a worker's check and its sleep.
+    "post_notify_unlocked": (
+        "post", "std::lock_guard<std::mutex> lock(sleep_mutex_);\n      sleep_cv_", "sleep_cv_", True),
+    "post_never_notifies": ("post", f"sleeping_.load({MO}seq_cst) > 0", "false", True),
+    "post_queued_relaxed": ("post", f"queued_.fetch_add(1, {MO}seq_cst)", f"queued_.fetch_add(1, {MO}relaxed)", True),
+    "post_sleeping_relaxed": ("post", f"sleeping_.load({MO}seq_cst)", f"sleeping_.load({MO}relaxed)", True),
+    "post_ignores_stopping": ("post", f"stopping_.load({MO}seq_cst)", "false", True),
+    "post_stopping_relaxed": ("post", f"stopping_.load({MO}seq_cst)", f"stopping_.load({MO}relaxed)", True),
+    "worker_sleeping_relaxed": (
+        "worker_loop", f"sleeping_.fetch_add(1, {MO}seq_cst)", f"sleeping_.fetch_add(1, {MO}relaxed)", True),
+    "worker_queued_relaxed": ("worker_loop", f"queued_.load({MO}seq_cst)", f"queued_.load({MO}relaxed)", True, 2),
+    "worker_ignores_stopping": ("worker_loop", f" ||\n                 stopping_.load({MO}seq_cst)", "", True),
+    "waiter_ignores_group": ("wait_for_work_or_done", f"outstanding.load({MO}seq_cst) == 0 ||", "", True),
+    "waiter_keeps_wakeup": ("pass_on_wakeup", f"queued_.load({MO}seq_cst) > 0", "false", True),
+    "group_end_wakes_one": ("notify_waiters", "notify_all", "notify_one", True),
+    "group_end_unlocked": ("notify_waiters", "std::lock_guard<std::mutex> lock(sleep_mutex_);", "", True),
+    "group_waiters_relaxed": ("finish", f"waiters.load({MO}seq_cst)", f"waiters.load({MO}relaxed)", True),
+    "group_done_relaxed": (
+        "wait_impl", f"while (state.outstanding.load({MO}acquire)", f"while (state.outstanding.load({MO}relaxed)", True),
+    "shutdown_wakes_one": ("shutdown", "sleep_cv_.notify_all", "sleep_cv_.notify_one", True),
+    "shutdown_unlocked": ("shutdown", "std::lock_guard<std::mutex> lock(sleep_mutex_);", "", True),
+    "shutdown_skips_posters": ("shutdown", f"external_posters_.load({MO}seq_cst) != 0", "false", True),
+    "idle_notify_unlocked": ("finish_pending", "std::lock_guard<std::mutex> lock(idle_mutex_);", "", True),
+    "idle_pending_relaxed": ("wait_idle", f"pending_.load({MO}acquire)", f"pending_.load({MO}relaxed)", True),
+}
+
+# Functions of ThreadPool::Impl used by sleep_model.cpp. Construction, run_task
+# and statistics are replaced there.
+POOL_FUNCTIONS = [
+    "post", "try_run_one", "wait_idle", "shutdown", "wait_for_work_or_done", "notify_waiters", "pass_on_wakeup",
+    "next_random", "consumed", "take_from_victim", "steal", "find_task", "find_task_external", "finish_pending",
+    "spin_for_work", "worker_loop",
+]  # fmt: skip
+
+
+def replace_once(text, old, new, count=1):
+    if text.count(old) != count:
+        sys.exit(f"error: expected {old!r} {count} time(s) in the source; update {Path(__file__).name}")
     return text.replace(old, new)
 
 
-def extract(bug=None):
-    match = re.search(r"^class ChaseLevDeque \{.*?^\};$", SOURCE.read_text(encoding="utf-8"), re.S | re.M)
+def find(pattern, text, what):
+    match = re.search(pattern, text, re.S | re.M)
     if not match:
-        sys.exit(f"error: class ChaseLevDeque not found in {SOURCE}")
-    code = replace_once(match.group(0), "kInitialCapacity = 256", "kInitialCapacity = 2")
+        sys.exit(f"error: {what} not found; update {Path(__file__).name}")
+    return match.group(0)
+
+
+def to_relacy(code):
+    for old, new in [
+        (MO, "rl::mo_"),
+        ("std::atomic<", "rl::atomic<"),
+        ("std::lock_guard<std::mutex>", "Guard"),
+        ("std::unique_lock<std::mutex>", "Lock"),
+        ("std::this_thread::yield()", "model_yield()"),
+    ]:
+        code = code.replace(old, new)
+    return code + "\n"
+
+
+def extract_deque(bug=None):
+    code = find(r"^class ChaseLevDeque \{.*?^\};$", SOURCE.read_text(encoding="utf-8"), "class ChaseLevDeque")
+    code = replace_once(code, "kInitialCapacity = 256", "kInitialCapacity = 2")
     # C++20 zero-initialises the slots; Relacy has to be told.
     code = replace_once(
         code,
@@ -68,25 +121,61 @@ def extract(bug=None):
         f"      for (std::int64_t i = 0; i < cap; ++i) slots[i].store(nullptr, {MO}relaxed);\n    }}",
     )
     if bug:
-        function, old, new, _ = PLANTED_BUGS[bug]
+        function, old, new, _ = DEQUE_BUGS[bug]
         start = code.index(function)
         end = code.index("\n  }\n", start)
         code = code[:start] + replace_once(code[start:end], old, new) + code[end:]
-    return code.replace(MO, "rl::mo_").replace("std::atomic<", "rl::atomic<") + "\n"
+    return {"DEQUE_INC": to_relacy(code)}
 
 
-def build(args, work, bug):
-    name = bug or "atlas"
-    inc = work / f"{name}.inc"
-    exe = work / f"{name}.exe"
-    inc.write_text(extract(bug), encoding="utf-8")
+def extract_sleep(bug=None):
+    pool = SOURCE.read_text(encoding="utf-8")
+    pool = pool[pool.index("class ThreadPool::Impl {") :]
+    group = GROUP_SOURCE.read_text(encoding="utf-8")
+    code = {
+        name: find(rf"^  [\w:]+ {name}\([^;]*?\{{\n.*?^  \}}$", pool, f"ThreadPool::Impl::{name}")
+        for name in POOL_FUNCTIONS
+    }
+    code["finish"] = find(r"^void TaskGroup::finish\(.*?^\}$", group, "TaskGroup::finish")
+    # Leave out the part that rethrows a task's exception.
+    wait = find(r"^void TaskGroup::wait_impl\(.*?(?=^  std::exception_ptr error;$)", group, "TaskGroup::wait_impl")
+    code["wait_impl"] = wait + "}"
+    if bug:
+        function, old, new, _, *count = SLEEP_BUGS[bug]
+        code[function] = replace_once(code[function], old, new, *count)
+    code["wait_impl"] = replace_once(replace_once(code["wait_impl"], "bool rethrow", ""), "k < 2048", "k < 1")
+    # sleep_model.cpp wraps these two to yield when a failed search is repeated.
+    for name in ("find_task", "find_task_external"):
+        code[name] = replace_once(code[name], f"bool {name}(", f"bool {name}_real(")
+    return {
+        "POOL_INC": to_relacy("\n".join(code[name] for name in POOL_FUNCTIONS)),
+        "GROUP_INC": to_relacy(code["finish"] + "\n" + code["wait_impl"]),
+    }
+
+
+# Scenario: context bound of the systematic search. Planted bugs get one less.
+SUITES = {
+    "deque": ("deque_model.cpp", extract_deque, DEQUE_BUGS, {"Last": 3, "Grow": 3, "Thieves": 3, "Reuse": 3}),
+    "sleep and wake-up": (
+        "sleep_model.cpp", extract_sleep, SLEEP_BUGS, {"Idle": 3, "Group": 3, "Late": 3, "Steal": 2, "Swallow": 2}),
+}
+
+
+def build(args, work, suite, bug):
+    model, extract, _, _ = SUITES[suite]
+    stem = f"{Path(model).stem}_{bug or 'atlas'}"
+    defines = []
+    for macro, code in extract(bug).items():
+        inc = work / f"{stem}_{macro}.inc"
+        inc.write_text(code, encoding="utf-8")
+        defines.append(f'-D{macro}="{inc.as_posix()}"')
+    exe = work / f"{stem}.exe"
     # -fpermissive: Relacy casts a pointer to long, which is 32 bits on Windows.
     # _FORTIFY_SOURCE (on by default on Ubuntu) aborts on the longjmp calls that
     # Relacy uses to switch between its simulated threads.
     subprocess.run(
-        [args.cxx, "-std=c++20", "-O2", "-w", "-fpermissive", "-U_FORTIFY_SOURCE",
-         f'-DDEQUE_INC="{inc.as_posix()}"',
-         f"-I{args.relacy}", str(HERE / "deque_model.cpp"), "-o", str(exe)],
+        [args.cxx, "-std=c++20", "-O2", "-w", "-fpermissive", "-U_FORTIFY_SOURCE", *defines,
+         f"-I{args.relacy}", str(HERE / model), "-o", str(exe)],
         check=True,
     )
     return exe
@@ -111,24 +200,37 @@ def main():
 
     failed = False
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(args.jobs) as pool:
-        names = [None, *PLANTED_BUGS]
-        exes = dict(zip(names, pool.map(lambda bug: build(args, Path(tmp), bug), names)))
-        real_jobs = [(exes[None], s, *m) for s in SCENARIOS for m in (("bound", CONTEXT_BOUND), ("random", RANDOM_RUNS))]
-        real = pool.map(run, real_jobs)
-        planted = {
-            bug: [pool.submit(run, (exes[bug], s, "random", RANDOM_RUNS)) for s in SCENARIOS] for bug in PLANTED_BUGS
+        keys = [(suite, bug) for suite in SUITES for bug in (None, *SUITES[suite][2])]
+        exes = dict(zip(keys, pool.map(lambda key: build(args, Path(tmp), *key), keys)))
+        real = {
+            suite: [
+                pool.submit(run, (exes[suite, None], s, *mode))
+                for s, bound in scenarios.items()
+                for mode in (("bound", bound), ("random", RANDOM_RUNS))
+            ]
+            for suite, (_, _, _, scenarios) in SUITES.items()
         }
-        print("Atlas deque")
-        for ok, line in real:
-            print(f"  {line}")
-            failed |= not ok
-        print("Planted bugs")
-        for bug, runs in planted.items():
-            found = [s for s, r in zip(SCENARIOS, runs) if not r.result()[0]]
-            expected = PLANTED_BUGS[bug][3]
-            note = "" if bool(found) == expected else "  <- UNEXPECTED"
-            print(f"  {bug}: {'caught by ' + ', '.join(found) if found else 'not caught'}{note}")
-            failed |= bool(found) != expected
+        planted = {
+            (suite, bug): [
+                (s, pool.submit(run, (exes[suite, bug], s, *mode)))
+                for s, bound in SUITES[suite][3].items()
+                for mode in (("bound", bound - 1), ("random", RANDOM_RUNS))
+            ]
+            for suite, bug in keys
+            if bug
+        }
+        for suite, (_, _, bugs, _) in SUITES.items():
+            print(f"Atlas {suite}")
+            for job in real[suite]:
+                ok, line = job.result()
+                print(f"  {line}")
+                failed |= not ok
+            print(f"Planted bugs: {suite}")
+            for bug, (_, _, _, expected, *_) in bugs.items():
+                found = list(dict.fromkeys(s for s, job in planted[suite, bug] if not job.result()[0]))
+                note = "" if bool(found) == expected else "  <- UNEXPECTED"
+                print(f"  {bug}: {'caught by ' + ', '.join(found) if found else 'not caught'}{note}")
+                failed |= bool(found) != expected
     print("FAILED" if failed else "PASSED")
     return failed
 

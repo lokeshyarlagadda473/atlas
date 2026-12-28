@@ -2,6 +2,8 @@
 
 **C++20 parallel computing where the answer does not depend on the thread count.**
 
+[Website](https://lokeshyarlagadda473.github.io/atlas/) · [Documentation](https://lokeshyarlagadda473.github.io/atlas/docs/) · [Why does my parallel sum change with the number of threads?](docs/guides/same_sum_any_threads.md)
+
 Sum the same 4,000,000 numbers in parallel on 1, 2, 4, 8 and 16 threads, five times each. How many different answers do you get?
 
 | Method | Distinct results in 25 runs |
@@ -15,6 +17,26 @@ Sum the same 4,000,000 numbers in parallel on 1, 2, 4, 8 and 16 threads, five ti
 Measured on one Windows laptop with GCC 15. The differences are small (about 1e-13 relative), but they stop you from replaying a failing test exactly. In Atlas, repeatable reductions are the default, and the dot products, Conjugate Gradient, GMRES and PageRank are built on them. The guarantee covers the same binary on the same machine. [Method, raw bit patterns and how to run it yourself](research/reproducibility/README.md).
 
 Around that, Atlas provides a work-stealing thread pool, task graphs, memory pools, sparse and dense linear algebra, graph algorithms and a benchmark harness, all for multicore CPUs.
+
+## Try it from Python
+
+The `atlas_hpc` package is not on PyPI yet, so pip builds it from source. You need Git and a C++20 compiler (on Windows, Visual Studio 2022 with the C++ workload; see the [Python guide](python/README.md#installing) about MinGW).
+
+```sh
+pip install "git+https://github.com/lokeshyarlagadda473/atlas@v0.2.0"
+```
+
+```python
+import numpy as np
+import atlas_hpc as ah
+
+x = np.random.default_rng(0).standard_normal(2_000_000)
+for n in (1, 2, 8):
+    ah.set_num_threads(n)
+    print(n, float(ah.sum(x)).hex())   # the same bits on every line
+```
+
+More in the [Python guide](python/README.md). Using C++? Go to [Quick start](#quick-start).
 
 > **Status: pre-1.0.** The current release is v0.2.0. APIs may change between 0.x minor versions. GPU and distributed execution are **not** implemented; see [ROADMAP.md](ROADMAP.md). Atlas is slower than specialized libraries on dense GEMM and task overhead; see the [performance report](reports/PERFORMANCE_REPORT.md).
 
@@ -105,7 +127,7 @@ Atlas publishes only numbers it has measured, with the raw samples and machine m
 
 ## Try it and tell us
 
-Atlas has not yet been used outside its founding team. If you can spend 2–4 hours installing it and trying one module, the [early evaluator program](docs/community/early_evaluators.md) explains what to do and how to report what you find, including what did not work.
+No independent users have reported their experience with Atlas yet. If you can spend 2–4 hours installing it and trying one module, the [early evaluator program](docs/community/early_evaluators.md) explains what to do and how to report what you find, including what did not work.
 
 ## Contributing
 

@@ -6,9 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Atlas Open High-Performance Computing Infrastructure — user, developer and architecture documentation.">
+        <meta name="description" content="Atlas documentation. C++20 and Python parallel computing with sums and dot products that are identical for any number of threads. CPU only, pre-1.0.">
       
       
+      
+        <link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/docs/release_notes/v0.2.0.html">
       
       
         <link rel="prev" href="../contributing/commit_id_mapping.html">
@@ -502,6 +504,27 @@
   
   <span class="md-ellipsis">
     Thread-safety guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/same_sum_any_threads.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Same sum for any number of threads
   </span>
   
 
@@ -1935,7 +1958,7 @@
 <td>4</td>
 <td>45.4 ms</td>
 <td>13.1 ms</td>
-<td>3.5× faster (single run)</td>
+<td>not comparable, see below</td>
 </tr>
 <tr>
 <td>task_overhead</td>
@@ -1943,12 +1966,13 @@
 <td>4</td>
 <td>73.1 ms</td>
 <td>36.4 ms</td>
-<td>2.0× faster (single run)</td>
+<td>not comparable, see below</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>On the laptop, oneTBB took 43.5 ms on the same fork_join benchmark at 8 threads, so Atlas is now <strong>about 1.6× slower than oneTBB</strong> there; it was about 3.3×.</li>
+<li><strong>Correction, 2026-12-27:</strong> the two GitHub runner rows compare different CPUs (Intel Xeon 6975P-C before, AMD EPYC 7763 after), and the 13.1 ms result was noisy (coefficient of variation 0.48). They do not show how much of the difference comes from the scheduler. The laptop rows alternated both versions on one machine.</li>
 <li>On the laptop, task_overhead shows no clear change.</li>
 <li>Full data and caveats are in <code>reports/CHASE_LEV_DEQUES.md</code>. These are results from one laptop and one shared cloud machine; your hardware may differ.</li>
 </ul>

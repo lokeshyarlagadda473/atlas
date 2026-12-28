@@ -6,9 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Atlas Open High-Performance Computing Infrastructure — user, developer and architecture documentation.">
+        <meta name="description" content="Atlas documentation. C++20 and Python parallel computing with sums and dot products that are identical for any number of threads. CPU only, pre-1.0.">
       
       
+      
+        <link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/docs/known_limitations.html">
       
       
         <link rel="prev" href="reproducibility.html">
@@ -74,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#known-limitations-v010" class="md-skip">
+        <a href="#known-limitations-v020" class="md-skip">
           Skip to content
         </a>
       
@@ -598,6 +600,27 @@
   
   <span class="md-ellipsis">
     Thread-safety guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guides/same_sum_any_threads.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Same sum for any number of threads
   </span>
   
 
@@ -1897,19 +1920,20 @@
                   
 
 
-<h1 id="known-limitations-v010">Known limitations (v0.1.0)<a class="headerlink" href="#known-limitations-v010" title="Permanent link">&para;</a></h1>
-<p>Read this before deciding whether Atlas fits your problem. Everything here is a current fact about v0.1.0, not a promise about later versions.</p>
+<h1 id="known-limitations-v020">Known limitations (v0.2.0)<a class="headerlink" href="#known-limitations-v020" title="Permanent link">&para;</a></h1>
+<p>Read this before deciding whether Atlas fits your problem. Everything here is a current fact about v0.2.0, not a promise about later versions.</p>
 <h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>CPU only.</strong> There are no GPU (CUDA/HIP/SYCL) or distributed (MPI) backends. The <code>Backend</code> interface exists; <code>create_backend()</code> returns <code>unsupported</code> for non-CPU kinds.</li>
 <li><strong><code>double</code> only</strong> in the numerical module; no <code>float</code>, complex or mixed precision.</li>
 <li><strong>No NUMA awareness</strong>: no thread or memory placement by socket.</li>
 <li><strong>32-bit vertex ids</strong> in the graph module (up to about 4.29 billion vertices).</li>
-<li><strong>Not on package managers yet</strong> (vcpkg, Conan, Spack, distribution packages). Use CMake FetchContent (see the <a href="getting_started/quickstart.html">quickstart</a>) or build from source. A vcpkg overlay port is in <code>ports/atlas-hpc/</code>; upstream submission follows v0.2.0.</li>
+<li><strong>Not on package managers yet</strong> (vcpkg, Conan, Spack, distribution packages). Use CMake FetchContent (see the <a href="getting_started/quickstart.html">quickstart</a>) or build from source. A vcpkg overlay port is in <code>ports/atlas-hpc/</code>; it is not in the upstream vcpkg registry.</li>
+<li><strong>Python package not on PyPI.</strong> pip builds <code>atlas_hpc</code> from source. MinGW is not supported for it: in a test on one Windows laptop the process did not exit after using the thread pool.</li>
 <li><strong>APIs may change</strong> in any 0.x minor version (Semantic Versioning, pre-1.0 rules).</li>
 </ul>
 <h2 id="performance-measured-see-reportsperformance_reportmd">Performance (measured; see reports/PERFORMANCE_REPORT.md)<a class="headerlink" href="#performance-measured-see-reportsperformance_reportmd" title="Permanent link">&para;</a></h2>
-<p>These come from one laptop (Intel i7-11800H, Windows, GCC 14) and may differ on your machine.</p>
+<p>These come from one laptop (Intel i7-11800H, Windows, GCC 14) and may differ on your machine. The library comparisons were measured with v0.1.0 and have not been repeated, except the fork–join figure, which is for the v0.2.0 scheduler.</p>
 <ul>
 <li><strong>Dense GEMM is not BLAS-class</strong>: 3–6× slower than OpenBLAS and Eigen at ≤ 8 threads. Use a BLAS for dense linear algebra.</li>
 <li><strong>Task-spawn overhead is still higher than OpenMP's.</strong> Lock-free Chase–Lev deques (ADR-0005, December 2026) halved fork–join time at 4–16 threads; Atlas is now about 1.6× oneTBB at 8 threads on the development laptop, down from 2–6×. Details are in <code>reports/CHASE_LEV_DEQUES.md</code>. Very fine-grained parallelism is still a weak spot, so use tasks of roughly 20 µs or more.</li>
@@ -1922,14 +1946,14 @@
 <p>Not guaranteed and not tested: identical results <strong>across</strong> compilers, compiler versions, operating systems, CPU models or architectures. Results will usually agree to within floating-point rounding, not bit-for-bit. Many numerical users do not need bit-identical results at all — error bounds matter more — so this guarantee is useful mainly for debugging, regression testing, teaching and reproducibility research. A faster reduction mode with relaxed ordering is under consideration.</p>
 <h2 id="platforms">Platforms<a class="headerlink" href="#platforms" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Tested in CI: Linux (GCC 13, Clang 18), macOS (Apple Clang, arm64), Windows (MSVC 2022), plus local Windows/GCC 14 (MSYS2). Sanitizers (ASan, UBSan, TSan) run on Linux/Clang only.</li>
+<li>Tested in CI: Linux (GCC 13, Clang 18), macOS (Apple Clang, arm64), Windows (MSVC 2022), plus local Windows/GCC (MSYS2). Sanitizers (ASan, UBSan, TSan) run on Linux/Clang only.</li>
 <li><strong>Untested</strong>: ARM Linux, 32-bit targets, FreeBSD, compilers older than those above, big-endian systems.</li>
 </ul>
 <h2 id="quality-and-security">Quality and security<a class="headerlink" href="#quality-and-security" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Code coverage was first measured on 2026-11-27: 93.4% of lines and 88.2% of branches in library code on Linux CI (94.5% / 88.9% locally on Windows) (details and the known uncovered paths in <code>reports/QUALITY_AUDIT.md</code>). CI reports it on every push.</li>
 <li>Parsers (Matrix Market, edge lists, configuration files) have regression tests, a corpus-replay test, and a libFuzzer setup with bounded CI runs (see <code>reports/SECURITY_REVIEW.md</code> for exactly what has run). Treat files from untrusted sources with care and cap sizes before calling Atlas.</li>
-<li>No one outside the founding team has installed Atlas yet. The early evaluator program (<code>docs/community/early_evaluators.md</code>) exists to change that.</li>
+<li>No independent users have reported their experience yet. The early evaluator program (<code>docs/community/early_evaluators.md</code>) exists to change that.</li>
 </ul>
 <h2 id="research-results">Research results<a class="headerlink" href="#research-results" title="Permanent link">&para;</a></h2>
 <p>The scheduling studies (E1, E2) were run on one laptop. E1 is an exploratory pilot; E2 is a single-machine prospective study whose run was flagged noisy. Neither supports general claims about other machines.</p>

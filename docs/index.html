@@ -6,9 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Atlas Open High-Performance Computing Infrastructure — user, developer and architecture documentation.">
+        <meta name="description" content="Atlas documentation. C++20 and Python parallel computing with sums and dot products that are identical for any number of threads. CPU only, pre-1.0.">
       
       
+      
+        <link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/docs/index.html">
       
       
       
@@ -558,6 +560,27 @@
   
   <span class="md-ellipsis">
     Thread-safety guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guides/same_sum_any_threads.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Same sum for any number of threads
   </span>
   
 
@@ -1822,7 +1845,7 @@
 
 
 <h1 id="atlas-documentation">Atlas documentation<a class="headerlink" href="#atlas-documentation" title="Permanent link">&para;</a></h1>
-<p>Atlas is an open-source C++20 platform for parallel execution, memory management, numerical computing, graph processing and reproducible performance measurement on multicore CPUs.</p>
+<p>Atlas is an open-source C++20 and Python library for parallel computing on multicore CPUs. Its sums and dot products are bitwise identical for any number of threads, when you use the same binary on the same machine. It is pre-1.0 and CPU-only. See <a href="reproducibility.html">what is guaranteed</a> and <a href="known_limitations.html">known limitations</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Release status</p>
 <p>This documentation describes <strong>Atlas v0.2.0</strong>. Everything documented here is implemented and covered by tests. Planned features are marked as such and listed in <code>ROADMAP.md</code> in the repository root.</p>
@@ -1836,6 +1859,14 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Understand why parallel sums change</td>
+<td><a href="guides/same_sum_any_threads.html">Same sum for any number of threads</a></td>
+</tr>
+<tr>
+<td>Use Atlas from Python</td>
+<td><a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/python">Python guide</a></td>
+</tr>
 <tr>
 <td>Build and install Atlas</td>
 <td><a href="installation/index.html">Installation</a></td>

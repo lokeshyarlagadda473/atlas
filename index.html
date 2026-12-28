@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas · Open High-Performance Computing Infrastructure</title>
-<meta name="description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<title>Atlas · Same sum for any number of threads, in C++20 and Python</title>
+<meta name="description" content="Same sum for any number of threads: C++20 and Python parallel reductions, bitwise identical for the same build on the same machine. Pre-1.0, CPU only.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Atlas · Open High-Performance Computing Infrastructure">
-<meta property="og:description" content="Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.">
+<meta property="og:site_name" content="Atlas">
+<meta property="og:title" content="Atlas · Same sum for any number of threads, in C++20 and Python">
+<meta property="og:description" content="Same sum for any number of threads: C++20 and Python parallel reductions, bitwise identical for the same build on the same machine. Pre-1.0, CPU only.">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/index.html">
+<link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/">
+<meta property="og:url" content="https://lokeshyarlagadda473.github.io/atlas/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -18,31 +20,40 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="26" height="26">Atlas <small>v0.2.0</small></a>
-  <nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="platform.html">Platform</a><a href="docs/index.html">Docs</a><a href="research.html">Research</a><a href="benchmarks.html">Benchmarks</a><a href="community.html">Community</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a></nav>
+  <nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="platform.html">Platform</a><a href="docs/index.html">Docs</a><a href="research.html">Research</a><a href="benchmarks.html">Benchmarks</a><a href="community.html">Community</a><a href="roadmap.html">Roadmap</a><a href="about.html">About</a><a href="https://github.com/lokeshyarlagadda473/atlas">GitHub</a></nav>
 </div></header>
 <main id="content"><div class="wrap">
 
-<h1>Parallel computing infrastructure you can read, test and measure.</h1>
-<p class="lead">Atlas is an open-source C++20 platform for parallel execution, memory management, numerical and graph computing, and reproducible performance measurement on multicore CPUs.</p>
+<h1>Same parallel sum for any number of threads, in C++20 and Python.</h1>
+<p class="lead">Atlas is a library for parallel computing on multicore CPUs. Sums, dot products, CG and GMRES return bitwise-identical results for any thread count, so you can replay a failing test exactly. The guarantee covers the same binary on the same machine.</p>
+<p>In 25 runs summing 4,000,000 numbers on 1 to 16 threads, Atlas produced 1 distinct result and OpenMP <code>reduction(+)</code> with a dynamic schedule produced 20. oneTBB's <code>parallel_deterministic_reduce</code> also produced 1. Measured on one Windows laptop with GCC 15: <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility/">method and raw results</a>.</p>
+<p><a href="docs/guides/same_sum_any_threads.html">Why does my parallel sum change with the number of threads?</a></p>
 <div class="status">
-  <span class="pill ok">v0.2.0 · first release</span>
+  <span class="pill ok">v0.2.0 · pre-1.0</span>
   <span class="pill">C++20 · CMake</span>
   <span class="pill">CPU multicore</span>
   <span class="pill">Apache-2.0</span>
 </div>
 <div class="actions">
-  <a class="btn primary" href="docs/installation/index.html">Install</a>
-  <a class="btn" href="docs/getting_started/first_program.html">First program</a>
-  <a class="btn" href="benchmarks.html">Measured results</a>
+  <a class="btn primary" href="https://github.com/lokeshyarlagadda473/atlas">View on GitHub</a>
+  <a class="btn" href="docs/getting_started/first_program.html">Write your first program</a>
+  <a class="btn" href="benchmarks.html">See benchmarks</a>
 </div>
-<pre><code>cmake --preset release
+<h2>Try it from Python</h2>
+<p>Not on PyPI yet. Needs Git and a C++20 compiler; MinGW is not supported.</p>
+<pre><code>pip install "git+https://github.com/lokeshyarlagadda473/atlas@v0.2.0"</code></pre>
+<h2>Build the C++ library</h2>
+<p>Needs GCC 11, Clang 15, MSVC 19.3x or newer, CMake 3.25 and Ninja.</p>
+<pre><code>git clone https://github.com/lokeshyarlagadda473/atlas
+cd atlas
+cmake --preset release
 cmake --build --preset release
 ctest --preset release</code></pre>
 
 <h2>What Atlas provides today</h2>
 <div class="grid">
+  <div class="card"><span class="tag">determinism</span><h3>Reproducible reductions</h3><p>Parallel sums, norms, CG, GMRES and PageRank give bitwise-identical results for any thread count, using the same binary on the same machine.</p></div>
   <div class="card"><span class="tag">runtime</span><h3>Work-stealing thread pool</h3><p>Futures, task groups, cancellation, four loop schedules and DAG task graphs with critical-path reports.</p></div>
-  <div class="card"><span class="tag">determinism</span><h3>Reproducible reductions</h3><p>Parallel sums, norms, CG, GMRES and PageRank give bitwise-identical results for any thread count.</p></div>
   <div class="card"><span class="tag">compute</span><h3>Sparse &amp; dense linear algebra</h3><p>CSR/CSC/COO, SpMV, blocked GEMM, Conjugate Gradient, GMRES(m), Jacobi preconditioning, Matrix Market I/O.</p></div>
   <div class="card"><span class="tag">graph</span><h3>Graph analytics</h3><p>CSR graphs, parallel BFS, connected components, PageRank and R-MAT generation.</p></div>
   <div class="card"><span class="tag">memory</span><h3>Allocators</h3><p>Block pools, arenas, buffer pools, aligned allocation and allocation tracking.</p></div>

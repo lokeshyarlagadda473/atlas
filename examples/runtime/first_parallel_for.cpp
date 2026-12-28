@@ -26,7 +26,9 @@ int main() {
     const double sum = parallel_reduce(
         policy, 0, n, 0.0,
         [&](std::size_t b, std::size_t e, double acc) {
-          for (std::size_t i = b; i < e; ++i) { acc += data[i]; }
+          for (std::size_t i = b; i < e; ++i) {
+            acc += data[i];
+          }
           return acc;
         },
         std::plus<>{});

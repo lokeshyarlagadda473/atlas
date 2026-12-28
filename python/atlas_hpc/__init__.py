@@ -1,7 +1,7 @@
 """atlas_hpc: deterministic parallel numerics for Python.
 
 Every reduction gives bitwise-identical results for any number of threads,
-so a computation can be reproduced exactly on a laptop or a 64-core server.
+as long as the build and the machine stay the same.
 
     >>> import numpy as np, atlas_hpc as ah
     >>> x = np.random.default_rng(0).standard_normal(1_000_000)
@@ -11,10 +11,16 @@ so a computation can be reproduced exactly on a laptop or a 64-core server.
 
 from __future__ import annotations
 
+import atexit
+
 import numpy as np
 
 from . import _atlas
 from ._atlas import dot, get_num_threads, norm2, set_num_threads
+
+# Stop the worker threads before Python unloads the extension. Joining them
+# during unload can hang on Windows.
+atexit.register(set_num_threads, 0)
 
 __version__ = "0.2.0"
 __atlas_version__ = _atlas.__atlas_version__

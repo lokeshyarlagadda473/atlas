@@ -12,6 +12,8 @@ This report records the change made under [ADR-0005](../docs/architecture/decisi
 
 Runs 48446825017 (`main`) and 48456504667 (this change). These are single runs of 15 repetitions each, using the median.
 
+**Correction, 2026-12-27:** the runners had different CPUs: Intel Xeon 6975P-C for `main` and AMD EPYC 7763 for this change. The 13.09 ms result was also noisy (coefficient of variation 0.483). This table does not isolate the effect of the change; use the laptop comparison, which alternated both versions.
+
 | Benchmark | Threads | main | Chase–Lev | Change |
 |---|---|---|---|---|
 | fork_join | 1 | 1.79 ms | 1.60 ms | 0.89× |
@@ -43,5 +45,5 @@ The other comparison workloads changed by between 0.73× and 1.27× (axpy, gemm,
 
 ## Caveats
 
-- `task_overhead` at 16 threads on the laptop may be slightly slower: its median ratio is 1.12, but individual rounds ranged from 0.93 to 1.28. The Linux runner shows a 2× improvement on the same benchmark. The laptop's 16 threads include hyperthreads and background load, so this result is not conclusive.
+- `task_overhead` at 16 threads on the laptop may be slightly slower: its median ratio is 1.12, but individual rounds ranged from 0.93 to 1.28. The Linux runs show a lower time on the same benchmark, but on different CPUs. The laptop's 16 threads include hyperthreads and background load, so this result is not conclusive.
 - Atlas is still far behind OpenMP on `task_overhead`. Task spawning has a fixed cost per task, so very small tasks remain a poor fit.

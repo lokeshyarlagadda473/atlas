@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 
@@ -77,3 +80,8 @@ def test_errors():
         ah.bfs(3, np.array([[0, 7]]), 0)
     with pytest.raises(ValueError):
         ah.cg(ah.poisson_2d(4, 4), np.ones(16), preconditioner="ilu")
+
+
+def test_python_exits_while_the_pool_is_running():
+    code = "import numpy as np, atlas_hpc as ah; ah.set_num_threads(4); ah.sum(np.ones(100_000))"
+    subprocess.run([sys.executable, "-c", code], check=True, timeout=60)

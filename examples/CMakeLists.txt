@@ -23,3 +23,9 @@ atlas_add_example(degree_histogram graph/degree_histogram.cpp)
 atlas_add_example(profiled_pipeline advanced/profiled_pipeline.cpp)
 atlas_add_example(dataflow advanced/dataflow.cpp)
 atlas_add_example(scientific numerical/scientific.cpp)
+atlas_add_example(load_edge_list graph/load_edge_list.cpp)
+target_compile_definitions(load_edge_list PRIVATE
+  ATLAS_SAMPLE_EDGES="${CMAKE_CURRENT_SOURCE_DIR}/graph/sample_edges.txt")
+
+
+

@@ -15,7 +15,7 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 - `atlas_hpc`, a Python package with sparse solvers, graph algorithms and deterministic parallel reductions. It is built from source (`python/README.md`) and is not on PyPI yet.
 - `atlas-repro`, the Atlas Reproducibility Benchmark: checks whether Atlas, OpenMP and oneTBB give bitwise-identical results across thread counts and runs (sum, dot, conjugate gradient). CI fails if any Atlas result varies. See `research/reproducibility/`.
 - `norm1` for vectors, a glossary page and an `atlas_hpc` tour script, from an outside contributor.
-- Lock-free Chase–Lev work-stealing deques for worker-spawned tasks (ADR-0005, superseding ADR-0002). Fork–join is about 2× faster at 4–16 threads on the development laptop and 3.5× faster at 4 threads on a Linux CI runner (`reports/CHASE_LEV_DEQUES.md`).
+- Lock-free Chase–Lev work-stealing deques for worker-spawned tasks (ADR-0005, superseding ADR-0002). Fork–join is about 2× faster at 4–16 threads on the development laptop (`reports/CHASE_LEV_DEQUES.md`).
 - Stress test asserting that every task runs exactly once across deque growth and concurrent steals.
 - On-demand Linux `perf` profiling workflow (`perf-profile.yml`); vcpkg overlay port `ports/atlas-hpc` tested in CI; quickstart, thread-safety guide and public roadmap.
 - Growth operations documents (`ecosystem/growth/`).

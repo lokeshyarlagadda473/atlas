@@ -1,8 +1,20 @@
 # atlas-hpc
 
-**Deterministic parallel numerics for Python.** Parallel sums, dot products, sparse solvers and graph algorithms that give **bitwise-identical results for any number of threads**, so a result you compute on a laptop is exactly the one you get on a 64-core server.
+**Parallel sums and dot products that give the same bits for any number of threads.** `atlas_hpc` also has CG and GMRES solvers and PageRank built on the same reductions, so a failing numerical test can be replayed exactly. The guarantee covers the same build on the same machine.
 
 Built on [Atlas](https://github.com/lokeshyarlagadda473/atlas), a C++20 work-stealing runtime. Pre-1.0 and CPU-only.
+
+## Installing
+
+Not on PyPI yet; pip builds it from source, which needs Git and a C++20 compiler:
+
+```sh
+pip install "git+https://github.com/lokeshyarlagadda473/atlas@v0.2.0"
+```
+
+CI builds and tests the package with GCC on Linux, Apple Clang on macOS and MSVC on Windows. MinGW is not supported: in a test on one Windows laptop (MinGW GCC 14, python.org Python 3.14), the build needed `LDFLAGS=-static` and the process then did not exit after using the thread pool.
+
+## Quick tour
 
 ```python
 import numpy as np
@@ -11,8 +23,8 @@ import atlas_hpc as ah
 x = np.random.default_rng(0).standard_normal(10_000_000)
 ah.sum(x), ah.dot(x, x), ah.norm2(x)      # same bits for any thread count
 
-A = ah.poisson_2d(256, 256)               # scipy.sparse CSR
-r = ah.cg(A, np.ones(A.shape[0]), rtol=1e-10, preconditioner="jacobi")
+A = ah.poisson_2d(256, 256)               # scipy.sparse CSR (needs SciPy)
+r = ah.cg(A, np.ones(A.shape[0]), rtol=1e-8, preconditioner="jacobi")
 r.converged, r.iterations, r.x
 
 edges = np.array([[0, 1], [1, 2], [3, 4]])
@@ -23,13 +35,15 @@ ah.pagerank(5, edges)
 ah.set_num_threads(8)                     # 0 = all hardware threads
 ```
 
+NumPy is the only required dependency. This tour also needs SciPy (`pip install scipy`): without it `poisson_2d` returns a tuple `(indptr, indices, data, shape)`.
+
 ## Examples
 
 [`examples/atlas_hpc_tour.py`](examples/atlas_hpc_tour.py) compares `ah.sum` with `numpy.sum` on 1-8 threads and prints the bit patterns, solves a `poisson_2d` system with `ah.cg` (optionally plotting the residual history with `--plot out.png`), and runs PageRank on a small edge list.
 
 ## Why bitwise reproducibility?
 
-`numpy.sum` of the same array can give different last bits under different threading or BLAS builds, and OpenMP and oneTBB reductions can change from run to run. That breaks exact regression tests, makes failures hard to replay, and lets results drift between machines. The [Atlas Reproducibility Benchmark](https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility) measures this.
+Floating-point addition depends on order, and many parallel reductions change that order with the thread count or from run to run. That breaks exact regression tests and makes failures hard to replay. The [Atlas Reproducibility Benchmark](https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility) measures this for OpenMP and oneTBB (NumPy is not measured yet). oneTBB's `parallel_deterministic_reduce` was also repeatable in that test.
 
 Reproducibility is guaranteed for the same binary on the same machine, across thread counts and runs. Different CPUs or compilers can still differ.
 

@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -48,6 +49,12 @@ def repo_link(path: str, label: str | None = None) -> str:
     return f"<code>{e(label)}</code>"
 
 
+def page_url(filename: str) -> str:
+    """Public URL of a website page; the home page is the bare directory URL."""
+    base = SITE["site_url"].rstrip("/") + "/"
+    return base if filename == "index.html" else base + filename
+
+
 def layout(filename: str, title: str, body: str, description: str | None = None) -> str:
     depth = filename.count("/")
     prefix = "../" * depth
@@ -57,7 +64,11 @@ def layout(filename: str, title: str, body: str, description: str | None = None)
         nav.append(f'<a href="{prefix}{href}"{current}>{e(label)}</a>')
     desc = e(description or SITE["description"])
     page_title = f"{e(title)} · Atlas" if title != "Home" else f"Atlas · {e(SITE['tagline'])}"
-    canonical = f'<link rel="canonical" href="{e(SITE["site_url"].rstrip("/"))}/{e(filename)}">' if SITE.get("site_url") else ""
+    canonical = ""
+    if SITE.get("site_url"):
+        url = e(page_url(filename))
+        canonical = f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
+    github = f'<a href="{e(SITE["repo_url"])}">GitHub</a>' if SITE.get("repo_configured") else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -66,6 +77,7 @@ def layout(filename: str, title: str, body: str, description: str | None = None)
 <title>{page_title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas">
 <meta property="og:title" content="{page_title}">
 <meta property="og:description" content="{desc}">
 <meta name="twitter:card" content="summary">
@@ -78,7 +90,7 @@ def layout(filename: str, title: str, body: str, description: str | None = None)
 <a class="skip" href="#content">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="{prefix}index.html"><img src="{prefix}assets/favicon.svg" alt="" width="26" height="26">Atlas <small>v{e(SITE['version'])}</small></a>
-  <nav class="main" aria-label="Main">{''.join(nav)}</nav>
+  <nav class="main" aria-label="Main">{''.join(nav)}{github}</nav>
 </div></header>
 <main id="content"><div class="wrap">
 {body}
@@ -167,29 +179,57 @@ def single_table(results: list[dict], names: list[str]) -> str:
 # Pages
 # ---------------------------------------------------------------------------
 
+def repro_summary() -> str:
+    """One paragraph generated from the stored reproducibility results."""
+    path = REPO / "research" / "reproducibility" / "results_laptop.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    rows = {(r["workload"], r["library"], r["method"]): r["distinct_results"] for r in data["results"]}
+
+    def count(library: str, needle: str) -> int:
+        return next(v for (w, lib, m), v in rows.items() if w == "sum" and lib == library and needle in m)
+
+    threads = data["threads"]
+    runs = len(threads) * data["runs_per_thread_count"]
+    return (f"<p>In {runs} runs summing {data['n']:,} numbers on {min(threads)} to {max(threads)} threads, "
+            f"Atlas produced {count('Atlas', 'parallel_reduce')} distinct result and OpenMP "
+            f"<code>reduction(+)</code> with a dynamic schedule produced {count('OpenMP', 'dynamic')}. "
+            f"oneTBB's <code>parallel_deterministic_reduce</code> also produced "
+            f"{count('oneTBB', 'deterministic')}. Measured on one Windows laptop with GCC 15: "
+            f"{repo_link('research/reproducibility/', 'method and raw results')}.</p>")
+
+
 def page_home() -> str:
     return f"""
-<h1>Parallel computing infrastructure you can read, test and measure.</h1>
-<p class="lead">{e(SITE['description'])}</p>
+<h1>Same parallel sum for any number of threads, in C++20 and Python.</h1>
+<p class="lead">Atlas is a library for parallel computing on multicore CPUs. Sums, dot products, CG and GMRES return bitwise-identical results for any thread count, so you can replay a failing test exactly. The guarantee covers the same binary on the same machine.</p>
+{repro_summary()}
+<p><a href="docs/guides/same_sum_any_threads.html">Why does my parallel sum change with the number of threads?</a></p>
 <div class="status">
-  <span class="pill ok">v{e(SITE['version'])} · first release</span>
+  <span class="pill ok">v{e(SITE['version'])} · pre-1.0</span>
   <span class="pill">C++20 · CMake</span>
   <span class="pill">CPU multicore</span>
   <span class="pill">{e(SITE['license'])}</span>
 </div>
 <div class="actions">
-  <a class="btn primary" href="docs/installation/index.html">Install</a>
-  <a class="btn" href="docs/getting_started/first_program.html">First program</a>
-  <a class="btn" href="benchmarks.html">Measured results</a>
+  <a class="btn primary" href="{e(SITE['repo_url'])}">View on GitHub</a>
+  <a class="btn" href="docs/getting_started/first_program.html">Write your first program</a>
+  <a class="btn" href="benchmarks.html">See benchmarks</a>
 </div>
-<pre><code>cmake --preset release
+<h2>Try it from Python</h2>
+<p>Not on PyPI yet. Needs Git and a C++20 compiler; MinGW is not supported.</p>
+<pre><code>pip install "git+{e(SITE['repo_url'])}@v{e(SITE['version'])}"</code></pre>
+<h2>Build the C++ library</h2>
+<p>Needs GCC 11, Clang 15, MSVC 19.3x or newer, CMake 3.25 and Ninja.</p>
+<pre><code>git clone {e(SITE['repo_url'])}
+cd atlas
+cmake --preset release
 cmake --build --preset release
 ctest --preset release</code></pre>
 
 <h2>What Atlas provides today</h2>
 <div class="grid">
+  <div class="card"><span class="tag">determinism</span><h3>Reproducible reductions</h3><p>Parallel sums, norms, CG, GMRES and PageRank give bitwise-identical results for any thread count, using the same binary on the same machine.</p></div>
   <div class="card"><span class="tag">runtime</span><h3>Work-stealing thread pool</h3><p>Futures, task groups, cancellation, four loop schedules and DAG task graphs with critical-path reports.</p></div>
-  <div class="card"><span class="tag">determinism</span><h3>Reproducible reductions</h3><p>Parallel sums, norms, CG, GMRES and PageRank give bitwise-identical results for any thread count.</p></div>
   <div class="card"><span class="tag">compute</span><h3>Sparse &amp; dense linear algebra</h3><p>CSR/CSC/COO, SpMV, blocked GEMM, Conjugate Gradient, GMRES(m), Jacobi preconditioning, Matrix Market I/O.</p></div>
   <div class="card"><span class="tag">graph</span><h3>Graph analytics</h3><p>CSR graphs, parallel BFS, connected components, PageRank and R-MAT generation.</p></div>
   <div class="card"><span class="tag">memory</span><h3>Allocators</h3><p>Block pools, arenas, buffer pools, aligned allocation and allocation tracking.</p></div>
@@ -250,14 +290,15 @@ python scripts/benchmark/run_benchmarks.py --config benchmarks/configs/default.c
         fj_data = json.loads((fj / "results.json").read_text(encoding="utf-8"))
         fj_html = ("<h2>Fork/join latency</h2><p>Time for 10,000 consecutive tiny <code>parallel_for</code> calls; "
                    "lower is better. This is the cost that fine-grained iterative codes pay per parallel step. "
-                   "It grows with the thread count, and improving it is an open item for v0.2.</p>"
+                   "It grows with the thread count. These runs used Atlas " + e(fj_data["metadata"]["atlas"]["version"])
+                   + "; " + repo_link("reports/CHASE_LEV_DEQUES.md", "later scheduler measurements") + " are reported separately.</p>"
                    + scaling_tables(fj_data["results"], ["runtime.fork_join"])
                    + f"<p>Raw data: {repo_link(fj.relative_to(REPO).as_posix() + '/')}</p>")
     unverified = sum(1 for r in res if not r["verified"])
     return f"""
 <h1>Benchmarks</h1>
 <p class="lead">Measured with AtlasBench on a single machine. Every table below is generated from {repo_link(rel + '/results.json', 'results.json')}; {len(res)} instances, {unverified} failed verification.</p>
-<div class="note"><strong>Read with care.</strong> These numbers come from one laptop CPU, so turbo boost, thermal limits and background load cause run-to-run variation (see the CV rows). Baselines are Atlas's own sequential references. <strong>No comparison with Eigen, oneTBB, OpenMP, Kokkos or a vendor BLAS has been made</strong>, and none is implied.</div>
+<div class="note"><strong>Read with care.</strong> These numbers come from one laptop CPU, so turbo boost, thermal limits and background load cause run-to-run variation (see the CV rows). Baselines in these tables are Atlas's own sequential references, measured with Atlas {e(data['metadata']['atlas']['version'])}. A separate comparison with OpenMP, oneTBB, Eigen and OpenBLAS was run once on one laptop with Atlas 0.1.0: Atlas was behind the specialised libraries on dense GEMM and task overhead ({repo_link('reports/PERFORMANCE_REPORT.md', 'performance report')}). Kokkos was not compared. Whether results repeat bit for bit across libraries is measured in the {repo_link('research/reproducibility/', 'reproducibility benchmark')}; see <a href="docs/reproducibility.html">what is guaranteed</a>.</div>
 <h2>Environment</h2>
 {env_table(data['metadata'])}
 <h2>Numerical kernels</h2>
@@ -353,10 +394,11 @@ def page_roadmap() -> str:
     done = ["CPU work-stealing runtime, task groups, cancellation, task graphs", "Deterministic parallel reductions",
             "Memory pools, arenas, buffer pools, tracking", "Dense/sparse kernels, CG, GMRES, Jacobi",
             "CSR graphs, BFS, connected components, PageRank", "Profiling and trace export", "AtlasBench with 22 verified workloads",
-            "Documentation site, website, research infrastructure, CI definitions"]
-    nxt = ["Run CI on Linux, macOS and MSVC and fix findings", "Clean ThreadSanitizer and ASan/UBSan runs",
-           "Reduce fork/join latency at high thread counts", "Independent installation trials by external developers",
-           "vcpkg and Conan recipes", "Comparisons with OpenMP, oneTBB, Eigen and OpenBLAS"]
+            "Documentation site, website, research infrastructure",
+            "CI on Linux, macOS and MSVC, with sanitizer runs", "Lock-free work-stealing deques",
+            "Python bindings (built from source)", "One-machine comparison with OpenMP, oneTBB, Eigen and OpenBLAS"]
+    nxt = ["Fixes for what independent evaluators report", "Solver and graph gaps that users ask for",
+           "A documented stable subset of the API"]
     later = ["Adaptive grain selection", "NUMA-aware allocation", "ILU(0), BiCGStab, float/complex",
              "Direction-optimizing BFS, SSSP", "Hardware performance counters"]
     future = ["CUDA and HIP backends", "Distributed task graphs", "Adaptive scheduling research program"]
@@ -365,8 +407,8 @@ def page_roadmap() -> str:
 <h1>Roadmap</h1>
 <p class="lead">Completed work is separated from proposals. Only the first column exists today.</p>
 <div class="two">
-<div><h2>Completed (v0.1.0)</h2><ul class="plain">{li(done, 'done')}</ul></div>
-<div><h2>Next (v0.2.0)</h2><ul class="plain">{li(nxt, 'planned')}</ul></div>
+<div><h2>Completed (through v0.2.0)</h2><ul class="plain">{li(done, 'done')}</ul></div>
+<div><h2>Next (v0.3.0 candidates)</h2><ul class="plain">{li(nxt, 'planned')}</ul></div>
 </div>
 <div class="two">
 <div><h2>Planned (later 0.x)</h2><ul class="plain">{li(later, 'planned')}</ul></div>
@@ -408,6 +450,21 @@ The Markdown sources are in <code>docs/</code>.</div>
 """
 
 
+def write_sitemap(pages: list[str]) -> None:
+    """Write _site/sitemap.xml: the website pages plus the pages in the MkDocs sitemap."""
+    urls = [page_url(name) for name in pages]
+    docs_map = OUT / "docs" / "sitemap.xml"
+    if docs_map.exists():
+        found = re.findall(r"<loc>(.*?)</loc>", docs_map.read_text(encoding="utf-8"))
+        urls += [html.unescape(url) for url in found]
+    entries = "".join(f"  <url><loc>{e(url)}</loc></url>\n" for url in urls)
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}</urlset>\n",
+        encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--no-docs", action="store_true", help="do not build the MkDocs site into _site/docs")
@@ -440,6 +497,8 @@ def main() -> int:
     if not built_docs:
         (OUT / "docs").mkdir(exist_ok=True)
         (OUT / "docs" / "index.html").write_text(layout("docs/index.html", "Docs", docs_placeholder()), encoding="utf-8")
+    if SITE.get("site_url"):
+        write_sitemap(list(pages))
     print(f"website built in {OUT} (docs {'included' if built_docs else 'placeholder'})")
     return 0
 

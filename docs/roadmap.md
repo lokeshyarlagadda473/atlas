@@ -2,9 +2,9 @@
 
 Atlas is a young project maintained by one student, part-time. This page says what is planned and, as importantly, what decides it. Dates are targets, not promises. The detailed internal plan, with decision gates, is in [`ecosystem/INTERNATIONAL_ROADMAP.md`](https://github.com/lokeshyarlagadda473/atlas/blob/main/ecosystem/INTERNATIONAL_ROADMAP.md).
 
-**Where we are (December 2026):** v0.1.0 released. No independent users have reported in yet. The first external evaluation is starting now — [you can take part](community/early_evaluators.md).
+**Where we are (December 2026):** v0.2.0 released. No independent users have reported in yet. The first external evaluation is starting now — [you can take part](community/early_evaluators.md).
 
-## v0.2.0 — make Atlas easy to evaluate (target: March 2027)
+## v0.2.0 — make Atlas easy to evaluate (released December 2026)
 
 | Item | Status |
 |---|---|

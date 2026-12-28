@@ -1,5 +1,6 @@
 site_name: Atlas Documentation
-site_description: Atlas Open High-Performance Computing Infrastructure — user, developer and architecture documentation.
+site_description: Atlas documentation. C++20 and Python parallel computing with sums and dot products that are identical for any number of threads. CPU only, pre-1.0.
+site_url: https://lokeshyarlagadda473.github.io/atlas/docs/
 docs_dir: docs
 site_dir: site
 strict: true
@@ -48,6 +49,7 @@ nav:
       - Reproducibility: reproducibility.md
       - Known limitations and reproducibility: known_limitations.md
       - Thread-safety guide: guides/thread_safety.md
+      - Same sum for any number of threads: guides/same_sum_any_threads.md
       - Roadmap: roadmap.md
   - Policies:
       - API stability: policies/api_stability.md

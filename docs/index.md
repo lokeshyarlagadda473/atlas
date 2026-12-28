@@ -1,6 +1,6 @@
 # Atlas documentation
 
-Atlas is an open-source C++20 platform for parallel execution, memory management, numerical computing, graph processing and reproducible performance measurement on multicore CPUs.
+Atlas is an open-source C++20 and Python library for parallel computing on multicore CPUs. Its sums and dot products are bitwise identical for any number of threads, when you use the same binary on the same machine. It is pre-1.0 and CPU-only. See [what is guaranteed](reproducibility.md) and [known limitations](known_limitations.md).
 
 !!! note "Release status"
     This documentation describes **Atlas v0.2.0**. Everything documented here is implemented and covered by tests. Planned features are marked as such and listed in `ROADMAP.md` in the repository root.
@@ -9,6 +9,8 @@ Atlas is an open-source C++20 platform for parallel execution, memory management
 
 | I want to… | Go to |
 |---|---|
+| Understand why parallel sums change | [Same sum for any number of threads](guides/same_sum_any_threads.md) |
+| Use Atlas from Python | [Python guide](https://github.com/lokeshyarlagadda473/atlas/tree/main/python) |
 | Build and install Atlas | [Installation](installation/index.md) |
 | Write my first program | [Your first program](getting_started/first_program.md) |
 | Parallelize loops and tasks | [Runtime tutorial](tutorials/runtime.md) |

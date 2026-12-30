@@ -121,6 +121,8 @@ Sum of 4,000,000 values with mixed signs and magnitudes, on 1, 2, 4, 8 and 16 th
 
 Source: the [reproducibility benchmark](https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility), with raw bit patterns, a second run on a Linux CI machine and the command to repeat it. These are results for these setups, not for every OpenMP or oneTBB installation.
 
+A [larger comparison](../performance/reproducibility_comparison.md) covers more data sets, dot products, NumPy and accuracy.
+
 ## Limits
 
 - The guarantee covers the **same binary on the same machine**. A different compiler, different flags, a different CPU or a different Atlas version can change the last bits. See [Reproducibility](../reproducibility.md).

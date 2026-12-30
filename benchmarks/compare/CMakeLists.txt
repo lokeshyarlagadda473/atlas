@@ -124,7 +124,7 @@ endif()
 
 # atlas-repro: the Atlas Reproducibility Benchmark (bitwise results across
 # thread counts and runs, for Atlas, OpenMP and oneTBB).
-add_executable(atlas-repro main_repro.cpp)
+add_executable(atlas-repro main_repro.cpp repro_sweep.cpp)
 target_link_libraries(atlas-repro PRIVATE Atlas::atlas)
 atlas_configure_target(atlas-repro)
 target_compile_options(atlas-repro PRIVATE
@@ -146,4 +146,8 @@ if(ATLAS_BUILD_TESTS)
   add_test(NAME benchmark.repro_smoke
     COMMAND atlas-repro --threads 1,2,3,4 --runs 2 --n 200000 --grid 48 --cg-iters 40)
   set_tests_properties(benchmark.repro_smoke PROPERTIES LABELS benchmarks TIMEOUT 300)
+  add_test(NAME benchmark.repro_sweep_smoke
+    COMMAND atlas-repro --sweep ${CMAKE_CURRENT_BINARY_DIR}/sweep_smoke --threads 1,2,3,4 --runs 2
+            --sizes 20000)
+  set_tests_properties(benchmark.repro_sweep_smoke PROPERTIES LABELS benchmarks TIMEOUT 300)
 endif()

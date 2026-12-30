@@ -916,6 +916,48 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tutorials/classroom_lab.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Classroom lab (60 minutes)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://colab.research.google.com/github/lokeshyarlagadda473/atlas/blob/main/examples/notebooks/same_sum_any_threads.ipynb" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python notebook (Colab)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1274,6 +1316,27 @@
   
   <span class="md-ellipsis">
     Library comparisons
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="performance/reproducibility_comparison.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Same bits at every thread count
   </span>
   
 
@@ -1940,6 +2003,7 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build/compare<span c
 ./build/compare/benchmarks/compare/atlas-repro<span class="w"> </span>--threads<span class="w"> </span><span class="m">1</span>,2,4,8<span class="w"> </span>--runs<span class="w"> </span><span class="m">5</span>
 </code></pre></div>
 <p>The tool prints how many distinct bit patterns each library produced, and exits with status 1 if any Atlas result varied. Results from two machines, including OpenMP and oneTBB, are in the <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility">benchmark report</a>.</p>
+<p>For sums and dot products on several data sets, with NumPy and the error against an exact reference, see <a href="performance/reproducibility_comparison.html">Same bits at every thread count?</a>.</p>
 <p>For results that must match across different machines, use an order-independent summation library such as ReproBLAS. Atlas does not provide that.</p>
 
 

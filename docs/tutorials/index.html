@@ -709,6 +709,17 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="index.html" class="md-nav__link md-nav__link--active">
         
   
@@ -718,6 +729,34 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#python-notebook-and-classroom-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      Python notebook and classroom lab
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -841,6 +880,48 @@
   
   <span class="md-ellipsis">
     Benchmarking
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="classroom_lab.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Classroom lab (60 minutes)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://colab.research.google.com/github/lokeshyarlagadda473/atlas/blob/main/examples/notebooks/same_sum_any_threads.ipynb" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python notebook (Colab)
   </span>
   
 
@@ -1208,6 +1289,27 @@
   
   <span class="md-ellipsis">
     Library comparisons
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/reproducibility_comparison.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Same bits at every thread count
   </span>
   
 
@@ -1761,6 +1863,23 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#python-notebook-and-classroom-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      Python notebook and classroom lab
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1775,7 +1894,7 @@
 
 
 <h1 id="tutorials">Tutorials<a class="headerlink" href="#tutorials" title="Permanent link">&para;</a></h1>
-<p>Each tutorial is built around a runnable example in <code>examples/</code>. Every example is compiled and executed by <code>ctest</code>, so the code shown here is checked on every build.</p>
+<p>Each C++ tutorial is built around a runnable example in <code>examples/</code>. Every example is compiled and executed by <code>ctest</code>, so the code shown here is checked on every build.</p>
 <table>
 <thead>
 <tr>
@@ -1811,6 +1930,12 @@
 </tbody>
 </table>
 <p>Include everything with <code>#include &lt;atlas/atlas.hpp&gt;</code>, or individual modules (<code>&lt;atlas/runtime.hpp&gt;</code>, <code>&lt;atlas/compute.hpp&gt;</code>, …).</p>
+<h2 id="python-notebook-and-classroom-lab">Python notebook and classroom lab<a class="headerlink" href="#python-notebook-and-classroom-lab" title="Permanent link">&para;</a></h2>
+<p>These need only a browser and a Google account for Colab. <code>ctest</code> does not run them.</p>
+<ul>
+<li><strong>Notebook: same sum, any number of threads.</strong> Why a parallel sum changes with the thread count, first in plain Python and then with <code>atlas_hpc</code>. <a href="https://colab.research.google.com/github/lokeshyarlagadda473/atlas/blob/main/examples/notebooks/same_sum_any_threads.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></li>
+<li><strong><a href="classroom_lab.html">Classroom lab</a>.</strong> A 60-minute lesson built on the notebook, with questions, answers and a teacher note.</li>
+</ul>
 
 
 

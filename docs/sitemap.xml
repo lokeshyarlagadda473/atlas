@@ -2,238 +2,246 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/index.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/glossary.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/known_limitations.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/project_overview.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/reproducibility.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/roadmap.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/troubleshooting.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/api/index.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/backend.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/graph.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/memory.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/numerical.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/overview.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/profiling.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/runtime.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/scheduler.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/task_graphs.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/decisions/index.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/decisions/0001-component-libraries.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/decisions/0002-lock-based-deques.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/decisions/0003-deterministic-reductions.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/decisions/0004-error-model.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/architecture/decisions/0005-chase-lev-deques.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/community/developer_feedback.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/community/early_evaluators.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/community/first_contributions.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/community/installation_validation.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/index.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/api_conventions.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/building.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/coding_standards.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/commit_id_mapping.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/debugging.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/release.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/repository.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/source_release_checklist_v0.1.0.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/contributing/testing.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/getting_started/index.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/getting_started/first_program.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/getting_started/first_time_developer.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/getting_started/quickstart.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/guides/same_sum_any_threads.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/guides/thread_safety.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/installation/index.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/performance/benchmarking.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/performance/comparisons.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://lokeshyarlagadda473.github.io/atlas/docs/performance/reproducibility_comparison.html</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/performance/results.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/policies/api_stability.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/policies/support.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/release_notes/v0.1.0.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/release_notes/v0.2.0.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/research/index.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/index.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/benchmarking.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/classroom_lab.html</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/graph.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/memory.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/numerical.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/profiling.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/runtime.html</loc>
-         <lastmod>2026-12-28</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
 </urlset>

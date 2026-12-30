@@ -1,0 +1,2375 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Atlas documentation. C++20 and Python parallel computing with sums and dot products that are identical for any number of threads. CPU only, pre-1.0.">
+      
+      
+      
+        <link rel="canonical" href="https://lokeshyarlagadda473.github.io/atlas/docs/tutorials/classroom_lab.html">
+      
+      
+        <link rel="prev" href="benchmarking.html">
+      
+      
+        <link rel="next" href="../architecture/overview.html">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.49">
+    
+    
+      
+        <title>Classroom lab (60 minutes) - Atlas Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.6f8fc17f.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#classroom-lab-same-sum-any-number-of-threads" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Atlas Documentation" class="md-header__button md-logo" aria-label="Atlas Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Atlas Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Classroom lab (60 minutes)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Atlas Documentation" class="md-nav__button md-logo" aria-label="Atlas Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Atlas Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project_overview.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Project overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Getting started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Getting started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/quickstart.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    10-minute quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/first_time_developer.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First-time developer guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/first_program.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your first program
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproducibility.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reproducibility
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../known_limitations.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Known limitations and reproducibility
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/thread_safety.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Thread-safety guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/same_sum_any_threads.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Same sum for any number of threads
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Roadmap
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Policies
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Policies
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../policies/api_stability.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API stability
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../policies/support.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Support
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="runtime.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="memory.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Memory
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="numerical.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Numerical computing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="graph.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Graph computing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="profiling.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="benchmarking.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Benchmarking
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Classroom lab (60 minutes)
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="classroom_lab.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Classroom lab (60 minutes)
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      Learning goals
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prerequisites
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Plan
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-to-5-min-start-the-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      0 to 5 min: Start the install
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-to-15-min-rounding-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      5 to 15 min: Rounding by hand
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-to-27-min-break-the-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      15 to 27 min: Break the sum
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-to-39-min-fix-the-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      27 to 39 min: Fix the sum
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-to-47-min-use-a-real-parallel-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      39 to 47 min: Use a real parallel library
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-to-55-min-find-the-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      47 to 55 min: Find the limits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-to-60-min-exit-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      55 to 60 min: Exit question
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expected-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected answers
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expected answers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example output
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teacher-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      Teacher note
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://colab.research.google.com/github/lokeshyarlagadda473/atlas/blob/main/examples/notebooks/same_sum_any_threads.ipynb" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python notebook (Colab)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/overview.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/runtime.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Runtime
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/scheduler.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scheduler
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/task_graphs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Task dependency model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/memory.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Memory
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/numerical.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Numerical subsystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/graph.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Graph subsystem
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/backend.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backend
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/profiling.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Profiling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/decisions/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Decision records
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Performance
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Performance
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/benchmarking.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Benchmark methodology
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/results.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Measured results
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/comparisons.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Library comparisons
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../performance/reproducibility_comparison.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Same bits at every thread count
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Research
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Community
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            Community
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/early_evaluators.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Early evaluator program
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/installation_validation.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installation validation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/developer_feedback.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Feedback report
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/first_contributions.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    First contributions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Contributing
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            Contributing
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Developer guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/repository.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Repository structure
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/building.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Building
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/coding_standards.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Coding standards
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/api_conventions.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    API conventions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/testing.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Testing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/debugging.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Debugging
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/release.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release procedure
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/source_release_checklist_v0.1.0.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    v0.1.0 source release checklist
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/commit_id_mapping.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Commit id mapping
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_13" id="__nav_13_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Release notes
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Release notes
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release_notes/v0.2.0.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    v0.2.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release_notes/v0.1.0.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    v0.1.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      Learning goals
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prerequisites
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Plan
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0-to-5-min-start-the-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      0 to 5 min: Start the install
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-to-15-min-rounding-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      5 to 15 min: Rounding by hand
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-to-27-min-break-the-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      15 to 27 min: Break the sum
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-to-39-min-fix-the-sum" class="md-nav__link">
+    <span class="md-ellipsis">
+      27 to 39 min: Fix the sum
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-to-47-min-use-a-real-parallel-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      39 to 47 min: Use a real parallel library
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-to-55-min-find-the-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      47 to 55 min: Find the limits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-to-60-min-exit-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      55 to 60 min: Exit question
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#expected-answers" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected answers
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Expected answers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example output
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teacher-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      Teacher note
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="classroom-lab-same-sum-any-number-of-threads">Classroom lab: same sum, any number of threads<a class="headerlink" href="#classroom-lab-same-sum-any-number-of-threads" title="Permanent link">&para;</a></h1>
+<p>A 60-minute lab on why a parallel floating-point sum changes with the number of threads, and how a deterministic reduction avoids it. Students work in a browser with one notebook. It has not been used in a class yet; if you try it, please <a href="https://github.com/lokeshyarlagadda473/atlas/issues">open an issue</a> and say what went wrong.</p>
+<p><a href="https://colab.research.google.com/github/lokeshyarlagadda473/atlas/blob/main/examples/notebooks/same_sum_any_threads.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<p>The notebook file is <a href="https://github.com/lokeshyarlagadda473/atlas/blob/main/examples/notebooks/same_sum_any_threads.ipynb"><code>examples/notebooks/same_sum_any_threads.ipynb</code></a>.</p>
+<h2 id="learning-goals">Learning goals<a class="headerlink" href="#learning-goals" title="Permanent link">&para;</a></h2>
+<p>After the lab, students can:</p>
+<ol>
+<li>show with an example that floating-point addition is not associative;</li>
+<li>explain why a sum with one chunk per thread depends on the number of threads;</li>
+<li>state the two rules that make a parallel sum reproducible, and use them in code;</li>
+<li>tell the difference between a <em>reproducible</em> result and an <em>accurate</em> one, and say where the guarantee stops.</li>
+</ol>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Students:</strong> basic Python (loops, functions, lists). They should know that a computer stores decimals with limited precision. No C++, NumPy or parallel programming experience is needed.</li>
+<li><strong>Equipment:</strong> one computer per student or pair, with a browser, internet access and a Google account for Colab. Without Colab, use Jupyter on Linux or macOS with Git and a C++20 compiler.</li>
+</ul>
+<h2 id="plan">Plan<a class="headerlink" href="#plan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Minutes</th>
+<th>Step</th>
+<th>Notebook section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td><a href="#0-to-5-min-start-the-install">Start the install</a></td>
+<td>Set-up</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td><a href="#5-to-15-min-rounding-by-hand">Rounding by hand</a></td>
+<td>on paper</td>
+</tr>
+<tr>
+<td>15–27</td>
+<td><a href="#15-to-27-min-break-the-sum">Break the sum</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>27–39</td>
+<td><a href="#27-to-39-min-fix-the-sum">Fix the sum</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>39–47</td>
+<td><a href="#39-to-47-min-use-a-real-parallel-library">Use a real parallel library</a></td>
+<td>3</td>
+</tr>
+<tr>
+<td>47–55</td>
+<td><a href="#47-to-55-min-find-the-limits">Find the limits</a></td>
+<td>4</td>
+</tr>
+<tr>
+<td>55–60</td>
+<td><a href="#55-to-60-min-exit-question">Exit question</a></td>
+<td>on paper</td>
+</tr>
+</tbody>
+</table>
+<p>Answers are <a href="#expected-answers">at the end</a>.</p>
+<h3 id="0-to-5-min-start-the-install">0 to 5 min: Start the install<a class="headerlink" href="#0-to-5-min-start-the-install" title="Permanent link">&para;</a></h3>
+<p>Open the notebook, choose <strong>File &gt; Save a copy in Drive</strong>, and run the install cell. It compiles Atlas from source, which takes a while. Leave it running and go on with the next step on paper.</p>
+<h3 id="5-to-15-min-rounding-by-hand">5 to 15 min: Rounding by hand<a class="headerlink" href="#5-to-15-min-rounding-by-hand" title="Permanent link">&para;</a></h3>
+<p>Near <code>1e16</code>, neighbouring <code>float</code> values are 2 apart, so <code>1e16 + 1</code> cannot be stored. It is rounded to <code>1e16</code>, and <code>-1e16 + 1</code> is rounded to <code>-1e16</code>.</p>
+<p>Take the four numbers <code>1e16, 1, -1e16, 1</code>.</p>
+<ul>
+<li><strong>Q1.</strong> What is the exact sum?</li>
+<li><strong>Q2.</strong> What does a computer get when it adds them from left to right?</li>
+<li><strong>Q3.</strong> Two threads each add two neighbouring numbers, then the two totals are added. What is the result now?</li>
+<li><strong>Q4.</strong> Which law of ordinary arithmetic has failed?</li>
+</ul>
+<h3 id="15-to-27-min-break-the-sum">15 to 27 min: Break the sum<a class="headerlink" href="#15-to-27-min-break-the-sum" title="Permanent link">&para;</a></h3>
+<p>Before running section 1, write down a prediction: will 1, 2, 3, 4 and 8 chunks give the same answer? Then run both cells.</p>
+<ul>
+<li><strong>Q5.</strong> Which digits change, and which stay the same?</li>
+<li><strong>Q6.</strong> The cell uses no threads. Why does it still tell us something about parallel sums?</li>
+</ul>
+<p>Real threads finish in an unpredictable order. Imitate that by adding the same eight chunk totals in random orders. Run this in a new cell:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="n">totals</span> <span class="o">=</span> <span class="p">[</span><span class="n">plain_sum</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">array_split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
+<span class="n">results</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+    <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">totals</span><span class="p">)</span>
+    <span class="n">results</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">plain_sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">totals</span><span class="p">))</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">),</span> <span class="s2">&quot;different results&quot;</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><strong>Q7.</strong> The number of chunks is now fixed at 8. Why can the result still change?</li>
+</ul>
+<h3 id="27-to-39-min-fix-the-sum">27 to 39 min: Fix the sum<a class="headerlink" href="#27-to-39-min-fix-the-sum" title="Permanent link">&para;</a></h3>
+<p>Read <code>fixed_pieces</code> in section 2 and run it.</p>
+<ul>
+<li><strong>Q8.</strong> Which line makes the piece size independent of the thread count? Which line keeps the order fixed?</li>
+</ul>
+<p>Now change the piece size. Run this in a new cell:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">piece</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">16384</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">piece</span><span class="p">,</span> <span class="p">{</span><span class="n">fixed_pieces</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">threads</span><span class="p">,</span> <span class="n">piece</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span> <span class="k">for</span> <span class="n">threads</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)})</span>
+</code></pre></div>
+<ul>
+<li><strong>Q9.</strong> What happens when only the thread count changes? What happens when the piece size changes? What does this mean for someone who wants to repeat your result?</li>
+</ul>
+<h3 id="39-to-47-min-use-a-real-parallel-library">39 to 47 min: Use a real parallel library<a class="headerlink" href="#39-to-47-min-use-a-real-parallel-library" title="Permanent link">&para;</a></h3>
+<p>Run section 3, which gives the same data to Atlas.</p>
+<ul>
+<li><strong>Q10.</strong> How many different results do you see over all thread counts and runs?</li>
+<li><strong>Q11.</strong> Atlas does not control which thread adds which piece. Why does that not matter?</li>
+</ul>
+<p>If the install has not finished, use the <a href="#example-output">example output</a> and run the cell later.</p>
+<h3 id="47-to-55-min-find-the-limits">47 to 55 min: Find the limits<a class="headerlink" href="#47-to-55-min-find-the-limits" title="Permanent link">&para;</a></h3>
+<p>Run section 4. Compare your <code>atlas_hpc.sum</code> bits with a neighbour's, then run this in a new cell:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">ah</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">ah</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>  <span class="c1"># the same numbers in reverse order</span>
+</code></pre></div>
+<ul>
+<li><strong>Q12.</strong> Is the Atlas result the closest to <code>math.fsum</code>? Should it be?</li>
+<li><strong>Q13.</strong> Do the two lines above have to match?</li>
+<li><strong>Q14.</strong> Your result matches your neighbour's. Does Atlas promise that?</li>
+</ul>
+<h3 id="55-to-60-min-exit-question">55 to 60 min: Exit question<a class="headerlink" href="#55-to-60-min-exit-question" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Q15.</strong> A colleague says: "Our simulation gives a different total on 16 threads than on 8, so there must be a bug." Answer in two or three sentences.</li>
+</ul>
+<h2 id="expected-answers">Expected answers<a class="headerlink" href="#expected-answers" title="Permanent link">&para;</a></h2>
+<details>
+<summary>Show the answers</summary>
+
+<ul>
+<li><strong>Q1.</strong> 2.</li>
+<li><strong>Q2.</strong> 1. The first <code>1</code> is lost, <code>1e16</code> and <code>-1e16</code> cancel, and the last <code>1</code> survives.</li>
+<li><strong>Q3.</strong> 0. Both <code>1</code>s are lost: the totals are <code>1e16</code> and <code>-1e16</code>.</li>
+<li><strong>Q4.</strong> The associative law. (The commutative law still holds: <code>a + b == b + a</code>.)</li>
+<li><strong>Q5.</strong> Only the last few digits change. In our run the first 13 significant digits agreed for every chunk count.</li>
+<li><strong>Q6.</strong> It groups the numbers exactly as a one-chunk-per-thread sum would. The grouping causes the change, not the threads themselves.</li>
+<li><strong>Q7.</strong> The totals are added in a different order, so different roundings happen. The number printed varies from run to run; it is usually more than 1.</li>
+<li><strong>Q8.</strong> The line that builds <code>pieces</code> uses <code>piece</code>, not <code>threads</code>. <code>pool.map</code> returns the totals in input order, and <code>plain_sum</code> adds them from left to right.</li>
+<li><strong>Q9.</strong> Changing the thread count changes nothing: each line shows one value. Changing the piece size can change the last digits, and does here. The piece size is part of the input, so it must be kept fixed and reported.</li>
+<li><strong>Q10.</strong> One.</li>
+<li><strong>Q11.</strong> Each piece total is the same whoever computes it, and the totals are always added in the same order.</li>
+<li><strong>Q12.</strong> It need not be. In our run the plain loop and NumPy were both closer. Reproducible means the same answer every time, not a better one.</li>
+<li><strong>Q13.</strong> No. Reversing the data changes which numbers are added together. The guarantee is for the same input in the same order.</li>
+<li><strong>Q14.</strong> No. The promise covers the same binary on the same machine. A match between two machines is common when they are similar, but it is not guaranteed.</li>
+<li><strong>Q15.</strong> A good answer says that a different total is not proof of a bug, because the thread count can change the grouping and so the rounding. It adds that a tiny relative difference fits this explanation and a large one needs investigation. A deterministic reduction would remove this cause and make the comparison exact.</li>
+</ul>
+
+</details>
+
+<h3 id="example-output">Example output<a class="headerlink" href="#example-output" title="Permanent link">&para;</a></h3>
+<p>From one Windows laptop (Python 3.14, NumPy 2.6.0, Atlas 0.2.0 built with GCC 14). Your digits may differ.</p>
+<div class="highlight"><pre><span></span><code>Section 1, one chunk per thread
+1 chunks  -216927081.59054422     -0x1.9dc16d32e5bd0p+27
+2 chunks  -216927081.59054676     -0x1.9dc16d32e5c25p+27
+3 chunks  -216927081.59054828     -0x1.9dc16d32e5c58p+27
+4 chunks  -216927081.59055018     -0x1.9dc16d32e5c98p+27
+8 chunks  -216927081.59054434     -0x1.9dc16d32e5bd4p+27
+
+Section 3, Atlas
+1 threads  -0x1.9dc16d32e5bfcp+27
+2 threads  -0x1.9dc16d32e5bfcp+27
+3 threads  -0x1.9dc16d32e5bfcp+27
+4 threads  -0x1.9dc16d32e5bfcp+27
+8 threads  -0x1.9dc16d32e5bfcp+27
+different results: 1
+</code></pre></div>
+<h2 id="teacher-note">Teacher note<a class="headerlink" href="#teacher-note" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Before class.</strong> Run the whole notebook once on the network your students will use, and time the install cell. If it is slow, ask students to start it before the lesson. Colab may delete an idle session, and a new session needs the install again.</li>
+<li><strong>If the install fails.</strong> Everything up to minute 39 works without Atlas. For the rest, use the example output above.</li>
+<li><strong>Common mistake 1:</strong> "Threads make arithmetic wrong." Every answer here is a correctly performed sequence of rounded additions. Q6 addresses this.</li>
+<li><strong>Common mistake 2:</strong> "Reproducible means accurate." Q12 addresses this.</li>
+<li><strong>Common mistake 3:</strong> testing with whole numbers or with Python's built-in <code>sum</code>. Sums of moderate whole numbers are exact in <code>float</code>, so nothing changes. Since Python 3.12 the built-in <code>sum</code> corrects most rounding errors, which can hide the effect.</li>
+<li><strong>Short of time?</strong> Drop the random-order cell and Q7. <strong>Extra time?</strong> Ask students to replace <code>x</code> with whole numbers, <code>rng.integers(-1000, 1000, n).astype(float)</code>, and explain why every chunk count now agrees.</li>
+<li><strong>Other tools.</strong> Atlas is not the only solution. oneTBB has <code>parallel_deterministic_reduce</code>, and ReproBLAS targets results that do not depend on summation order. The guide <a href="../guides/same_sum_any_threads.html">Same sum for any number of threads</a> compares them, and <a href="../reproducibility.html">Reproducibility</a> states the exact Atlas guarantee.</li>
+<li><strong>C++ classes.</strong> The <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/university-kit">university kit</a> has a C++ version of this topic.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+      
+    
+  </body>
+</html>

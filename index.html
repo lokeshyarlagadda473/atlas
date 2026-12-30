@@ -26,7 +26,7 @@
 
 <h1>Same parallel sum for any number of threads, in C++20 and Python.</h1>
 <p class="lead">Atlas is a library for parallel computing on multicore CPUs. Sums, dot products, CG and GMRES return bitwise-identical results for any thread count, so you can replay a failing test exactly. The guarantee covers the same binary on the same machine.</p>
-<p>In 25 runs summing 4,000,000 numbers on 1 to 16 threads, Atlas produced 1 distinct result and OpenMP <code>reduction(+)</code> with a dynamic schedule produced 20. oneTBB's <code>parallel_deterministic_reduce</code> also produced 1. Measured on one Windows laptop with GCC 15: <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility/">method and raw results</a>.</p>
+<p>In 25 runs summing 4,000,000 numbers on 1 to 16 threads, Atlas produced 1 distinct result and OpenMP <code>reduction(+)</code> with a dynamic schedule produced 20. oneTBB's <code>parallel_deterministic_reduce</code> also produced 1. Measured on one Windows laptop with GCC 14.2: <a href="https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility/">method and raw results</a>.</p>
 <p><a href="docs/guides/same_sum_any_threads.html">Why does my parallel sum change with the number of threads?</a></p>
 <div class="status">
   <span class="pill ok">v0.2.0 · pre-1.0</span>

@@ -6,6 +6,7 @@ All notable changes to Atlas are documented here. The format follows [Keep a Cha
 
 ### Added
 - A model check of the work-stealing deque with Relacy, which also confirms that planted bugs are caught. See `tests/model/README.md` for what it covers and what it does not.
+- A Python notebook, `examples/notebooks/same_sum_any_threads.ipynb`, and a 60-minute classroom lab on why parallel sums change with the number of threads.
 - `scripts/benchmark/run_reproducibility.py`: compares the bits of sums and dot products from Atlas, OpenMP, oneTBB and NumPy at 1 to 16 threads on five data sets, with the error against an exact reference. Results are in `docs/performance/reproducibility_comparison.md`.
 
 ## [0.2.0] — 2026-12-23

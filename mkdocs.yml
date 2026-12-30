@@ -62,6 +62,8 @@ nav:
       - Graph computing: tutorials/graph.md
       - Profiling: tutorials/profiling.md
       - Benchmarking: tutorials/benchmarking.md
+      - Classroom lab (60 minutes): tutorials/classroom_lab.md
+      - Python notebook (Colab): https://colab.research.google.com/github/lokeshyarlagadda473/atlas/blob/main/examples/notebooks/same_sum_any_threads.ipynb
   - Architecture:
       - Overview: architecture/overview.md
       - Runtime: architecture/runtime.md

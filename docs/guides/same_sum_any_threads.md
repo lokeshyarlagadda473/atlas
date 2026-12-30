@@ -109,7 +109,7 @@ Output on the same laptop (NumPy 2.5.5):
 
 ## Measured comparison
 
-Sum of 4,000,000 values with mixed signs and magnitudes, on 1, 2, 4, 8 and 16 threads, five runs each (25 runs per row). Windows laptop with 16 hardware threads, GCC 15 (MinGW, libgomp), oneTBB 2023.2, Atlas 0.2.0.
+Sum of 4,000,000 values with mixed signs and magnitudes, on 1, 2, 4, 8 and 16 threads, five runs each (25 runs per row). Windows laptop with 16 hardware threads, GCC 14.2 (MinGW, libgomp), oneTBB 2023.2, Atlas 0.2.0.
 
 | Method | Distinct results in 25 runs | Largest relative spread |
 |---|---|---|

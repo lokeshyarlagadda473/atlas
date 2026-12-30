@@ -194,7 +194,7 @@ def repro_summary() -> str:
             f"Atlas produced {count('Atlas', 'parallel_reduce')} distinct result and OpenMP "
             f"<code>reduction(+)</code> with a dynamic schedule produced {count('OpenMP', 'dynamic')}. "
             f"oneTBB's <code>parallel_deterministic_reduce</code> also produced "
-            f"{count('oneTBB', 'deterministic')}. Measured on one Windows laptop with GCC 15: "
+            f"{count('oneTBB', 'deterministic')}. Measured on one Windows laptop with GCC 14.2: "
             f"{repo_link('research/reproducibility/', 'method and raw results')}.</p>")
 
 

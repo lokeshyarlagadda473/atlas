@@ -14,7 +14,7 @@ Sum the same 4,000,000 numbers in parallel on 1, 2, 4, 8 and 16 threads, five ti
 | OpenMP `reduction(+)`, dynamic schedule | 20 |
 | oneTBB `parallel_reduce` | 20 |
 
-Measured on one Windows laptop with GCC 15. The differences are small (about 1e-13 relative), but they stop you from replaying a failing test exactly. In Atlas, repeatable reductions are the default, and the dot products, Conjugate Gradient, GMRES and PageRank are built on them. The guarantee covers the same binary on the same machine. [Method, raw bit patterns and how to run it yourself](research/reproducibility/README.md).
+Measured on one Windows laptop with GCC 14.2. The differences are small (about 1e-13 relative), but they stop you from replaying a failing test exactly. In Atlas, repeatable reductions are the default, and the dot products, Conjugate Gradient, GMRES and PageRank are built on them. The guarantee covers the same binary on the same machine. [Method, raw bit patterns and how to run it yourself](research/reproducibility/README.md).
 
 Around that, Atlas provides a work-stealing thread pool, task graphs, memory pools, sparse and dense linear algebra, graph algorithms and a benchmark harness, all for multicore CPUs.
 

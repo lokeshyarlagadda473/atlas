@@ -34,7 +34,7 @@ OpenMP and oneTBB are optional. If either is missing it shows as "not built". Th
 - **varies with thread count:** stable when the thread count is fixed, but differs between thread counts.
 - **varies run to run:** differs even between two runs with the same thread count.
 
-## Results: Windows laptop, 16 hardware threads, GCC 15 (MinGW, libgomp), oneTBB 2023.2, Atlas 0.2.0
+## Results: Windows laptop, 16 hardware threads, GCC 14.2 (MinGW, libgomp), oneTBB 2023.2, Atlas 0.2.0
 
 Thread counts 1, 2, 4, 8 and 16; 5 runs each, so 25 runs per row.
 

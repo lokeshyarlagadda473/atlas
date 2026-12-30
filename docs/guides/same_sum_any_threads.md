@@ -109,7 +109,7 @@ Output on the same laptop (NumPy 2.5.5):
 
 ## Measured comparison
 
-Sum of 4,000,000 values with mixed signs and magnitudes, on 1, 2, 4, 8 and 16 threads, five runs each (25 runs per row). Windows laptop with 16 hardware threads, GCC 15 (MinGW, libgomp), oneTBB 2023.2, Atlas 0.2.0.
+Sum of 4,000,000 values with mixed signs and magnitudes, on 1, 2, 4, 8 and 16 threads, five runs each (25 runs per row). Windows laptop with 16 hardware threads, GCC 14.2 (MinGW, libgomp), oneTBB 2023.2, Atlas 0.2.0.
 
 | Method | Distinct results in 25 runs | Largest relative spread |
 |---|---|---|
@@ -120,6 +120,8 @@ Sum of 4,000,000 values with mixed signs and magnitudes, on 1, 2, 4, 8 and 16 th
 | oneTBB `parallel_reduce` | 20 | 2.4e-13 |
 
 Source: the [reproducibility benchmark](https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility), with raw bit patterns, a second run on a Linux CI machine and the command to repeat it. These are results for these setups, not for every OpenMP or oneTBB installation.
+
+A [larger comparison](../performance/reproducibility_comparison.md) covers more data sets, dot products, NumPy and accuracy.
 
 ## Limits
 

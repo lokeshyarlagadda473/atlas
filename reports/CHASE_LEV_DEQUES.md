@@ -4,7 +4,7 @@ This report records the change made under [ADR-0005](../docs/architecture/decisi
 
 ## Correctness
 
-- Local tests (Windows, GCC 15): 379/379 pass.
+- Local tests (Windows, GCC 14.2): 379/379 pass.
 - Stress suite: 5 consecutive passes.
 - CI on branch `perf/chase-lev`: all 14 build and test jobs pass (Linux GCC/Clang, macOS Clang, Windows MSVC, coverage, consumers, vcpkg port). ThreadSanitizer, ASan+UBSan, stress-tsan and stress-asan are also clean.
 

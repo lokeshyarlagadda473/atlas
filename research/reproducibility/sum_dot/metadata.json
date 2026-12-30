@@ -1,0 +1,477 @@
+{
+ "date_utc": "2026-12-30 04:37",
+ "commit": "39dbb3902a7bb9d8dce65fe9bb3504ea6f020011",
+ "dirty": false,
+ "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+ "os": "Windows 10.0.26300 AMD64",
+ "python": "3.14.0",
+ "threads": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "repetitions": 10,
+ "sizes": [
+  10000,
+  1000000
+ ],
+ "cmake": {
+  "ATLAS_MARCH_NATIVE": "OFF",
+  "CMAKE_BUILD_TYPE": "Release",
+  "CMAKE_CXX_FLAGS": "",
+  "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG"
+ },
+ "build": {
+  "atlas_version": "0.2.0",
+  "compiler": "GCC 14.2.0",
+  "hardware_threads": 16,
+  "openmp_macro": 201511,
+  "onetbb_version": "2023.2.0",
+  "onetbb_runtime_interface": 12200,
+  "participation": [
+   {
+    "library": "Atlas",
+    "method": "parallel_reduce",
+    "schedule": "default partitions",
+    "n": 10000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 4,
+     "6": 6,
+     "7": 5,
+     "8": 6,
+     "9": 6,
+     "10": 7,
+     "11": 6,
+     "12": 8,
+     "13": 7,
+     "14": 9,
+     "15": 10,
+     "16": 9
+    }
+   },
+   {
+    "library": "OpenMP",
+    "method": "reduction(+)",
+    "schedule": "static",
+    "n": 10000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 9,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15,
+     "16": 16
+    }
+   },
+   {
+    "library": "OpenMP",
+    "method": "reduction(+)",
+    "schedule": "dynamic chunk=4096",
+    "n": 10000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 3,
+     "7": 3,
+     "8": 3,
+     "9": 3,
+     "10": 3,
+     "11": 3,
+     "12": 3,
+     "13": 3,
+     "14": 3,
+     "15": 3,
+     "16": 3
+    }
+   },
+   {
+    "library": "oneTBB",
+    "method": "parallel_reduce",
+    "schedule": "auto_partitioner",
+    "n": 10000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 4,
+     "6": 5,
+     "7": 6,
+     "8": 5,
+     "9": 4,
+     "10": 6,
+     "11": 5,
+     "12": 5,
+     "13": 6,
+     "14": 6,
+     "15": 8,
+     "16": 5
+    }
+   },
+   {
+    "library": "oneTBB",
+    "method": "parallel_deterministic_reduce",
+    "schedule": "simple_partitioner grain=4096",
+    "n": 10000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 4,
+     "7": 4,
+     "8": 4,
+     "9": 4,
+     "10": 4,
+     "11": 4,
+     "12": 4,
+     "13": 4,
+     "14": 4,
+     "15": 4,
+     "16": 4
+    }
+   },
+   {
+    "library": "Atlas",
+    "method": "parallel_reduce",
+    "schedule": "default partitions",
+    "n": 1000000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 9,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15,
+     "16": 15
+    }
+   },
+   {
+    "library": "OpenMP",
+    "method": "reduction(+)",
+    "schedule": "static",
+    "n": 1000000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 9,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15,
+     "16": 16
+    }
+   },
+   {
+    "library": "OpenMP",
+    "method": "reduction(+)",
+    "schedule": "dynamic chunk=4096",
+    "n": 1000000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 9,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15,
+     "16": 16
+    }
+   },
+   {
+    "library": "oneTBB",
+    "method": "parallel_reduce",
+    "schedule": "auto_partitioner",
+    "n": 1000000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 9,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15,
+     "16": 16
+    }
+   },
+   {
+    "library": "oneTBB",
+    "method": "parallel_deterministic_reduce",
+    "schedule": "simple_partitioner grain=4096",
+    "n": 1000000,
+    "max_threads_seen": {
+     "1": 1,
+     "2": 2,
+     "3": 3,
+     "4": 4,
+     "5": 5,
+     "6": 6,
+     "7": 7,
+     "8": 8,
+     "9": 9,
+     "10": 10,
+     "11": 11,
+     "12": 12,
+     "13": 13,
+     "14": 14,
+     "15": 15,
+     "16": 16
+    }
+   }
+  ]
+ },
+ "numpy": {
+  "version": "2.3.5",
+  "blas": "scipy-openblas 0.3.30",
+  "blas_runtime": {
+   "core": "SkylakeX",
+   "config": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24"
+  },
+  "blas_threads_set_by": "one process per thread count, with OPENBLAS_NUM_THREADS, OMP_NUM_THREADS, MKL_NUM_THREADS, BLIS_NUM_THREADS, VECLIB_MAXIMUM_THREADS set",
+  "blas_threads_reported": {
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "5": 5,
+   "6": 6,
+   "7": 7,
+   "8": 8,
+   "9": 9,
+   "10": 10,
+   "11": 11,
+   "12": 12,
+   "13": 13,
+   "14": 14,
+   "15": 15,
+   "16": 16
+  }
+ },
+ "skipped": [],
+ "references": [
+  {
+   "data_set": "uniform_positive",
+   "n": 10000,
+   "operation": "sum",
+   "exact": "0x1.39b0a30703aadp+12",
+   "condition": 1.0,
+   "sha256_xy": "945c8393a33dfc59de4c4be4c7982f60b68e4bc1bb9fbb4b12b99c2fbdc666d4"
+  },
+  {
+   "data_set": "uniform_positive",
+   "n": 10000,
+   "operation": "dot",
+   "exact": "0x1.37d4a26256d05p+11",
+   "condition": 1.0,
+   "sha256_xy": "945c8393a33dfc59de4c4be4c7982f60b68e4bc1bb9fbb4b12b99c2fbdc666d4"
+  },
+  {
+   "data_set": "uniform_signed",
+   "n": 10000,
+   "operation": "sum",
+   "exact": "-0x1.28e4a1ac5642cp+7",
+   "condition": 33.88923036066155,
+   "sha256_xy": "ab40008caab0a9132baab1a9850bd73057c5f017c07702a3a2167f870f1d85c6"
+  },
+  {
+   "data_set": "uniform_signed",
+   "n": 10000,
+   "operation": "dot",
+   "exact": "-0x1.54a9410817b21p+5",
+   "condition": 58.967228307650124,
+   "sha256_xy": "ab40008caab0a9132baab1a9850bd73057c5f017c07702a3a2167f870f1d85c6"
+  },
+  {
+   "data_set": "wide_range",
+   "n": 10000,
+   "operation": "sum",
+   "exact": "-0x1.8ffc6105a211ap+27",
+   "condition": 32.59315358347795,
+   "sha256_xy": "111f6e5a69d69679be8dda1d606e52649cbb17d99287b059b62318398aa7ba09"
+  },
+  {
+   "data_set": "wide_range",
+   "n": 10000,
+   "operation": "dot",
+   "exact": "-0x1.205e09c4b9ce1p+51",
+   "condition": 1.8600899589052218,
+   "sha256_xy": "111f6e5a69d69679be8dda1d606e52649cbb17d99287b059b62318398aa7ba09"
+  },
+  {
+   "data_set": "cancellation",
+   "n": 10000,
+   "operation": "sum",
+   "exact": "0x1.00630298a85eap-10",
+   "condition": 39176466371212.336,
+   "sha256_xy": "c1c47181adaa681b3c8bb9e610d730e0e234958d5f6d57a16adc7f0c95c8b799"
+  },
+  {
+   "data_set": "cancellation",
+   "n": 10000,
+   "operation": "dot",
+   "exact": "0x1.fd7ca90a1a8c6p-11",
+   "condition": 39980858631752.63,
+   "sha256_xy": "c1c47181adaa681b3c8bb9e610d730e0e234958d5f6d57a16adc7f0c95c8b799"
+  },
+  {
+   "data_set": "small_integers",
+   "n": 10000,
+   "operation": "sum",
+   "exact": "-0x1.b18a000000000p+15",
+   "condition": 89.51289351810138,
+   "sha256_xy": "eb5eb1a6326622ec3faf2541cfc8afb76bfb8e8539d7d6906f48c8e69156876d"
+  },
+  {
+   "data_set": "small_integers",
+   "n": 10000,
+   "operation": "dot",
+   "exact": "-0x1.91ca660000000p+24",
+   "condition": 94.18275245663506,
+   "sha256_xy": "eb5eb1a6326622ec3faf2541cfc8afb76bfb8e8539d7d6906f48c8e69156876d"
+  },
+  {
+   "data_set": "uniform_positive",
+   "n": 1000000,
+   "operation": "sum",
+   "exact": "0x1.e8b6ae0da9841p+18",
+   "condition": 1.0,
+   "sha256_xy": "01aaae4a3ab9c4c5133c4182bb9394f78a563ec207a032829899678c42e31565"
+  },
+  {
+   "data_set": "uniform_positive",
+   "n": 1000000,
+   "operation": "dot",
+   "exact": "0x1.e8a1bd5b03bd3p+17",
+   "condition": 1.0,
+   "sha256_xy": "01aaae4a3ab9c4c5133c4182bb9394f78a563ec207a032829899678c42e31565"
+  },
+  {
+   "data_set": "uniform_signed",
+   "n": 1000000,
+   "operation": "sum",
+   "exact": "-0x1.267f00c44d4a5p+9",
+   "condition": 848.4128998130802,
+   "sha256_xy": "01f07cb333929e94fe403647088b1c43755ef3bf601bf60e8c2ab3e2ff58ecfd"
+  },
+  {
+   "data_set": "uniform_signed",
+   "n": 1000000,
+   "operation": "dot",
+   "exact": "0x1.0bbf1a0302bb8p+5",
+   "condition": 7464.0859446045715,
+   "sha256_xy": "01f07cb333929e94fe403647088b1c43755ef3bf601bf60e8c2ab3e2ff58ecfd"
+  },
+  {
+   "data_set": "wide_range",
+   "n": 1000000,
+   "operation": "sum",
+   "exact": "-0x1.a4428e10ebc10p+31",
+   "condition": 193.36847626153516,
+   "sha256_xy": "796e85c32e3ccba1efb3d6976d308d707701e3be72d80a0ed94a3253918d4681"
+  },
+  {
+   "data_set": "wide_range",
+   "n": 1000000,
+   "operation": "dot",
+   "exact": "-0x1.28262a8116d42p+50",
+   "condition": 351.3427217525988,
+   "sha256_xy": "796e85c32e3ccba1efb3d6976d308d707701e3be72d80a0ed94a3253918d4681"
+  },
+  {
+   "data_set": "cancellation",
+   "n": 1000000,
+   "operation": "sum",
+   "exact": "0x1.996b8152dea88p-4",
+   "condition": 43334487286052.97,
+   "sha256_xy": "28645f9169ea47e1023db3f7994626097d2b678e02f4a841c22ed576b02de219"
+  },
+  {
+   "data_set": "cancellation",
+   "n": 1000000,
+   "operation": "dot",
+   "exact": "0x1.9932de0b40c85p-4",
+   "condition": 43309961545205.76,
+   "sha256_xy": "28645f9169ea47e1023db3f7994626097d2b678e02f4a841c22ed576b02de219"
+  },
+  {
+   "data_set": "small_integers",
+   "n": 1000000,
+   "operation": "sum",
+   "exact": "0x1.6c19800000000p+17",
+   "condition": 2681.5139283013,
+   "sha256_xy": "03bacade8c9580cd94bb60880fc48cc978a3d02cbf1d9baafb4ae2e8d25e043e"
+  },
+  {
+   "data_set": "small_integers",
+   "n": 1000000,
+   "operation": "dot",
+   "exact": "-0x1.029d18d000000p+28",
+   "condition": 921.5837961141387,
+   "sha256_xy": "03bacade8c9580cd94bb60880fc48cc978a3d02cbf1d9baafb4ae2e8d25e043e"
+  }
+ ]
+}

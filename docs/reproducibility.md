@@ -39,4 +39,6 @@ cmake --build build/compare --target atlas-repro
 
 The tool prints how many distinct bit patterns each library produced, and exits with status 1 if any Atlas result varied. Results from two machines, including OpenMP and oneTBB, are in the [benchmark report](https://github.com/lokeshyarlagadda473/atlas/tree/main/research/reproducibility).
 
+For sums and dot products on several data sets, with NumPy and the error against an exact reference, see [Same bits at every thread count?](performance/reproducibility_comparison.md).
+
 For results that must match across different machines, use an order-independent summation library such as ReproBLAS. Atlas does not provide that.

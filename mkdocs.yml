@@ -77,6 +77,7 @@ nav:
       - Benchmark methodology: performance/benchmarking.md
       - Measured results: performance/results.md
       - Library comparisons: performance/comparisons.md
+      - Same bits at every thread count: performance/reproducibility_comparison.md
   - Research: research/index.md
   - Community:
       - Early evaluator program: community/early_evaluators.md

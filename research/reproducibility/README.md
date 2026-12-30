@@ -34,7 +34,7 @@ OpenMP and oneTBB are optional. If either is missing it shows as "not built". Th
 - **varies with thread count:** stable when the thread count is fixed, but differs between thread counts.
 - **varies run to run:** differs even between two runs with the same thread count.
 
-## Results: Windows laptop, 16 hardware threads, GCC 15 (MinGW, libgomp), oneTBB 2023.2, Atlas 0.2.0
+## Results: Windows laptop, 16 hardware threads, GCC 14.2 (MinGW, libgomp), oneTBB 2023.2, Atlas 0.2.0
 
 Thread counts 1, 2, 4, 8 and 16; 5 runs each, so 25 runs per row.
 
@@ -75,6 +75,10 @@ Thread counts 1, 2, 3 and 4; 3 runs each; 1,000,000 values; 96×96 Poisson grid 
 
 On Linux, OpenMP with a static schedule was stable within each thread count for `sum` and `dot`, unlike on the Windows laptop. CG still varied between runs. CI repeats this check on every push.
 
+## Several data sets, NumPy and accuracy
+
+`python scripts/benchmark/run_reproducibility.py --fetch-deps` runs sums and dot products on five data sets at 1 to 16 threads, adds NumPy, and compares every result with an exact reference. One row per run is in [sum_dot/runs.csv](sum_dot/runs.csv), and the tables are in [sum_dot/summary.md](sum_dot/summary.md).
+
 ## What this does and doesn't show
 
 - **oneTBB can be reproducible too.** Its `parallel_deterministic_reduce` gives identical results, but you have to choose it explicitly for each reduction and pass a fixed grain size. In Atlas, determinism is the default for every reduction, and the solvers and graph algorithms are built on it.
@@ -85,4 +89,4 @@ On Linux, OpenMP with a static schedule was stable within each thread count for 
 
 ## Adding a library
 
-Add a `measure(...)` call in `benchmarks/compare/main_repro.cpp` that computes the same workload with the new library and returns a `double`. Contributions for Kokkos, std::execution, Eigen and NumPy are welcome.
+For sums and dot products, add a kernel to `sum_dot_kernels` in `benchmarks/compare/repro_sweep.cpp`. For CG, add a `measure(...)` call in `benchmarks/compare/main_repro.cpp`. Contributions for Kokkos, std::execution and Eigen are welcome.

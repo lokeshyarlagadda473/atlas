@@ -10,6 +10,10 @@
 //
 // Usage: atlas-repro [--threads 1,2,4,8] [--runs 5] [--n 4000000]
 //                    [--grid 160] [--json FILE] [--markdown FILE]
+//        atlas-repro --sweep DIR [--threads LIST] [--runs R] [--sizes LIST]
+//
+// --sweep runs only sums and dot products, on several data sets, and writes
+// one CSV row per run. scripts/benchmark/run_reproducibility.py uses it.
 
 #include <algorithm>
 #include <atlas/atlas.hpp>
@@ -27,6 +31,8 @@
 #include <thread>
 #include <vector>
 
+#include "repro_sweep.hpp"
+
 #if defined(_OPENMP)
 #include <omp.h>
 #endif
@@ -40,23 +46,6 @@ using atlas::compute::CsrMatrix;
 using atlas::runtime::ExecutionPolicy;
 using atlas::runtime::ThreadPool;
 using atlas::runtime::ThreadPoolOptions;
-
-// ---------------------------------------------------------------- data
-
-/// Values spanning ~16 orders of magnitude with mixed signs: the case where
-/// summation order changes the last bits most visibly.
-std::vector<double> make_wide_range(std::size_t n, std::uint64_t seed) {
-  std::vector<double> v(n);
-  std::uint64_t s = seed;
-  for (auto& x : v) {
-    s = s * 6364136223846793005ULL + 1442695040888963407ULL;
-    const double u = static_cast<double>(s >> 11) * 0x1.0p-53;  // [0,1)
-    s = s * 6364136223846793005ULL + 1442695040888963407ULL;
-    const double e = static_cast<double>(s >> 11) * 0x1.0p-53 * 16.0 - 8.0;
-    x = (u - 0.5) * std::pow(10.0, e);
-  }
-  return v;
-}
 
 // ---------------------------------------------------------------- results
 
@@ -248,7 +237,8 @@ int main(int argc, char** argv) {
   std::size_t n = 4'000'000;
   std::size_t grid = 160;
   std::size_t cg_iters = 200;
-  std::string json_path, md_path;
+  std::string json_path, md_path, sweep_dir;
+  std::vector<std::size_t> sizes{10'000, 1'000'000};
   for (int i = 1; i < argc; ++i) {
     const std::string a = argv[i];
     auto next = [&]() -> std::string {
@@ -272,10 +262,15 @@ int main(int argc, char** argv) {
       json_path = next();
     else if (a == "--markdown")
       md_path = next();
+    else if (a == "--sweep")
+      sweep_dir = next();
+    else if (a == "--sizes")
+      sizes = parse_list(next());
     else if (a == "--help" || a == "-h") {
       std::puts(
           "atlas-repro [--threads 1,2,4,8] [--runs 5] [--n N] [--grid G] [--cg-iters K]\n"
-          "            [--json FILE] [--markdown FILE]");
+          "            [--json FILE] [--markdown FILE]\n"
+          "atlas-repro --sweep DIR [--threads LIST] [--runs R] [--sizes 10000,1000000]");
       return 0;
     } else {
       std::fprintf(stderr, "unknown argument %s\n", a.c_str());
@@ -287,105 +282,26 @@ int main(int argc, char** argv) {
     return 2;
   }
 
-  const auto data = make_wide_range(n, 42);
-  const auto other = make_wide_range(n, 7);
+  if (!sweep_dir.empty())
+    return atlasrepro::run_sweep(sweep_dir, sizes, threads, runs);
+
+  const auto data = atlasrepro::make_wide_range(n, 42);
+  const auto other = atlasrepro::make_wide_range(n, 7);
   const CsrMatrix poisson = atlas::compute::poisson_2d(grid, grid);
   std::vector<Outcome> out;
 
-  // ---- sum -----------------------------------------------------------
-  out.push_back(measure("sum", "serial", "left-to-right loop", threads, runs, [&](std::size_t) {
-    double s = 0.0;
-    for (double v : data)
-      s += v;
-    return s;
-  }));
-  out.push_back(
-      measure("sum", "Atlas", "runtime::parallel_reduce", threads, runs, [&](std::size_t t) {
-        ThreadPool pool(ThreadPoolOptions{.num_threads = t});
-        const ExecutionPolicy par(pool);
-        return atlas::runtime::parallel_reduce(
-            par, 0, data.size(), 0.0,
-            [&](std::size_t b, std::size_t e, double acc) {
-              for (std::size_t i = b; i < e; ++i)
-                acc += data[i];
-              return acc;
-            },
-            [](double x, double y) { return x + y; });
-      }));
-#if defined(_OPENMP)
-  out.push_back(measure("sum", "OpenMP", "parallel for reduction(+) schedule(static)", threads,
-                        runs, [&](std::size_t t) {
-                          double s = 0.0;
-                          const auto len = static_cast<long long>(data.size());
-#pragma omp parallel for reduction(+ : s) schedule(static) num_threads(static_cast<int>(t))
-                          for (long long i = 0; i < len; ++i)
-                            s += data[static_cast<std::size_t>(i)];
-                          return s;
-                        }));
-  out.push_back(measure("sum", "OpenMP", "parallel for reduction(+) schedule(dynamic)", threads,
-                        runs, [&](std::size_t t) {
-                          double s = 0.0;
-                          const auto len = static_cast<long long>(data.size());
-#pragma omp parallel for reduction(+ : s) schedule(dynamic, 4096) num_threads(static_cast<int>(t))
-                          for (long long i = 0; i < len; ++i)
-                            s += data[static_cast<std::size_t>(i)];
-                          return s;
-                        }));
-#else
-  out.push_back(not_built("sum", "OpenMP", "compiler without OpenMP"));
-#endif
-#if defined(ATLAS_HAVE_TBB)
-  using Range = tbb::blocked_range<std::size_t>;
-  auto tbb_body = [&](const Range& r, double acc) {
-    for (std::size_t i = r.begin(); i < r.end(); ++i)
-      acc += data[i];
-    return acc;
-  };
-  out.push_back(measure("sum", "oneTBB", "parallel_reduce", threads, runs, [&](std::size_t t) {
-    tbb::global_control gc(tbb::global_control::max_allowed_parallelism, t);
-    return tbb::parallel_reduce(Range(0, data.size()), 0.0, tbb_body, std::plus<>());
-  }));
-  out.push_back(
-      measure("sum", "oneTBB", "parallel_deterministic_reduce", threads, runs, [&](std::size_t t) {
-        tbb::global_control gc(tbb::global_control::max_allowed_parallelism, t);
-        return tbb::parallel_deterministic_reduce(Range(0, data.size(), 4096), 0.0, tbb_body,
-                                                  std::plus<>());
-      }));
-#else
-  out.push_back(not_built("sum", "oneTBB", "oneTBB not found"));
-#endif
-
-  // ---- dot -----------------------------------------------------------
-  out.push_back(measure("dot", "Atlas", "compute::dot", threads, runs, [&](std::size_t t) {
-    ThreadPool pool(ThreadPoolOptions{.num_threads = t});
-    return atlas::compute::dot(ExecutionPolicy(pool), data, other);
-  }));
-#if defined(_OPENMP)
-  out.push_back(measure("dot", "OpenMP", "parallel for reduction(+) schedule(static)", threads,
-                        runs, [&](std::size_t t) {
-                          double s = 0.0;
-                          const auto len = static_cast<long long>(data.size());
-#pragma omp parallel for reduction(+ : s) schedule(static) num_threads(static_cast<int>(t))
-                          for (long long i = 0; i < len; ++i) {
-                            const auto k = static_cast<std::size_t>(i);
-                            s += data[k] * other[k];
-                          }
-                          return s;
-                        }));
-#endif
-#if defined(ATLAS_HAVE_TBB)
-  out.push_back(measure("dot", "oneTBB", "parallel_reduce", threads, runs, [&](std::size_t t) {
-    tbb::global_control gc(tbb::global_control::max_allowed_parallelism, t);
-    return tbb::parallel_reduce(
-        Range(0, data.size()), 0.0,
-        [&](const Range& r, double acc) {
-          for (std::size_t i = r.begin(); i < r.end(); ++i)
-            acc += data[i] * other[i];
-          return acc;
-        },
-        std::plus<>());
-  }));
-#endif
+  // ---- sum and dot -----------------------------------------------------
+  std::vector<atlasrepro::Skipped> skipped;
+  const auto kernels = atlasrepro::sum_dot_kernels(skipped);
+  for (const std::string workload : {"sum", "dot"}) {
+    for (const auto& k : kernels)
+      out.push_back(measure(workload, k.library, k.method + ", " + k.schedule, threads, runs,
+                            [&](std::size_t t) {
+                              return workload == "sum" ? k.sum(data, t) : k.dot(data, other, t);
+                            }));
+    for (const auto& s : skipped)
+      out.push_back(not_built(workload, s.library, s.reason));
+  }
 
   // ---- CG ------------------------------------------------------------
   const std::string cg_name = "cg_poisson_" + std::to_string(grid);
@@ -422,6 +338,7 @@ int main(int argc, char** argv) {
       cg_name, "oneTBB", "textbook CG, dot via parallel_reduce", threads, runs, [&](std::size_t t) {
         tbb::global_control gc(tbb::global_control::max_allowed_parallelism, t);
         auto dot = [](const std::vector<double>& a, const std::vector<double>& b) {
+          using Range = tbb::blocked_range<std::size_t>;
           return tbb::parallel_reduce(
               Range(0, a.size()), 0.0,
               [&](const Range& r, double acc) {
